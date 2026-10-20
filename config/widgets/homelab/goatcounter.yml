@@ -2,7 +2,7 @@
 # Counts are visitors (GoatCounter's unique-per-session count), days in the site's timezone. Styles: .gc-* in assets/user.css.
 - type: custom-api
   title: Visitors · htunteza.com
-  title-url: https://stats.htunteza.com
+  title-url: https://analytics.htunteza.com/
   cache: 5m
   url: http://localhost:8080/assets/goatcounter/stats.json
   template: |
