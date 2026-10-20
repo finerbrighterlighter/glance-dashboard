@@ -142,6 +142,11 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 /* ---------- Research feeds (home.yml): no thumbnail column, keep the abstract snippet ---------- */
 .research .rss-detailed-thumbnail{display:none}
 .research .rss-detailed-description{max-width:90ch}
+.research a.color-primary-if-not-visited{font-size:var(--font-size-h4);line-height:1.4;color:var(--color-text-highlight)}
+.research a.color-primary-if-not-visited:visited{color:var(--color-text-subdue)}  /* read papers fade, like a reading list */
+.research a.color-primary-if-not-visited:hover{color:var(--color-primary)}
+.research .list-horizontal-text,.research .list-horizontal-text a{font-size:var(--font-size-h6);color:var(--color-text-subdue)}
+.research .rss-detailed-description{font-size:var(--font-size-h6);color:var(--color-text-subdue)}
 
 /* ---------- Icons: monotone, to match the editorial theme ----------
  * Brand icons (sh:/di:) are full colour; grey them out, hover included, so they sit with the
@@ -189,3 +194,14 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .gc-bar{flex:1;min-height:1px;background:var(--color-text-subdue);opacity:.55}
 .gc-bar:last-child{background:var(--color-primary);opacity:1}
 .gc-bar:hover{opacity:1}
+
+/* ---------- Research impact (widgets/home/research-impact.yml): KPIs + citations-per-year bars ---------- */
+.oa-kpis{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.5rem 2.5rem}
+.oa-kpis .size-h3{font-variant-numeric:tabular-nums lining-nums}
+.oa-new{font:600 1.1rem var(--sans);color:var(--color-positive);margin-left:.4rem;vertical-align:super}
+.oa-years{display:flex;gap:4px;height:44px;margin-left:auto;min-width:12rem;padding-bottom:1.3rem;
+  border-bottom:1px solid var(--color-separator);position:relative}
+.oa-year{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center}
+.oa-bar{width:70%;min-height:1px;background:var(--color-text-subdue);opacity:.55}
+.oa-year:last-child .oa-bar{background:var(--color-primary);opacity:1}
+.oa-y{position:absolute;bottom:-1.3rem;font:400 1rem var(--sans);color:var(--color-text-subdue)}

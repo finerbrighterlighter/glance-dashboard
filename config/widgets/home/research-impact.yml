@@ -1,0 +1,37 @@
+# Research impact (OpenAlex): scripts/openalex_cache.py (cron every 6 h) -> assets/openalex/impact.json.
+# Bars count citations by the CITING work's year (OpenAlex's own counts_by_year bins by the cited paper's year).
+# "+N" = citing works first seen in the last 30 days. Styles: .oa-* in assets/user.css.
+- type: custom-api
+  title: Research impact · OpenAlex
+  title-url: https://openalex.org/authors/A5065083669
+  cache: 30m
+  url: http://localhost:8080/assets/openalex/impact.json
+  template: |
+    <div class="oa">
+      <div class="oa-kpis">
+        <div><div class="size-h6">Citations</div><div class="size-h3 color-highlight">{{ .JSON.Int "citations" }}{{ if gt (.JSON.Int "new_30d") 0 }}<span class="oa-new" title="Citing works first seen in the last 30 days">+{{ .JSON.Int "new_30d" }}</span>{{ end }}</div></div>
+        <div><div class="size-h6">h-index</div><div class="size-h3 color-highlight">{{ .JSON.Int "h_index" }}</div></div>
+        <div><div class="size-h6">i10-index</div><div class="size-h3 color-highlight">{{ .JSON.Int "i10_index" }}</div></div>
+        <div><div class="size-h6">Works</div><div class="size-h3 color-highlight">{{ .JSON.Int "works" }}</div></div>
+        <div class="oa-years" title="Citations per year, by when the citing work was published">
+          {{ range .JSON.Array "years" }}<div class="oa-year"><span class="oa-bar" style="height: {{ .Int "pct" }}%" title="{{ .Int "year" }}: {{ .Int "count" }}"></span><span class="oa-y">{{ slice (printf "%d" (.Int "year")) 2 4 }}</span></div>{{ end }}
+        </div>
+      </div>
+      <div class="size-h6 color-subdue margin-top-15">Recently cited by</div>
+      <ul class="list list-gap-10 margin-top-5">
+        {{ range .JSON.Array "recent" }}
+        <li>
+          <a class="color-highlight block text-truncate" href="{{ .String "url" }}" target="_blank" rel="noreferrer">{{ .String "title" }}</a>
+          <ul class="list-horizontal-text size-h6">
+            <li>{{ .String "date" }}</li>
+            {{ with .String "source" }}<li>{{ . }}</li>{{ end }}
+            {{ $inst := .String "institutions" }}{{ with .String "flags" }}<li{{ if $inst }} title="{{ $inst }}"{{ end }}>{{ . }}</li>{{ end }}
+          </ul>
+          <div class="size-h6 color-subdue text-truncate">→ {{ .String "cites" }}</div>
+        </li>
+        {{ else }}
+        <li class="color-subdue">No citing works yet</li>
+        {{ end }}
+      </ul>
+      <div class="size-h6 color-subdue margin-top-10">Updated {{ .JSON.String "updated" }}</div>
+    </div>

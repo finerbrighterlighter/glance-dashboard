@@ -84,6 +84,8 @@
                   - title: Data Warehouse
                     url: https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Overview
 
+        - $include: widgets/home/research-impact.yml
+
         - type: group
           title: "Research"
           css-class: research   # .research in user.css hides thumbnails (papers have none worth showing)
