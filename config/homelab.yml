@@ -238,14 +238,6 @@
                 username: ${OPENCODE_SERVER_USERNAME}
                 password: ${OPENCODE_SERVER_PASSWORD}
 
-            - title: OpenCode 2 Beta
-              url: https://fibrilinux.tailnet-name.ts.net:4012
-              check-url: https://fibrilinux.tailnet-name.ts.net:4012
-              icon: si:openai
-              basic-auth:
-                username: opencode
-                password: ${OPENCODE_SERVER_PASSWORD}
-
             - title: Youtube Music API
               url: http://100.87.0.66:8078
               check-url: http://100.87.0.66:8078/api/health?type=ytmusic
@@ -270,6 +262,11 @@
               url: https://fibrilinux.tailnet-name.ts.net:8084
               check-url: https://fibrilinux.tailnet-name.ts.net:8084/api/now
               icon: mdi:gauge
+
+            - title: Meridian
+              url: https://fibrilinux.tailnet-name.ts.net:5031
+              check-url: http://meridian:3456/health
+              icon: si:anthropic
 
         - type: docker-containers
           hide-by-default: false
