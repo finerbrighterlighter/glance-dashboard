@@ -142,3 +142,18 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 /* ---------- Research feeds (home.yml): no thumbnail column, keep the abstract snippet ---------- */
 .research .rss-detailed-thumbnail{display:none}
 .research .rss-detailed-description{max-width:90ch}
+
+/* ---------- Icons: monotone, to match the editorial theme ----------
+ * Brand icons (sh:/di:) are full colour; grey them out, hover included, so they sit with the
+ * one-colour si:/mdi: icons. auto-invert (flat) icons keep Glance's own light/dark invert.
+ * Dark scheme gets a small lift so dark logos (WUD, OpenCode) stay readable on #15171a. */
+.monitor-site-icon:not(.flat-icon),
+.monitor-site:hover .monitor-site-icon:not(.flat-icon),
+.docker-container-icon:not(.flat-icon),
+.docker-container:hover .docker-container-icon:not(.flat-icon){filter:grayscale(1) brightness(1.25) contrast(1.05)}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="default"] .monitor-site-icon:not(.flat-icon),
+  :root[data-theme="default"] .monitor-site:hover .monitor-site-icon:not(.flat-icon),
+  :root[data-theme="default"] .docker-container-icon:not(.flat-icon),
+  :root[data-theme="default"] .docker-container:hover .docker-container-icon:not(.flat-icon){filter:grayscale(1) contrast(1.1)}
+}

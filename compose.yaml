@@ -17,9 +17,10 @@ services:
       - wud_default
     labels:
       glance.name: Glance
-      glance.icon: si:glance
-      glance.url: https://fibrilinux.tailnet-name.ts.net
+      glance.icon: sh:glance
+      glance.url: https://home.htunteza.com
       glance.description: Personal Dashboard
+      glance.hide: "true"
 
 networks:
   wud_default:
