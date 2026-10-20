@@ -1,0 +1,52 @@
+- type: custom-api
+  title: What's Up Docker?
+  cache: 1h
+  url: http://${WUD_URL}/api/containers/
+  method: GET
+  # Based on the WUD Monitor v2.0 community widget, trimmed to what is shown:
+  # summary row + containers with an update (version now → update kind and tag). Styles: .wud-* in assets/user.css.
+  template: |
+    {{ define "short" }}{{ if and (ge (len .) 7) (eq (slice . 0 7) "sha256:") }}dig: {{ slice . 7 11 }}{{ else if eq . "" }}Unknown{{ else }}{{ . }}{{ end }}{{ end }}
+
+    {{ $containers := .JSON.Array "" }}
+    {{ $updates := 0 }}
+    {{ $running := 0 }}
+    {{ range $containers }}
+      {{ if .Bool "updateAvailable" }}{{ $updates = add $updates 1 }}{{ end }}
+      {{ if eq (.String "status") "running" }}{{ $running = add $running 1 }}{{ end }}
+    {{ end }}
+
+    <div class="wud-info">
+      <div class="wud-col"><div class="wud-label wud-count">Updates</div><div class="wud-value wud-count">{{ $updates }}</div></div>
+      <div class="wud-sep"></div>
+      <div class="wud-col"><div class="wud-label wud-count">Total</div><div class="wud-value wud-count">{{ len $containers }}</div></div>
+      <div class="wud-sep"></div>
+      <div class="wud-col"><div class="wud-label wud-count">Running</div><div class="wud-value wud-count">{{ $running }}</div></div>
+    </div>
+
+    <div style="height: 10px;"></div>
+    <ul class="list list-gap-10 collapsible-container" data-collapse-after="3">
+      {{ range $containers }}{{ if .Bool "updateAvailable" }}
+      {{ $registry := .String "image.registry.name" }}
+      {{ $link := "#" }}
+      {{ if eq $registry "hub.public" }}{{ $link = concat "https://hub.docker.com/r/" (.String "image.name") }}
+      {{ else if eq $registry "ghcr.public" }}{{ $link = concat "https://github.com/" (.String "image.name") }}{{ end }}
+      {{ $kind := .String "updateKind.semverDiff" }}
+      <li>
+        <div class="size-h4">
+          <span class="{{ if eq (.String "status") "running" }}color-positive{{ else }}color-negative{{ end }}">●</span>
+          <a class="color-highlight text-truncate" href="{{ $link }}" target="_blank" rel="noreferrer">{{ .String "name" }}</a>
+        </div>
+        <div class="wud-info">
+          <div class="wud-col"><div class="wud-label">Watcher</div><div class="wud-value">{{ .String "watcher" }}</div></div>
+          <div class="wud-sep"></div>
+          <div class="wud-col"><div class="wud-label">Version</div><div class="wud-value">{{ template "short" (.String "updateKind.localValue") }}</div></div>
+          <div class="wud-sep"></div>
+          <div class="wud-col"><div class="wud-label">{{ if $kind }}{{ $kind }}{{ else }}Unknown{{ end }}</div><div class="wud-value">{{ template "short" (.String "updateKind.remoteValue") }}</div></div>
+        </div>
+      </li>
+      {{ end }}{{ end }}
+      {{ if eq $updates 0 }}
+      <li class="flex items-center justify-center"><span class="color-positive size-h4">All containers are up to date!</span></li>
+      {{ end }}
+    </ul>

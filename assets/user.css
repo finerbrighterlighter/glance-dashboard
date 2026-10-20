@@ -157,3 +157,29 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
   :root[data-theme="default"] .docker-container-icon:not(.flat-icon),
   :root[data-theme="default"] .docker-container:hover .docker-container-icon:not(.flat-icon){filter:grayscale(1) contrast(1.1)}
 }
+
+/* ---------- Tailscale devices (widgets/homelab/tailscale.yml): hover swaps OS/user for the IP ---------- */
+.device-name-container-tailscale{display:flex;align-items:center;gap:8px}
+.indicators-container-tailscale{display:flex;align-items:center;gap:4px}
+.update-indicator-tailscale,.offline-indicator-tailscale{width:8px;height:8px;border-radius:50%;display:inline-block;
+  margin-left:4px;vertical-align:middle;background-color:var(--color-primary)}
+.offline-indicator-tailscale{background-color:var(--color-negative)}
+.device-info-container-tailscale{position:relative;overflow:hidden;height:1.5em}
+.device-info-tailscale{display:flex;transition:transform .2s ease,opacity .2s ease}
+.device-ip-tailscale{position:absolute;top:0;left:0;transform:translateY(-100%);opacity:0;transition:transform .2s ease,opacity .2s ease}
+.device-info-container-tailscale:hover .device-info-tailscale{transform:translateY(100%);opacity:0}
+.device-info-container-tailscale:hover .device-ip-tailscale{transform:translateY(0);opacity:1}
+
+/* ---------- What's Up Docker (widgets/homelab/wud.yml) ---------- */
+.wud-info{display:flex;align-items:flex-start;justify-content:space-evenly;margin:1rem 0;width:100%}
+.wud-col{display:flex;flex-direction:column;align-items:center;min-width:4rem}
+.wud-label{font-size:1.2rem;opacity:.9;text-align:center}
+.wud-value{font-size:1.4rem;margin-top:.25rem;text-align:center}
+.wud-count{font-size:1.45rem!important}
+.wud-sep{width:3px;height:3.5rem;margin:0 1rem;border-radius:2px;align-self:center;
+  background:linear-gradient(to bottom,transparent,rgba(255,255,255,.05) 20%,rgba(255,255,255,.05) 80%,transparent)}
+@container widget (min-width: 550px) {
+  .wud-info{justify-content:flex-start;gap:2rem;padding:.5rem}
+  .wud-sep{align-self:flex-start;margin:0 2rem}
+  .wud-col{align-items:flex-start}
+}

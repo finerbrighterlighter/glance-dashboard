@@ -1,0 +1,29 @@
+- type: custom-api
+  title: Access
+  title-url: https://one.dash.cloudflare.com/${CF_ACCOUNT_ID}/insights/logs
+  cache: 5m
+  url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/access/logs/access_requests?limit=10
+  headers:
+    Authorization: Bearer ${CF_API_TOKEN}
+  template: |
+    {{ if not (.JSON.Bool "success") }}
+      <p class="color-negative">Cloudflare API error {{ .Response.StatusCode }}</p>
+    {{ else }}
+      <ul class="list list-gap-10 collapsible-container" data-collapse-after="5">
+        {{ range .JSON.Array "result" }}
+        <li>
+          <div class="flex justify-between gap-10">
+            <span class="{{ if .Bool "allowed" }}color-highlight{{ else }}color-negative{{ end }} text-truncate">{{ .String "app_name" }}</span>
+            <span class="size-h6" {{ .String "created_at" | parseTime "rfc3339" | toRelativeTime }}></span>
+          </div>
+          <ul class="list-horizontal-text size-h6">
+            <li>{{ if .Bool "allowed" }}{{ .String "action" }}{{ else }}denied{{ end }}</li>
+            <li>{{ .String "connection" }}</li>
+            <li style="text-transform: uppercase;">{{ .String "country" }}</li>
+          </ul>
+        </li>
+        {{ else }}
+        <li class="color-subdue">No logins yet</li>
+        {{ end }}
+      </ul>
+    {{ end }}

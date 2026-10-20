@@ -41,6 +41,7 @@ Some widgets read caches written by scripts in `scripts/`. Add them to the host 
 15 * * * *   ~/containers/glance/scripts/f1_cache.sh         # f1api.dev is slower than Glance's timeout
 */15 * * * * ~/containers/glance/scripts/tailscale_names.sh  # names for devices shared into the tailnet
 */30 * * * * ~/containers/glance/scripts/aurora_cache.py      # Trondheim aurora outlook (NOAA + Open-Meteo)
+*/15 * * * * ~/containers/glance/scripts/cloudflare_cache.py  # htunteza.com edge traffic, rolling 24 h (GraphQL)
 ```
 Run each once by hand after cloning so the widgets have data immediately.
 
@@ -64,7 +65,7 @@ cognitive perspectives (cited NN/g and Glance docs/source), judged blind.
 | Page | Left / main | Right |
 |---|---|---|
 | **Home** (landing) | search strip on top; YNAB · Thailand and AI usage side by side; Academic / Professional bookmarks; Research tabs (medRxiv, arXiv stat.ME, arXiv stat.AP+q-bio.PE, My papers) | clock (Pyinmana, Tokyo, Trondheim), Bangkok weather, air quality |
-| **Homelab** | server stats, NextDNS, Tailscale devices | service monitor, Docker containers, What's Up Docker and releases side by side |
+| **Homelab** | server stats, NextDNS, Tailscale devices, Cloudflare tabs (Tunnel, Access logins, CF Status incidents) | service monitor, Edge traffic (htunteza.com), Docker containers, What's Up Docker and releases side by side |
 | **Fun** | Baseball (MLB scores, r/baseball) and F1 (next race, drivers, teams, r/formula1) side by side; Watch (YouTube); Korean variety subreddits; r/apple and r/ynab | Last.fm, Anime Airing (AniList: my list, popular), xkcd |
 | **Norway** | Trondheim clock, NOK rate (THB, MMK, JPY, USD, EUR) / NRK tabs (Trøndelag, Toppsaker, Norge, Urix) | Trondheim weather, Aurora outlook |
 
@@ -81,8 +82,8 @@ with one gold accent, Newsreader + Karla (self-hosted in `assets/fonts/`), hairl
 cards. The palette is the `theme` block in `config/glance.yml` (dark default, `editorial-light`
 preset); with the default theme the page follows the system light/dark setting (CSS media
 query mirroring the `editorial-light` values — keep both in sync). Widget-specific styles are
-prefixed `.ynab-*`, `.usage-*`, `.aurora-*`, `.yt-*`. Nav logo: the duck from htunteza.com.
-Glance v0.8.6: some functions in the upstream docs (e.g. `FloatOr`) are not in this release.
+prefixed `.ynab-*`, `.usage-*`, `.aurora-*`, `.yt-*`, `.wud-*`, `*-tailscale`. Nav logo: the duck from htunteza.com.
+Glance v0.8.7: some functions in the upstream docs (e.g. `FloatOr`, `toUpper`) are not in this release.
 
 ---
 
@@ -91,7 +92,11 @@ Glance v0.8.6: some functions in the upstream docs (e.g. `FloatOr`) are not in t
 Tracked in Git:
 - `compose.yaml` — deployment definition
 - `scripts/` — cache scripts for widgets (see cron above)
-- `config/` — Glance configuration (dashboards, widgets)
+- `config/` — Glance configuration:
+  - `glance.yml` — theme + page list; `home.yml`, `homelab.yml`, `fun.yml`, `norway.yml` — page layout
+  - `widgets/<page>/*.yml` — custom-api widgets over ~25 lines, pulled in with `- $include: widgets/<page>/<name>.yml`.
+    Glance drops the `- ` of the include line and only indents the file, so each widget file starts with `- type:`.
+    Keep CSS in `assets/user.css`, not in `<style>` blocks inside templates (exception: MLB, whose rules use per-render ids).
 - `assets/` — custom CSS (`user.css`), self-hosted fonts and static assets
 - `.env.example` — required environment variables (no secrets)
 

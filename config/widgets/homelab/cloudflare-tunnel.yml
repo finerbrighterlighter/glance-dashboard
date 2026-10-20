@@ -1,0 +1,33 @@
+- type: custom-api
+  title: Tunnel
+  title-url: https://one.dash.cloudflare.com/${CF_ACCOUNT_ID}/networks/connectors
+  cache: 1m
+  url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID}
+  headers:
+    Authorization: Bearer ${CF_API_TOKEN}
+  subrequests:
+    routes:
+      url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID}/configurations
+      headers:
+        Authorization: Bearer ${CF_API_TOKEN}
+  template: |
+    {{ if not (.JSON.Bool "success") }}
+      <p class="color-negative">Cloudflare API error {{ .Response.StatusCode }}</p>
+    {{ else }}
+      {{ $status := .JSON.String "result.status" }}
+      <div class="flex justify-between items-center">
+        <span class="size-h4 color-highlight">{{ .JSON.String "result.name" }}</span>
+        <span class="size-h5 {{ if eq $status "healthy" }}color-positive{{ else }}color-negative{{ end }}">{{ $status }}</span>
+      </div>
+      <ul class="list-horizontal-text size-h6 margin-top-5">
+        {{ range .JSON.Array "result.connections" }}<li>{{ .String "colo_name" }}</li>{{ end }}
+        {{ with .JSON.String "result.connections.0.client_version" }}<li>v{{ . }}</li>{{ end }}
+      </ul>
+      <ul class="list list-gap-5 margin-top-10">
+        {{ range (.Subrequest "routes").JSON.Array "result.config.ingress" }}{{ with .String "hostname" }}
+        <li class="flex justify-between gap-10">
+          <a class="color-primary text-truncate" href="https://{{ . }}" target="_blank" rel="noreferrer">{{ trimSuffix ".htunteza.com" . }}</a>
+        </li>
+        {{ end }}{{ end }}
+      </ul>
+    {{ end }}

@@ -1,0 +1,47 @@
+# Edge traffic for htunteza.com, rolling 24 h: scripts/cloudflare_cache.py (cron */15)
+# -> assets/cloudflare/edge.json (GraphQL needs a computed time range, which Glance can't send).
+- type: custom-api
+  title: Edge · htunteza.com
+  title-url: https://dash.cloudflare.com/${CF_ACCOUNT_ID}/htunteza.com/analytics/traffic
+  cache: 5m
+  url: http://localhost:8080/assets/cloudflare/edge.json
+  template: |
+    <div class="flex justify-between text-center">
+      <div class="flex-1"><div class="size-h6">Requests</div><div class="size-h3 color-highlight">{{ .JSON.String "requests" }}</div></div>
+      <div class="flex-1"><div class="size-h6">Visits</div><div class="size-h3 color-highlight">{{ .JSON.String "visits" }}</div></div>
+      <div class="flex-1"><div class="size-h6">Cached</div><div class="size-h3 color-highlight">{{ .JSON.String "cached_pct" }}</div></div>
+      <div class="flex-1"><div class="size-h6">Bandwidth</div><div class="size-h3 color-highlight">{{ .JSON.String "bandwidth" }}</div></div>
+      <div class="flex-1"><div class="size-h6">Blocked</div><div class="size-h3 color-negative">{{ .JSON.String "blocked" }}</div></div>
+    </div>
+    <div class="flex gap-20 margin-top-15" style="flex-wrap: wrap;">
+      <div style="flex: 1 1 14rem;">
+        <div class="size-h6 color-subdue">Status codes</div>
+        <ul class="list-horizontal-text">
+          {{ range .JSON.Array "status" }}<li class="{{ if eq (.String "class") "5xx" }}color-negative{{ end }}">{{ .String "class" }} {{ .String "count" }}</li>{{ end }}
+        </ul>
+        <div class="size-h6 color-subdue margin-top-10">Top hosts</div>
+        <ul class="list list-gap-2">
+          {{ range .JSON.Array "hosts" }}
+          <li class="flex justify-between gap-10"><span class="text-truncate">{{ .String "host" }}</span><span>{{ .String "count" }}</span></li>
+          {{ end }}
+        </ul>
+      </div>
+      <div style="flex: 1 1 18rem; min-width: 0;">
+        <div class="size-h6 color-subdue">Blocked by</div>
+        <ul class="list-horizontal-text">
+          {{ range .JSON.Array "blocked_by" }}<li>{{ .String "source" }} {{ .Int "count" }}</li>{{ else }}<li>nothing</li>{{ end }}
+        </ul>
+        <div class="size-h6 color-subdue margin-top-10">Recent blocks</div>
+        <ul class="list list-gap-2">
+          {{ range .JSON.Array "recent_blocks" }}
+          <li class="flex gap-10">
+            <span class="shrink-0">{{ .String "time" }}</span>
+            <span class="shrink-0">{{ .String "country" }}</span>
+            <span class="text-truncate grow" title="{{ .String "host" }}{{ .String "path" }}">{{ .String "path" }}</span>
+            <span class="shrink-0 size-h6">{{ .String "source" }}</span>
+          </li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
+    <div class="size-h6 color-subdue margin-top-10">Last 24 h · updated {{ .JSON.String "updated" }}</div>
