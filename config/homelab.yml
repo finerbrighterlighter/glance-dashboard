@@ -50,31 +50,9 @@
 
     - size: full
       widgets:
-        - type: monitor
-          title: "Local Services"
-          cache: 1m
-          sites:
-            - title: OpenCode Web
-              url: https://fibrilinux.tailnet-name.ts.net:4011
-              check-url: https://fibrilinux.tailnet-name.ts.net:4011
-              icon: di:opencode
-            - title: Usage Dashboard
-              url: https://usage.htunteza.com
-              check-url: https://fibrilinux.tailnet-name.ts.net:8084/api/now
-              icon: mdi:gauge
-            - title: Wiki MCP
-              url: https://wiki-mcp.htunteza.com/health
-              check-url: https://wiki-mcp.htunteza.com/health
-              icon: sh:obsidian
-            - title: YNAB Dashboard
-              url: https://ynab.htunteza.com
-              check-url: https://fibrilinux.tailnet-name.ts.net:8086/healthz
-              icon: sh:ynab
+        - $include: widgets/homelab/services.yml
 
         - $include: widgets/homelab/cloudflare-edge.yml
-
-        - type: docker-containers
-          hide-by-default: false
 
         - type: split-column
           max-columns: 2

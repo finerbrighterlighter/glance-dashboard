@@ -1,0 +1,55 @@
+# Everything you open from the dashboard, alphabetical. One list for "is it up?" and "open it":
+# check-url is a real HTTP check, so a container that runs but can't be reached shows red
+# (the docker-containers widget showed those green). Added by hand: a new service needs an entry here.
+# url = where a click goes: *.htunteza.com for services behind the Cloudflare tunnel (Access login),
+# otherwise the tailnet name https://fibrilinux.tailnet-name.ts.net:<port> (tailscale serve -> 127.0.0.1:<port>).
+# Multi-Scrobbler and OmniRoute bind the tailnet IP directly, so they are plain http on the same name.
+# check-url = what Glance probes when url is behind Access (the container can't log in).
+- type: monitor
+  title: Services
+  cache: 1m
+  sites:
+    - title: FossFlow
+      url: https://fibrilinux.tailnet-name.ts.net:3001
+      icon: mdi:cube-outline
+    - title: GoLink
+      url: http://go.tailnet-name.ts.net
+      icon: auto-invert di:golink
+    - title: Meridian
+      url: https://fibrilinux.tailnet-name.ts.net:5031
+      icon: sh:claude
+    - title: Mermaid Live Editor
+      url: https://fibrilinux.tailnet-name.ts.net:3002
+      icon: sh:mermaid
+    - title: Multi-Scrobbler
+      url: http://fibrilinux.tailnet-name.ts.net:8078
+      icon: sh:multi-scrobbler
+    - title: OmniRoute
+      url: http://fibrilinux.tailnet-name.ts.net:3028/
+      icon: sh:omniroute
+    - title: OmniTools
+      url: https://fibrilinux.tailnet-name.ts.net:8082
+      icon: sh:omnitools.png
+    - title: OpenCode Web
+      url: https://fibrilinux.tailnet-name.ts.net:4011
+      icon: di:opencode
+    - title: Pocket ID
+      url: https://id.htunteza.com
+      icon: sh:pocket-id
+    - title: Stirling PDF
+      url: https://fibrilinux.tailnet-name.ts.net:8085
+      icon: sh:stirling-pdf
+    - title: Usage Dashboard
+      url: https://usage.htunteza.com
+      check-url: https://fibrilinux.tailnet-name.ts.net:8084/api/now
+      icon: mdi:gauge
+    - title: What's Up Docker
+      url: https://fibrilinux.tailnet-name.ts.net:8083
+      icon: sh:wud
+    - title: Wiki MCP
+      url: https://wiki-mcp.htunteza.com/health
+      icon: sh:obsidian
+    - title: YNAB Dashboard
+      url: https://ynab.htunteza.com
+      check-url: https://fibrilinux.tailnet-name.ts.net:8086/healthz
+      icon: sh:ynab

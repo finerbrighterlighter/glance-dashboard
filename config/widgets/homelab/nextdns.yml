@@ -1,6 +1,6 @@
 - type: custom-api
   title: NextDNS Analytics
-  title-url: https://api.nextdns.io/profiles/${NEXTDNS_PROFILE_ID}/analytics/status
+  title-url: https://my.nextdns.io/${NEXTDNS_PROFILE_ID}/analytics
   cache: 1h
   url: https://api.nextdns.io/profiles/${NEXTDNS_PROFILE_ID}/analytics/status
   headers:
