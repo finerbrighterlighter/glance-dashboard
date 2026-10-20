@@ -28,8 +28,6 @@ input,button,select,
   padding-left:0;padding-right:0;margin-bottom:.6rem}
 .widget-header *{color:inherit;text-transform:none;font-size:inherit;letter-spacing:inherit}
 
-/* one accent: bookmark group titles drop their per-group colours */
-.bookmarks-group-title{color:var(--color-primary) !important;font-family:var(--sans);font-weight:600}
 
 /* ---------- no cards: hairline above each widget, flat everything ---------- */
 .widget-content:not(.widget-content-frameless), .widget-content-frame{

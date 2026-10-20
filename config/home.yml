@@ -55,11 +55,9 @@
           widgets:
 
           - type: bookmarks
-            title: " "
+            title: Academic Presence
             groups:
-              - title: Academic Presence
-                color: 210 45 50   # muted sapphire-blue
-                links:
+              - links:
                   - title: Google Scholar
                     url: https://scholar.google.com/citations?user=7waEOqcAAAAJ&hl=en
                   - title: ORCID
@@ -70,15 +68,13 @@
                     url: https://pubmed.ncbi.nlm.nih.gov/?sort=date&term=Teza+H&cauthor_id=40796195
 
           - type: bookmarks
-            title: " "
+            title: Professional/Work
             groups:
-              - title: Professional/Work
-                color: 150 45 45   # desaturated teal/green
-                links:
+              - links:
                   - title: Portfolio
                     url: https://htunteza.com
                   - title: GitHub
-                    url: https://github.com/finerbrighterlighter                
+                    url: https://github.com/finerbrighterlighter
                   - title: RAMA-CEB
                     url: https://www.rama.mahidol.ac.th/ceb/
                   - title: Data Warehouse
