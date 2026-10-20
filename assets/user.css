@@ -183,3 +183,9 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
   .wud-sep{align-self:flex-start;margin:0 2rem}
   .wud-col{align-items:flex-start}
 }
+
+/* ---------- GoatCounter visitors (widgets/homelab/goatcounter.yml): 30 daily bars ---------- */
+.gc-spark{display:flex;align-items:flex-end;gap:2px;height:40px;margin:1rem 0 .2rem;border-bottom:1px solid var(--color-separator)}
+.gc-bar{flex:1;min-height:1px;background:var(--color-text-subdue);opacity:.55}
+.gc-bar:last-child{background:var(--color-primary);opacity:1}
+.gc-bar:hover{opacity:1}

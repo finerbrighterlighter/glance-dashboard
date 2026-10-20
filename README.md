@@ -42,6 +42,7 @@ Some widgets read caches written by scripts in `scripts/`. Add them to the host 
 */15 * * * * ~/containers/glance/scripts/tailscale_names.sh  # names for devices shared into the tailnet
 */30 * * * * ~/containers/glance/scripts/aurora_cache.py      # Trondheim aurora outlook (NOAA + Open-Meteo)
 */15 * * * * ~/containers/glance/scripts/cloudflare_cache.py  # htunteza.com edge traffic, rolling 24 h (GraphQL)
+*/15 * * * * ~/containers/glance/scripts/goatcounter_cache.py # htunteza.com visitors (GoatCounter API, GOATCOUNTER_TOKEN)
 ```
 Run each once by hand after cloning so the widgets have data immediately.
 
@@ -65,7 +66,7 @@ cognitive perspectives (cited NN/g and Glance docs/source), judged blind.
 | Page | Left / main | Right |
 |---|---|---|
 | **Home** (landing) | search strip on top; YNAB · Thailand and AI usage side by side; Academic / Professional bookmarks; Research tabs (medRxiv, arXiv stat.ME, arXiv stat.AP+q-bio.PE, My papers) | clock (Pyinmana, Tokyo, Trondheim), Bangkok weather, air quality |
-| **Homelab** | server stats, NextDNS, Tailscale devices, Cloudflare tabs (Tunnel, Access logins, CF Status incidents) | service monitor, Edge traffic (htunteza.com), Docker containers, What's Up Docker and releases side by side |
+| **Homelab** | server stats, NextDNS, Tailscale devices, Cloudflare tabs (Tunnel, Access logins, CF Status incidents) | Services (one alphabetical monitor list), Edge traffic and Visitors (htunteza.com), What's Up Docker and releases side by side |
 | **Fun** | Baseball (MLB scores, r/baseball) and F1 (next race, drivers, teams, r/formula1) side by side; Watch (YouTube); Korean variety subreddits; r/apple and r/ynab | Last.fm, Anime Airing (AniList: my list, popular), xkcd |
 | **Norway** | Trondheim clock, NOK rate (THB, MMK, JPY, USD, EUR) / NRK tabs (Trøndelag, Toppsaker, Norge, Urix) | Trondheim weather, Aurora outlook |
 

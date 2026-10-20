@@ -54,6 +54,8 @@
 
         - $include: widgets/homelab/cloudflare-edge.yml
 
+        - $include: widgets/homelab/goatcounter.yml
+
         - type: split-column
           max-columns: 2
           widgets:

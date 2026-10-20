@@ -1,0 +1,37 @@
+# Hugo site visitors (GoatCounter): scripts/goatcounter_cache.py (cron */15) -> assets/goatcounter/stats.json.
+# Counts are visitors (GoatCounter's unique-per-session count), days in the site's timezone. Styles: .gc-* in assets/user.css.
+- type: custom-api
+  title: Visitors · htunteza.com
+  title-url: https://stats.htunteza.com
+  cache: 5m
+  url: http://localhost:8080/assets/goatcounter/stats.json
+  template: |
+    <div class="flex justify-between text-center">
+      <div class="flex-1"><div class="size-h6">Today</div><div class="size-h3 color-highlight">{{ .JSON.String "today" }}</div></div>
+      <div class="flex-1"><div class="size-h6">7 days</div><div class="size-h3 color-highlight">{{ .JSON.String "week" }}</div></div>
+      <div class="flex-1"><div class="size-h6">30 days</div><div class="size-h3 color-highlight">{{ .JSON.String "month" }}</div></div>
+    </div>
+    <div class="gc-spark" title="Visitors per day, last 30 days">
+      {{ range .JSON.Array "spark" }}<span class="gc-bar" style="height: {{ .Int "pct" }}%" title="{{ .String "day" }}: {{ .Int "count" }}"></span>{{ end }}
+    </div>
+    <div class="flex gap-20 margin-top-15" style="flex-wrap: wrap;">
+      <div style="flex: 1 1 16rem; min-width: 0;">
+        <div class="size-h6 color-subdue">Top pages · 7 days</div>
+        <ul class="list list-gap-2">
+          {{ range .JSON.Array "pages" }}<li class="flex justify-between gap-10"><span class="text-truncate">{{ .String "path" }}</span><span>{{ .String "count" }}</span></li>{{ else }}<li class="color-subdue">none</li>{{ end }}
+        </ul>
+      </div>
+      <div style="flex: 1 1 12rem; min-width: 0;">
+        <div class="size-h6 color-subdue">Referrers · 7 days</div>
+        <ul class="list list-gap-2">
+          {{ range .JSON.Array "refs" }}<li class="flex justify-between gap-10"><span class="text-truncate">{{ .String "name" }}</span><span>{{ .String "count" }}</span></li>{{ else }}<li class="color-subdue">none</li>{{ end }}
+        </ul>
+      </div>
+      <div style="flex: 1 1 10rem; min-width: 0;">
+        <div class="size-h6 color-subdue">Countries · 7 days</div>
+        <ul class="list list-gap-2">
+          {{ range .JSON.Array "countries" }}<li class="flex justify-between gap-10"><span class="text-truncate">{{ .String "name" }}</span><span>{{ .String "count" }}</span></li>{{ else }}<li class="color-subdue">none</li>{{ end }}
+        </ul>
+      </div>
+    </div>
+    <div class="size-h6 color-subdue margin-top-10">Updated {{ .JSON.String "updated" }}</div>

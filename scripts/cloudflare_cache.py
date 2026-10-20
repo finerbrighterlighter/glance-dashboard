@@ -98,7 +98,8 @@ def build(tok, now):
     for g in z["status"]:
         classes[f"{g['dimensions']['edgeResponseStatus'] // 100}xx"] += g["count"]
 
-    events = [e for e in z["blocks"] if e["action"] != "log"]
+    # skip/allow/log events are exceptions or notes, not blocks (e.g. the verified-crawler skip rule)
+    events = [e for e in z["blocks"] if e["action"] not in ("log", "skip", "allow")]
     by_source = Counter(SOURCES.get(e["source"], e["source"]) for e in events)
 
     return {
