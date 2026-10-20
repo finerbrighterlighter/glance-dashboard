@@ -249,8 +249,8 @@
               icon: si:openai
 
             - title: Wiki MCP
-              url: https://fibrilinux.tailnet-name.ts.net/health
-              check-url: https://fibrilinux.tailnet-name.ts.net/health
+              url: https://wiki-mcp.htunteza.com/health
+              check-url: https://wiki-mcp.htunteza.com/health
               icon: si:obsidian
 
             - title: YNAB Dashboard

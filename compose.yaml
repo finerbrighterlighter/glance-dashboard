@@ -18,7 +18,7 @@ services:
     labels:
       glance.name: Glance
       glance.icon: si:glance
-      glance.url: https://fibrilinux.tailnet-name.ts.net:3081
+      glance.url: https://fibrilinux.tailnet-name.ts.net
       glance.description: Personal Dashboard
 
 networks:
