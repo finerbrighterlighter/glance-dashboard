@@ -9,6 +9,9 @@
   title: Services
   cache: 1m
   sites:
+    - title: Analytics
+      url: https://analytics.htunteza.com
+      icon: mdi:chart-areaspline
     - title: FossFlow
       url: https://fibrilinux.tailnet-name.ts.net:3001
       icon: mdi:cube-outline
