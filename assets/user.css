@@ -46,7 +46,7 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 @media (prefers-color-scheme: light) {
   :root[data-theme="default"]{
     --scheme: 100% -;
-    --bgh: 60; --bgs: 14%; --bgl: 95%; --cm: 1.1;
+    --bgh: 220; --bgs: 13%; --bgl: 95%; --cm: 1.1;
     --color-primary: hsl(37, 84%, 29%);
     --color-positive: hsl(123, 23%, 39%);
     --color-negative: hsl(358, 66%, 34%);

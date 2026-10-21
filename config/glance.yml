@@ -18,8 +18,8 @@ theme:
   presets:
     editorial-light:
       light: true
-      # paper #f3f3ef, ink #1b1d20, accent #8a5a0c
-      background-color: 60 14 95
+      # paper #f2f3f5, ink #1b1d20, accent #8a5a0c
+      background-color: 220 13 95
       contrast-multiplier: 1.1
       primary-color: 37 84 29
       positive-color: 123 23 39
