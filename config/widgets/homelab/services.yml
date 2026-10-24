@@ -9,9 +9,6 @@
   title: Services
   cache: 1m
   sites:
-    - title: Analytics
-      url: https://analytics.htunteza.com
-      icon: mdi:chart-areaspline
     - title: FossFlow
       url: https://fibrilinux.tailnet-name.ts.net:3001
       icon: mdi:cube-outline
@@ -46,11 +43,14 @@
       url: https://usage.htunteza.com
       check-url: https://fibrilinux.tailnet-name.ts.net:8084/api/now
       icon: mdi:gauge
+    - title: Web Analytics
+      url: https://analytics.htunteza.com
+      icon: mdi:chart-areaspline
     - title: What's Up Docker
       url: https://fibrilinux.tailnet-name.ts.net:8083
       icon: sh:wud
-    - title: Wiki MCP
-      url: https://wiki-mcp.htunteza.com/health
+    - title: Wiki
+      url: https://wiki.htunteza.com
       icon: sh:obsidian
     - title: YNAB Dashboard
       url: https://ynab.htunteza.com
