@@ -43,6 +43,7 @@ Some widgets read caches written by scripts in `scripts/`. Add them to the host 
 */30 * * * * ~/containers/glance/scripts/aurora_cache.py      # Trondheim aurora outlook (NOAA + Open-Meteo)
 */15 * * * * ~/containers/glance/scripts/cloudflare_cache.py  # htunteza.com edge traffic, rolling 24 h (GraphQL)
 */15 * * * * ~/containers/glance/scripts/goatcounter_cache.py # htunteza.com visitors (GoatCounter API, GOATCOUNTER_TOKEN)
+*/15 * * * * ~/containers/glance/scripts/pocketid_cache.py    # Pocket ID audit log (admin key ~/containers/pocket-id/secrets/api_key)
 17 */6 * * * ~/containers/glance/scripts/openalex_cache.py  # research impact (OpenAlex, anonymous; citations by citing year)
 ```
 Run each once by hand after cloning so the widgets have data immediately.
@@ -67,7 +68,7 @@ cognitive perspectives (cited NN/g and Glance docs/source), judged blind.
 | Page | Left / main | Right |
 |---|---|---|
 | **Home** (landing) | search strip on top; YNAB · Thailand and AI usage side by side; Academic / Professional bookmarks; Research impact (OpenAlex); Research tabs (medRxiv, arXiv stat.ME, arXiv stat.AP+q-bio.PE, My papers) | clock (Pyinmana, Tokyo, Trondheim), Bangkok weather, air quality |
-| **Homelab** | server stats, NextDNS, Tailscale devices, Cloudflare tabs (Tunnel, Access logins, CF Status incidents) | Services (one alphabetical monitor list), Edge traffic and Visitors (htunteza.com), What's Up Docker and releases side by side |
+| **Homelab** | server stats, NextDNS, Tailscale devices, Cloudflare tabs (Tunnel, Access logins, Pocket ID audit log, CF Status incidents); Access shows a red line while Pocket ID has non-routine events in the last 7 days | Services (one alphabetical monitor list), Edge traffic and Visitors (htunteza.com), What's Up Docker and releases side by side |
 | **Fun** | Baseball (MLB scores, r/baseball) and F1 (next race, drivers, teams, r/formula1) side by side; Watch (YouTube); Korean variety subreddits; r/apple and r/ynab | Last.fm, Anime Airing (AniList: my list, popular), xkcd |
 | **Norway** | Trondheim clock, NOK rate (THB, MMK, JPY, USD, EUR) / NRK tabs (Trøndelag, Toppsaker, Norge, Urix) | Trondheim weather, Aurora outlook |
 
@@ -85,6 +86,8 @@ cards. The palette is the `theme` block in `config/glance.yml` (dark default, `e
 preset); with the default theme the page follows the system light/dark setting (CSS media
 query mirroring the `editorial-light` values — keep both in sync). Widget-specific styles are
 prefixed `.ynab-*`, `.usage-*`, `.aurora-*`, `.yt-*`, `.wud-*`, `*-tailscale`. Nav logo: the duck from htunteza.com.
+Log out (Cloudflare Access logout, all *.htunteza.com apps): `branding.custom-footer` holds the link; a `document.head`
+script in `glance.yml` copies it to the header's right end (desktop) and a row under "Change theme" in the mobile menu, then hides the footer.
 Glance v0.8.7: some functions in the upstream docs (e.g. `FloatOr`, `toUpper`) are not in this release.
 
 ---

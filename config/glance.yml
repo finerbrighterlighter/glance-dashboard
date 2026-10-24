@@ -4,6 +4,31 @@ server:
 # Duck mascot from ~/GitHub/hugo_between/static/general (htunteza.com)
 branding:
   logo-url: /assets/brand/duck_mascot.svg
+  # Ends the Cloudflare Access session for every *.htunteza.com app in this browser
+  custom-footer: |
+    <p><a class="logout-link" href="https://tailnet-name.cloudflareaccess.com/cdn-cgi/access/logout" title="Sign out of all htunteza.com apps in this browser">Log out</a></p>
+
+# Glance has no header-link option. This script copies the footer's Log out link (the only
+# copy of the URL) into the header (desktop) and the mobile menu, beside the theme picker,
+# then hides the footer. Without JS the footer link stays. Styles: .logout-* in assets/user.css.
+document:
+  head: |
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const a = document.querySelector("footer .logout-link");
+      const header = document.querySelector(".header");
+      const menu = document.querySelector(".mobile-navigation-actions");
+      if (!a || !header || !menu) return;
+      header.append(a.cloneNode(true));
+      const row = a.cloneNode(false);
+      row.className = "logout-row flex justify-between items-center";
+      row.innerHTML = '<div class="size-h3">Log out</div>'
+        + '<svg class="ui-icon" stroke="var(--color-text-subdue)" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true">'
+        + '<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>';
+      menu.append(row);
+      document.documentElement.classList.add("logout-moved");
+    });
+    </script>
 
 theme:
   # Editorial system shared with the YNAB + usage dashboards

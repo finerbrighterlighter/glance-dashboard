@@ -37,6 +37,15 @@ input,button,select,
 img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 *{box-shadow:none !important}
 
+/* ---------- Log out (moved out of the footer by the document.head script in glance.yml) ----------
+ * desktop: quiet Karla label at the right end of the header, after the theme picker;
+ * mobile: a "Log out" row under "Change theme" in the menu. */
+.header .logout-link{align-self:center;margin-left:2rem;padding:.6rem 0;font:500 1.3rem var(--sans);
+  color:var(--color-text-subdue);white-space:nowrap;text-decoration:none}
+.header .logout-link:hover, .header .logout-link:focus-visible{color:var(--color-primary)}
+.logout-row{margin-top:1rem;min-height:4.4rem;color:var(--color-text-base);text-decoration:none}
+.logout-moved .footer{display:none}
+
 /* ---------- follow system light/dark ----------
  * Glance has no "auto" theme: the scheme is chosen server-side (data-scheme on <html>).
  * When the default theme is active and the OS is in light mode, apply the
