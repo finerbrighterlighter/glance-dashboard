@@ -3,7 +3,7 @@
   show-mobile-header: false
   head-widgets:
     - type: search
-      search-engine: google
+      search-engine: https://wiki.htunteza.com/search?q={QUERY}
       new-tab: true
       autofocus: false
       placeholder: "Decide and act…"
@@ -17,6 +17,9 @@
         - title: Reddit
           shortcut: "!rd"
           url: https://www.reddit.com/search/?q={QUERY}
+        - title: Google
+          shortcut: "!g"
+          url: https://www.google.com/search?q={QUERY}
         - title: Stack Overflow
           shortcut: "!so"
           url: https://stackoverflow.com/search?q={QUERY}
