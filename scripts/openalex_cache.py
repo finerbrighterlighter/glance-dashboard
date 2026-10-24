@@ -6,7 +6,8 @@ one the Hugo site's #metrics sentence uses. Calls per run: author, own works, ci
   headline   cited_by_count, h-index, i10-index, works_count (author record)
   by year    citations binned by the CITING work's publication year. The author record's
              counts_by_year is binned by the cited paper's year, so it is not used.
-  recent     newest citing works, each with the paper(s) of yours it cites
+  recent     citing works newest first by first-seen date (then publication date), each with
+             the paper(s) of yours it cites
   new        citing works first seen in the last 30 days (state kept in assets/openalex/seen.json;
              the first run seeds each work with its publication date, so it does not read "+35")
 Run every 6 h from cron. On failure the previous file is kept.
@@ -85,7 +86,8 @@ def build(today):
     new_30d = sum(1 for c in citing if seen[short_id(c["id"])] >= cutoff)
 
     recent = []
-    for c in sorted(citing, key=lambda c: c["publication_date"] or "", reverse=True)[:4]:
+    # Newest to me first: first-seen date, then publication date. Late-linked citations go on top.
+    for c in sorted(citing, key=lambda c: (seen[short_id(c["id"])], c["publication_date"] or ""), reverse=True)[:4]:
         source = ((c.get("primary_location") or {}).get("source") or {}).get("display_name") or ""
         # Countries of the citing paper's authors (from their institutions), shown as flags;
         # the institutions go in the hover text.
