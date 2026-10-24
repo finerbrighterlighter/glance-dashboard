@@ -17,13 +17,15 @@
 
         - $include: widgets/homelab/tailscale.yml
 
-        # Cloudflare: tunnel `fibrilinux` + Access + platform incidents (ops: ~/Sandbox/cloudflare/CLAUDE.md).
+        # Cloudflare: tunnel `fibrilinux` + Access + Pocket ID audit log + platform incidents (ops: ~/Sandbox/cloudflare/CLAUDE.md).
         # CF_API_TOKEN is read-only: Tunnel, Access audit logs, Account + Zone Analytics.
         - type: group
           widgets:
             - $include: widgets/homelab/cloudflare-tunnel.yml
 
             - $include: widgets/homelab/cloudflare-access.yml
+
+            - $include: widgets/homelab/pocket-id.yml
 
             # Unresolved incidents only: the summary's global indicator rolls up ~480 components
             # (every datacenter), so it reads "outage" most of the time.

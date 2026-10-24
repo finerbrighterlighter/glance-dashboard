@@ -1,0 +1,45 @@
+# Pocket ID audit log: scripts/pocketid_cache.py (cron */15) -> assets/pocketid/stats.json.
+# Tab in the Cloudflare group, after Access. Alerts = non-routine events in the last 7 days (also a red line on Access).
+# Geo from CF headers (Pocket ID CLOUDFLARE_LOCATION_HEADERS); IP shows only its last group.
+- type: custom-api
+  title: Pocket ID
+  title-url: https://id.htunteza.com/settings/audit-log/global
+  cache: 5m
+  url: http://localhost:8080/assets/pocketid/stats.json
+  template: |
+    <div class="flex justify-between text-center">
+      <div class="flex-1"><div class="size-h6">24 h</div><div class="size-h3 color-highlight">{{ .JSON.Int "today" }}</div></div>
+      <div class="flex-1"><div class="size-h6">7 days</div><div class="size-h3 color-highlight">{{ .JSON.Int "week" }}</div></div>
+      <div class="flex-1"><div class="size-h6">30 days</div><div class="size-h3 color-highlight">{{ .JSON.Int "month" }}</div></div>
+    </div>
+    <div class="size-h6 color-subdue text-center margin-bottom-10">sign-ins</div>
+    {{ if gt (.JSON.Int "alert_count") 0 }}
+    <div class="margin-bottom-10">
+      <div class="size-h6 color-negative">{{ .JSON.Int "alert_count" }} to check · 7 days</div>
+      <ul class="list list-gap-4">
+        {{ range .JSON.Array "alerts" }}
+        <li class="flex justify-between gap-10 size-h6">
+          <span class="color-negative text-truncate">{{ .String "event" }}{{ if .String "client" }} · {{ .String "client" }}{{ end }}</span>
+          <span {{ .String "time" | parseTime "rfc3339" | toRelativeTime }}></span>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+    <ul class="list list-gap-10 collapsible-container" data-collapse-after="4">
+      {{ range .JSON.Array "recent" }}
+      <li>
+        <div class="flex justify-between gap-10">
+          <span class="{{ if .Bool "alert" }}color-negative{{ else }}color-highlight{{ end }} text-truncate">{{ .String "event" }}{{ if .String "client" }} · {{ .String "client" }}{{ end }}</span>
+          <span class="size-h6" {{ .String "time" | parseTime "rfc3339" | toRelativeTime }}></span>
+        </div>
+        <ul class="list-horizontal-text size-h6">
+          <li class="text-truncate">{{ .String "device" }}</li>
+          <li>{{ .String "geo" }}</li>
+          <li>{{ .String "ip" }}</li>
+        </ul>
+      </li>
+      {{ else }}
+      <li class="color-subdue">No events yet</li>
+      {{ end }}
+    </ul>

@@ -5,7 +5,15 @@
   url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/access/logs/access_requests?limit=10
   headers:
     Authorization: Bearer ${CF_API_TOKEN}
+  # Red line when Pocket ID logged a non-routine event in the last 7 days (scripts/pocketid_cache.py, widget pocket-id.yml).
+  subrequests:
+    pocketid:
+      url: http://localhost:8080/assets/pocketid/stats.json
   template: |
+    {{ $pid := .Subrequest "pocketid" }}
+    {{ if and $pid (gt ($pid.JSON.Int "alert_count") 0) }}
+      <p class="color-negative size-h6 margin-bottom-10">Pocket ID: {{ $pid.JSON.Int "alert_count" }} event(s) to check, 7 days → Pocket ID tab</p>
+    {{ end }}
     {{ if not (.JSON.Bool "success") }}
       <p class="color-negative">Cloudflare API error {{ .Response.StatusCode }}</p>
     {{ else }}
