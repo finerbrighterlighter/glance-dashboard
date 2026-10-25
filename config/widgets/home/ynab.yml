@@ -5,7 +5,7 @@
   title: YNAB · Thailand
   title-url: https://ynab.htunteza.com
   cache: 30m
-  url: http://localhost:8080/assets/ynab/ynab.json
+  url: http://localhost:3080/assets/ynab/ynab.json
   template: |
     {{ $thr := 0.6 }}{{ if ne (.JSON.String "p_over_threshold") "" }}{{ $thr = .JSON.Float "p_over_threshold" }}{{ end }}
     <div class="ynab">

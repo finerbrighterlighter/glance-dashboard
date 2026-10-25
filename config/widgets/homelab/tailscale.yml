@@ -8,7 +8,7 @@
   subrequests:
     names:
       # nodeId -> MagicDNS name, written by scripts/tailscale_names.sh (shared devices have no name in the API)
-      url: http://localhost:8080/assets/tailscale/names.json
+      url: http://localhost:3080/assets/tailscale/names.json
   # Own devices first (pass 0), then devices shared into the tailnet (pass 1).
   # Dots: primary = update available, red = offline. Hover shows the IP. Styles: .*-tailscale in assets/user.css.
   template: |

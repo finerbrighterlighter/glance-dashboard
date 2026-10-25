@@ -2,7 +2,7 @@
   title: AI usage
   title-url: https://usage.htunteza.com
   cache: 5m
-  url: https://fibrilinux.tailnet-name.ts.net:8084/api/now
+  url: http://127.0.0.1:8084/api/now
   template: |
     {{ $now := .JSON.Int "now" }}{{ $prev := "" }}
     <div class="usage">

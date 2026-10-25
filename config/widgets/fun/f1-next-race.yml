@@ -1,7 +1,7 @@
 - type: custom-api
   title: Next Race
   cache: 1h
-  url: http://localhost:8080/assets/f1/next.json
+  url: http://localhost:3080/assets/f1/next.json
   template: |
     <div class="flex flex-column gap-10">
       {{ $session := index (.JSON.Array "race") 0 }}

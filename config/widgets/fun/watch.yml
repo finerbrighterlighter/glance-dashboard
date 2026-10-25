@@ -9,7 +9,7 @@
   title: Watch
   frameless: true
   cache: 30m
-  url: http://localhost:8080/assets/youtube/videos.json
+  url: http://localhost:3080/assets/youtube/videos.json
   template: |
     <div class="carousel-container">
       <div class="cards-horizontal carousel-items-container">

@@ -4,7 +4,7 @@
   title: Visitors · htunteza.com
   title-url: https://analytics.htunteza.com/
   cache: 5m
-  url: http://localhost:8080/assets/goatcounter/stats.json
+  url: http://localhost:3080/assets/goatcounter/stats.json
   template: |
     <div class="flex justify-between text-center">
       <div class="flex-1"><div class="size-h6">Today</div><div class="size-h3 color-highlight">{{ .JSON.String "today" }}</div></div>

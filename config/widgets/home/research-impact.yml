@@ -5,7 +5,7 @@
   title: Research impact · OpenAlex
   title-url: https://openalex.org/authors/A5065083669
   cache: 30m
-  url: http://localhost:8080/assets/openalex/impact.json
+  url: http://localhost:3080/assets/openalex/impact.json
   template: |
     <div class="oa">
       <div class="oa-kpis">

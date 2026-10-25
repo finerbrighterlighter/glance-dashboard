@@ -5,7 +5,7 @@
   title: Pocket ID
   title-url: https://id.htunteza.com/settings/audit-log/global
   cache: 5m
-  url: http://localhost:8080/assets/pocketid/stats.json
+  url: http://localhost:3080/assets/pocketid/stats.json
   template: |
     <div class="flex justify-between text-center">
       <div class="flex-1"><div class="size-h6">24 h</div><div class="size-h3 color-highlight">{{ .JSON.Int "today" }}</div></div>

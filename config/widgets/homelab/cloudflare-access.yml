@@ -8,7 +8,7 @@
   # Red line when Pocket ID logged a non-routine event in the last 7 days (scripts/pocketid_cache.py, widget pocket-id.yml).
   subrequests:
     pocketid:
-      url: http://localhost:8080/assets/pocketid/stats.json
+      url: http://localhost:3080/assets/pocketid/stats.json
   template: |
     {{ $pid := .Subrequest "pocketid" }}
     {{ if and $pid (gt ($pid.JSON.Int "alert_count") 0) }}

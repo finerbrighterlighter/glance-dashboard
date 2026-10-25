@@ -16,7 +16,7 @@ cp .env.example .env
 docker compose up -d
 ```
 
-Then open Glance in your browser (compose publishes container port 8080 on host 3080):
+Then open Glance in your browser (Glance runs on the host network and listens on port 3080, set by `server.port` in `glance.yml`):
 ```
 http://localhost:3080
 ```
@@ -32,7 +32,7 @@ After copying `.env.example` → `.env`, fill in the required API keys:
 - Last.fm
 - NextDNS
 - WAQI (air quality)
-- `WUD_URL=wud:3000` (Glance joins WUD's `wud_default` network; WUD must be running first)
+- `WUD_URL=127.0.0.1:8083` (Glance uses the host network, so it reaches WUD on its loopback port)
 
 Some widgets read caches written by scripts in `scripts/`. Add them to the host crontab
 (they need `tailscale` and `uvx` on the host):
@@ -127,3 +127,9 @@ docker compose up -d
 - `.env` is intentionally ignored by Git
 - This repo is meant to be reproducible, not stateful
 - If something breaks, delete the folder and redeploy — no data is lost
+## Host network (since 2026-10-26)
+
+Glance uses `network_mode: host`. Tailscale 1.104 binds the Tailscale Serve listeners to the `tailscale0` device.
+A container on a Docker bridge network cannot reach `https://fibrilinux.tailnet-name.ts.net:<port>`, so its monitor checks failed.
+On the host network, the Services monitor probes each Serve-backed service on `http://127.0.0.1:<port>` through `check-url`.
+Asset subrequests use `http://localhost:3080/assets/...`.

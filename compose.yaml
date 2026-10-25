@@ -9,19 +9,14 @@ services:
       - /etc/localtime:/etc/localtime:ro
       # Optionally, also mount docker socket if you want to use the docker containers widget
       - /var/run/docker.sock:/var/run/docker.sock:ro
-    ports:
-      - 3080:8080
+    # Host network: Tailscale 1.104 binds Serve listeners to tailscale0 only, so a
+    # bridge-networked container cannot reach https://<host>.ts.net:<port>. On the host
+    # network, Glance probes services on 127.0.0.1 instead. Listens on server.port 3080.
+    network_mode: host
     env_file: .env
-    networks:
-      - default
-      - wud_default
     labels:
       glance.name: Glance
       glance.icon: sh:glance
       glance.url: https://home.htunteza.com
       glance.description: Personal Dashboard
       glance.hide: "true"
-
-networks:
-  wud_default:
-    external: true

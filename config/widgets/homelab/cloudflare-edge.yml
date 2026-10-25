@@ -4,7 +4,7 @@
   title: Edge · htunteza.com
   title-url: https://dash.cloudflare.com/${CF_ACCOUNT_ID}/htunteza.com/analytics/traffic
   cache: 5m
-  url: http://localhost:8080/assets/cloudflare/edge.json
+  url: http://localhost:3080/assets/cloudflare/edge.json
   template: |
     <div class="flex justify-between text-center">
       <div class="flex-1"><div class="size-h6">Requests</div><div class="size-h3 color-highlight">{{ .JSON.String "requests" }}</div></div>

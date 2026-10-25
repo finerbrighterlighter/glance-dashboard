@@ -5,7 +5,7 @@
   title: Aurora · Trondheim
   title-url: https://www.swpc.noaa.gov/products/aurora-30-minute-forecast
   cache: 15m
-  url: http://localhost:8080/assets/aurora/aurora.json
+  url: http://localhost:3080/assets/aurora/aurora.json
   template: |
     <div class="aurora">
       <div class="aurora-verdict {{ .JSON.String "verdict_level" }}">{{ .JSON.String "verdict" }}</div>

@@ -21,7 +21,7 @@
                 - type: custom-api
                   title: Drivers
                   cache: 1d
-                  url: http://localhost:8080/assets/f1/drivers.json
+                  url: http://localhost:3080/assets/f1/drivers.json
                   template: |
                     <ul class="list collapsible-container" data-collapse-after="5">
                       {{ range $i, $v := .JSON.Array "drivers_championship" }}
@@ -37,7 +37,7 @@
                 - type: custom-api
                   title: Teams
                   cache: 1d
-                  url: http://localhost:8080/assets/f1/constructors.json
+                  url: http://localhost:3080/assets/f1/constructors.json
                   template: |
                     <ul class="list collapsible-container" data-collapse-after="5">
                       {{ range $i, $v := .JSON.Array "constructors_championship" }}
