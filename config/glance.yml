@@ -29,6 +29,15 @@ document:
       menu.append(row);
       document.documentElement.classList.add("logout-moved");
     });
+    // Log out ends two sessions: Access (this site's /cdn-cgi/access/logout revokes it for every app),
+    // then Pocket ID, whose sign-out page needs one click. Without JS the link still ends Access.
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest('a[href$="/cdn-cgi/access/logout"]');
+      if (!a) return;
+      e.preventDefault();
+      fetch("/cdn-cgi/access/logout", { credentials: "same-origin" })
+        .finally(() => { location.href = "https://id.htunteza.com/logout"; });
+    });
     </script>
 
 theme:
