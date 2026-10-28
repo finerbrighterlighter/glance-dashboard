@@ -6,6 +6,9 @@
   title: Services · edge
   cache: 1m
   sites:
+    - title: analytics.htunteza.com
+      url: https://analytics.htunteza.com
+      icon: mdi:chart-areaspline
     - title: home.htunteza.com
       url: https://home.htunteza.com
       icon: sh:glance
@@ -22,9 +25,6 @@
       url: https://share.htunteza.com
       check-url: https://share.htunteza.com/s/health
       icon: mdi:share-variant
-    - title: analytics.htunteza.com
-      url: https://analytics.htunteza.com
-      icon: mdi:chart-areaspline
     - title: usage.htunteza.com
       url: https://usage.htunteza.com
       icon: mdi:gauge
