@@ -142,6 +142,9 @@ column) and end (Norway, last column). They depend on `.mobile-navigation-icons`
 `.mobile-navigation-input` and the page list's `.nav-item` / `.nav-item-current`. Styles: `.page-arrow`.
 Glance's column pills are hidden (CSS `:has()` on the column radios), so the phone bar is the same on every page:
 ‹ | ↑ top | ☰ pages | ›.
+Phones also warm the other pages: 1.5 s after a page loads, the script requests each other page's
+`/api/pages/<slug>/content/` in turn, so their widget caches on the server are fresh and a page switch renders from
+cache (measured 2026-10-29: Norway 5.0 s with expired caches, 43 ms warm). Skipped with Save-Data; ~0.4 MB per visit.
 Symbols: iOS draws some of Glance's own pseudo-element symbols (↗ after bookmarks and visited links, ◀ on summaries)
 as colour emoji. `assets/user.css` re-sets them with U+FE0E (text presentation) so every device shows the same glyph.
 Country flags stay emoji on purpose (no text form). In our own templates use only symbols without an emoji form

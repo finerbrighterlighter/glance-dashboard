@@ -135,6 +135,21 @@ document:
       bar.append(next);
       sync();
     });
+    // Phones: after this page has loaded, request the other pages' content one by one in the background
+    // (/api/pages/<slug>/content/, the URL Glance's page.js uses). That refreshes their widget caches on the server,
+    // so switching pages renders from cache (tens of ms instead of up to ~5 s for an expired cache). Skipped when
+    // the browser asks to save data. ~0.4 MB per visit.
+    window.addEventListener("load", () => {
+      if (!window.matchMedia("(pointer: coarse)").matches) return;
+      if (navigator.connection && navigator.connection.saveData) return;
+      const slugs = Array.from(document.querySelectorAll(".mobile-navigation-page-links .nav-item:not(.nav-item-current)"))
+        .map((a) => (a.getAttribute("href") || "").replace(/^\/+|\/+$/g, "")).filter(Boolean);
+      setTimeout(async () => {
+        for (const slug of slugs) {
+          try { await fetch("/api/pages/" + slug + "/content/", { credentials: "same-origin" }); } catch (err) { /* offline: skip */ }
+        }
+      }, 1500);
+    });
     </script>
 
 theme:
