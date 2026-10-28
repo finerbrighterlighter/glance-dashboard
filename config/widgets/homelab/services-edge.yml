@@ -1,4 +1,4 @@
-# Public *.htunteza.com hosts and Workers: what the internet sees (the host tabs link to the tailnet instead).
+# Public *.htunteza.com hosts and Workers, alphabetical: what the internet sees (the host tabs link to the tailnet instead).
 # Hosts behind Cloudflare Access are checked without login: Access answers its sign-in page (200), so green means
 # Cloudflare edge + Access for that host are up, not the backend (the host tabs check the backends).
 # Shown as a tab in the edge group on the homelab page, next to edge traffic and visitors.
