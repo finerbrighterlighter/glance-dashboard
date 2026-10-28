@@ -33,6 +33,7 @@ assets/cloudflare/
 assets/goatcounter/
 assets/openalex/
 assets/pocketid/
+assets/usage/
 assets/cronwatch/
 
 # glance-agent config holds the token

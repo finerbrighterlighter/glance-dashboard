@@ -65,6 +65,7 @@ Some widgets read caches written by scripts in `scripts/`. Add them to the cront
 */15 * * * * ~/containers/glance/scripts/cloudflare_cache.py  # htunteza.com edge traffic, rolling 24 h (GraphQL)
 */15 * * * * ~/containers/glance/scripts/goatcounter_cache.py # htunteza.com visitors (GoatCounter API, GOATCOUNTER_TOKEN)
 */15 * * * * ~/containers/glance/scripts/pocketid_cache.py    # Pocket ID audit log (admin key ~/containers/pocket-id/secrets/api_key)
+*/5 * * * *  ~/containers/glance/scripts/usage_cache.py      # copy of fibrilinux's AI usage /api/now (kept while the laptop is down)
 17 */6 * * * ~/containers/glance/scripts/openalex_cache.py  # research impact (OpenAlex, anonymous; citations by citing year)
 ```
 
@@ -92,7 +93,7 @@ The same files run on both hosts. Only `.env` and `agent/agent.yml` differ.
 | Every Tailscale Serve port equals its backend port (Glance also keeps `:443`) | `${FIBRILINUX_CHECK}:<port>` and `${ORANGEFI_CHECK}:<port>` then work from both hosts. |
 | Host Services tabs link to tailnet ports; public `*.htunteza.com` hosts are on the Services · edge tab | A click opens the service on its host. The exception is Pocket ID, which works only at `id.htunteza.com` (passkey origin). |
 | A health check never uses a URL behind Cloudflare Access | Glance cannot log in, and the Access sign-in page answers 200 when the backend is down. Edge entries behind Access only show that Cloudflare and Access answer. |
-| Widgets whose data exists only on fibrilinux read it there | `ynab`, `cronwatch` (fibrilinux tab), `ai-usage` and WUD (fibrilinux tab) use `${FIBRILINUX_CHECK}`. When the laptop is down, these widgets show errors. |
+| Widgets whose data exists only on fibrilinux read it there | `ynab`, `cronwatch` (fibrilinux tab) and WUD (fibrilinux tab) use `${FIBRILINUX_CHECK}`; when the laptop is down they show errors. `ai-usage` reads a copy on orangefi instead (last known numbers + "last updated … ago"). |
 | Glance expands `${VAR}` inside YAML comments too | Never write a placeholder such as `${X}` in a comment. A missing variable stops Glance from starting. |
 
 ---
@@ -115,7 +116,7 @@ Widgets that read other local projects:
 |---|---|
 | **Cron jobs** (one tab per host) | `assets/cronwatch/status.json`, written every 30 min by `~/Scripts/cron_watch.sh` on each host (the same checks that send the Telegram alerts). Failed jobs show first, with the reason and the start time. The header turns red with "watcher stale" when the file is older than 45 min. |
 | **YNAB · Thailand** | `assets/ynab/ynab.json` on fibrilinux, written 4x/day by `~/Sandbox/ynab/glance.py` |
-| **AI usage** | the usage dashboard's `/api/now` on fibrilinux (:8084) |
+| **AI usage** | `assets/usage/now.json`: a copy of the usage dashboard's `/api/now` on fibrilinux (:8084), refreshed every 5 min on orangefi by `scripts/usage_cache.py`; shows "last updated … ago", red after 15 min |
 | **Server stats** | `glance-agent` on each host (:27973, token `AGENT_TOKEN`) |
 | **What's Up Docker** (one tab per host) | each host's WUD (:8083). orangefi pins WUD to the digest fibrilinux runs: WUD 9.6.0+ needs an admin login, and the widget calls the API without auth. |
 
@@ -172,7 +173,7 @@ Not tracked:
 - `agent/agent.yml` — contains the agent token
 - runtime data / Docker state
 - widget caches (`assets/f1`, `assets/youtube`, `assets/tailscale`, `assets/aurora`, `assets/cloudflare`,
-  `assets/goatcounter`, `assets/openalex`, `assets/pocketid`, `assets/cronwatch`) and `assets/ynab`
+  `assets/goatcounter`, `assets/openalex`, `assets/pocketid`, `assets/usage`, `assets/cronwatch`) and `assets/ynab`
 
 ---
 

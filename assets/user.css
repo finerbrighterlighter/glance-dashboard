@@ -249,3 +249,6 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 /* Phones: hide Glance's column pills; the ‹ › arrows walk the columns instead, so the bar is the same on every page:
    ‹ | ↑ top | ☰ pages | ›. The radios stay in the DOM (the arrow script selects them). */
 .mobile-navigation-icons > label:has(> .mobile-navigation-input[name="column"]){display:none}
+
+/* AI usage: "updated … ago" line of the cached copy (red when stale). */
+.usage-updated{margin-bottom:8px;color:var(--color-text-subdue)}

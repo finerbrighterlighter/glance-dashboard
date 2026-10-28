@@ -2,10 +2,15 @@
   title: AI usage
   title-url: https://usage.htunteza.com
   cache: 5m
-  # Data lives on fibrilinux only: both Glance instances read it there (FIBRILINUX_CHECK, see services.yml).
-  url: ${FIBRILINUX_CHECK}:8084/api/now
+  # Copy of fibrilinux's usage dashboard /api/now, refreshed every 5 min on orangefi by scripts/usage_cache.py, so the
+  # last numbers stay visible while the laptop is down. "last updated … ago" turns red when the copy is older than 15 min.
+  url: http://localhost:3080/assets/usage/now.json
   template: |
     {{ $now := .JSON.Int "now" }}{{ $prev := "" }}
+    {{ $upd := .JSON.String "updated_at" | parseTime "rfc3339" }}
+    <div class="usage-updated size-h6{{ if not ($upd.After (offsetNow "-15m")) }} color-negative{{ end }}">
+      last updated <span {{ $upd | toRelativeTime }}></span> ago{{ if not ($upd.After (offsetNow "-15m")) }} · laptop unreachable, showing the last known numbers{{ end }}
+    </div>
     <div class="usage">
       {{ range .JSON.Array "cards" }}
       {{ $p := .String "provider" }}
