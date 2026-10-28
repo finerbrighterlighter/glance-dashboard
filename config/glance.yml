@@ -14,6 +14,7 @@ branding:
 # Glance has no header-link option. This script copies the footer's Log out link (the only
 # copy of the URL) into the header (desktop) and the mobile menu, beside the theme picker,
 # then hides the footer. Without JS the footer link stays. Styles: .logout-* in assets/user.css.
+# The same script adds swipe between tabs of group widgets on phones (see the comment inside).
 document:
   head: |
     <script>
@@ -40,6 +41,41 @@ document:
       fetch("/cdn-cgi/access/logout", { credentials: "same-origin" })
         .finally(() => { location.href = "https://id.htunteza.com/logout"; });
     });
+    // Phones: swipe left/right on a tab group's content to change tab (Glance only switches on a tap of the
+    // tab title). The swipe clicks the next/previous [role="tab"], so Glance's own tab logic runs. Depends on
+    // the class widget-type-group and the ARIA roles tablist/tab + aria-selected; if Glance changes them,
+    // swiping silently does nothing and tapping still works. Skips sideways-scrollable content (wide tables).
+    // No template literals here: Glance would expand dollar-brace as a config variable.
+    (() => {
+      let x0 = null, y0 = 0, group = null, target = null;
+      const scrollsSideways = (node, stop) => {
+        for (let n = node; n && n !== stop; n = n.parentElement) {
+          const ox = getComputedStyle(n).overflowX;
+          if ((ox === "auto" || ox === "scroll") && n.scrollWidth > n.clientWidth + 1) return true;
+        }
+        return false;
+      };
+      document.addEventListener("touchstart", (e) => {
+        x0 = null;
+        if (e.touches.length !== 1 || !e.target.closest) return;
+        const g = e.target.closest(".widget-type-group");
+        if (!g || e.target.closest('[role="tablist"]')) return;
+        group = g; target = e.target; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener("touchend", (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy) || scrollsSideways(target, group)) return;
+        const tabs = Array.from(group.querySelectorAll('[role="tablist"] [role="tab"]'));
+        const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+        const next = i < 0 ? null : tabs[i + (dx < 0 ? 1 : -1)];
+        if (!next) return;
+        next.click();
+        next.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+        e.stopPropagation();
+      });
+    })();
     </script>
 
 theme:

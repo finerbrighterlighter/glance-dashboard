@@ -130,6 +130,10 @@ prefixed `.ynab-*`, `.usage-*`, `.aurora-*`, `.yt-*`, `.wud-*`, `.cronwatch-*`, 
 Log out (Cloudflare Access logout, all *.htunteza.com apps): `branding.custom-footer` holds the link; a `document.head`
 script in `glance.yml` copies it to the header's right end (desktop) and a row under "Change theme" in the mobile menu, then hides the footer.
 Glance v0.8.7: some functions in the upstream docs (e.g. `FloatOr`, `toUpper`) are not in this release.
+Phones: a swipe left or right on a tab group's content changes tab (Glance only switches on a tap of the tab title).
+The script in `glance.yml` clicks the next `[role="tab"]`, so Glance's own tab logic runs. It depends on the class
+`widget-type-group` and the ARIA roles `tablist`/`tab` with `aria-selected`. After a Glance update, test it once:
+if Glance renamed those, swiping does nothing and tapping still works.
 
 ---
 
