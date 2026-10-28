@@ -224,3 +224,12 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .cronwatch-ok{margin-top:.75rem}
 .cronwatch-ok summary{cursor:pointer;list-style-position:inside}
 .cronwatch-ok ul{margin-top:.5rem}
+
+/* Touch screens: ‹ › buttons beside group-widget tab bars (script in config/glance.yml). The tab bar between them
+   scrolls sideways; the buttons stay put. */
+.widget-group-header.tab-arrows{display:flex;align-items:center;gap:4px}
+.widget-group-header.tab-arrows > [role="tablist"]{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.widget-group-header.tab-arrows > [role="tablist"]::-webkit-scrollbar{display:none}
+.tab-arrow{flex:none;min-width:44px;min-height:44px;font-size:1.6rem;line-height:1;background:none;border:0;
+  color:var(--color-primary);cursor:pointer}
+.tab-arrow:disabled{color:var(--color-text-subdue);opacity:.35;cursor:default}
