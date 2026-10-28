@@ -138,6 +138,10 @@ buttons do not appear and tapping still works. Styles: `.tab-arrow` in `assets/u
 Phones also get ‹ › at the two ends of Glance's bottom bar: previous/next page in the order of the page list
 (Home, Homelab, Fun, Norway), greyed out on the first/last page. They depend on `.mobile-navigation-icons` and the
 page list's `.nav-item` / `.nav-item-current`. Styles: `.page-arrow`.
+Symbols: iOS draws some of Glance's own pseudo-element symbols (↗ after bookmarks and visited links, ◀ on summaries)
+as colour emoji. `assets/user.css` re-sets them with U+FE0E (text presentation) so every device shows the same glyph.
+Country flags stay emoji on purpose (no text form). In our own templates use only symbols without an emoji form
+(→, ●, ‹ ›), or add U+FE0E after one that has.
 
 ---
 

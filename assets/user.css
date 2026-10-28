@@ -238,3 +238,11 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .page-arrow{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
   font-size:1.6rem;line-height:1;color:var(--color-primary);text-decoration:none}
 .page-arrow-off{color:var(--color-text-subdue);opacity:.35}
+
+/* Same symbols on every device: iOS draws some of Glance's pseudo-element symbols as colour emoji (blue ↗ boxes).
+   U+FE0E (variation selector 15) asks for the plain text glyph; font-variant-emoji backs it up where supported.
+   Selectors copied from Glance v0.8.7 bundle.css; if Glance changes them, iOS shows emoji again (harmless). */
+.bookmarks-link:not(.bookmarks-link-no-arrow)::after,
+.visited-indicator:not(.text-truncate)::after,
+.visited-indicator.text-truncate::before{content:"\2197\FE0E";font-variant-emoji:text}
+.summary::after{content:"\25C0\FE0E";font-variant-emoji:text}
