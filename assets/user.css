@@ -212,3 +212,15 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .oa-bar{width:70%;min-height:1px;background:var(--color-text-subdue);opacity:.55}
 .oa-year:last-child .oa-bar{background:var(--color-primary);opacity:1}
 .oa-y{position:absolute;bottom:-1.3rem;font:400 1rem var(--sans);color:var(--color-text-subdue)}
+
+/* ---------- Cron jobs (widgets/homelab/cronwatch.yml): failures first, ok jobs in a tap-to-open list ---------- */
+.cronwatch-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.25rem 1rem;margin-bottom:.75rem}
+.cronwatch-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .6rem}
+.cronwatch-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;margin-right:.4rem;
+  background-color:var(--color-positive)}
+.cronwatch-name .cronwatch-dot{margin-right:0;align-self:center}
+.cronwatch-fail{background-color:var(--color-negative)}
+.cronwatch-sub{padding-left:calc(8px + .6rem);overflow-wrap:anywhere}
+.cronwatch-ok{margin-top:.75rem}
+.cronwatch-ok summary{cursor:pointer;list-style-position:inside}
+.cronwatch-ok ul{margin-top:.5rem}

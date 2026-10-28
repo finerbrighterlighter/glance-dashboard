@@ -3,21 +3,25 @@
   columns:
     - size: small
       widgets:
+        # One card per host, both from glance-agent (agent/), so this file is the same on both Glance
+        # instances: the *_CHECK variables are loopback on that host, tailnet name on the other (see services.yml).
         - type: server-stats
           servers:
-            - type: local
+            - type: remote
               name: Fibrilinux
-              hide-mountpoints-by-default: true
-              mountpoints:
-                "/":
-                  hide: false
-                  name: Root
+              url: ${FIBRILINUX_CHECK}:27973
+              token: ${AGENT_TOKEN}
+            - type: remote
+              name: Orangefi
+              url: ${ORANGEFI_CHECK}:27973
+              token: ${AGENT_TOKEN}
 
         - $include: widgets/homelab/nextdns.yml
 
         - $include: widgets/homelab/tailscale.yml
 
-        # Cloudflare: tunnel `fibrilinux` + Access + Pocket ID audit log + platform incidents (ops: ~/Sandbox/cloudflare/CLAUDE.md).
+        # Cloudflare: tunnels `fibrilinux` + `orangefi` (one tab each) + Access + Pocket ID audit log + platform incidents
+        # (ops: ~/Sandbox/cloudflare/CLAUDE.md).
         # CF_API_TOKEN is read-only: Tunnel, Access audit logs, Account + Zone Analytics.
         - type: group
           widgets:
@@ -52,11 +56,17 @@
 
     - size: full
       widgets:
-        - $include: widgets/homelab/services.yml
+        # One column per host (Cron + Services tabs); first so phones see it on the opening screen.
+        - $include: widgets/homelab/hosts.yml
 
-        - $include: widgets/homelab/cloudflare-edge.yml
+        # Public site: Workers + public paths, edge traffic, visitors.
+        - type: group
+          widgets:
+            - $include: widgets/homelab/services-edge.yml
 
-        - $include: widgets/homelab/goatcounter.yml
+            - $include: widgets/homelab/cloudflare-edge.yml
+
+            - $include: widgets/homelab/goatcounter.yml
 
         - type: split-column
           max-columns: 2

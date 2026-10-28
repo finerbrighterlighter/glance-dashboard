@@ -5,6 +5,7 @@
   title: Pocket ID
   title-url: https://id.htunteza.com/settings/audit-log/global
   cache: 5m
+  # Written on orangefi by scripts/pocketid_cache.py (cron */15; Pocket ID moved there 2026-10-29).
   url: http://localhost:3080/assets/pocketid/stats.json
   template: |
     <div class="flex justify-between text-center">

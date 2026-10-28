@@ -8,6 +8,7 @@
   # Red line when Pocket ID logged a non-routine event in the last 7 days (scripts/pocketid_cache.py, widget pocket-id.yml).
   subrequests:
     pocketid:
+      # Written on orangefi by scripts/pocketid_cache.py (cron */15; Pocket ID moved there 2026-10-29).
       url: http://localhost:3080/assets/pocketid/stats.json
   template: |
     {{ $pid := .Subrequest "pocketid" }}

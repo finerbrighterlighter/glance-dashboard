@@ -1,0 +1,40 @@
+# Public *.htunteza.com hosts and Workers: what the internet sees (the host tabs link to the tailnet instead).
+# Hosts behind Cloudflare Access are checked without login: Access answers its sign-in page (200), so green means
+# Cloudflare edge + Access for that host are up, not the backend (the host tabs check the backends).
+# Shown as a tab in the edge group on the homelab page, next to edge traffic and visitors.
+- type: monitor
+  title: Services · edge
+  cache: 1m
+  sites:
+    - title: home.htunteza.com
+      url: https://home.htunteza.com
+      icon: sh:glance
+    - title: id.htunteza.com
+      url: https://id.htunteza.com
+      check-url: https://id.htunteza.com/healthz
+      alt-status-codes: [204]
+      icon: sh:pocket-id
+    # Public MCP host (tunnel orangefi): OAuth, metadata and /wiki live here; no Access app on this host.
+    - title: mcp.htunteza.com/wiki
+      url: https://mcp.htunteza.com/health
+      icon: sh:obsidian
+    - title: share.htunteza.com
+      url: https://share.htunteza.com
+      check-url: https://share.htunteza.com/s/health
+      icon: mdi:share-variant
+    - title: analytics.htunteza.com
+      url: https://analytics.htunteza.com
+      icon: mdi:chart-areaspline
+    - title: usage.htunteza.com
+      url: https://usage.htunteza.com
+      icon: mdi:gauge
+    - title: wiki.htunteza.com
+      url: https://wiki.htunteza.com
+      icon: sh:obsidian
+    # Access bypass app wiki-mcp-bypass: public without login.
+    - title: wiki.htunteza.com/mcp
+      url: https://wiki.htunteza.com/health
+      icon: sh:obsidian
+    - title: ynab.htunteza.com
+      url: https://ynab.htunteza.com
+      icon: sh:ynab

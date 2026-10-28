@@ -1,0 +1,13 @@
+# Copy to agent/agent.yml (gitignored) and set token = AGENT_TOKEN from .env.
+# Loopback only: tailscale serve owns :27973 on the tailnet address (same rule as Glance :3080).
+server:
+  host: 127.0.0.1
+  port: 27973
+  token: ""
+system:
+  hide-mountpoints-by-default: true
+  mountpoints:
+    # Host root, bind-mounted read-only in compose.yaml
+    "/hostfs":
+      hide: false
+      name: Root

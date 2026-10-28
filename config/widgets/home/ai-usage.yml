@@ -2,7 +2,8 @@
   title: AI usage
   title-url: https://usage.htunteza.com
   cache: 5m
-  url: http://127.0.0.1:8084/api/now
+  # Data lives on fibrilinux only: both Glance instances read it there (FIBRILINUX_CHECK, see services.yml).
+  url: ${FIBRILINUX_CHECK}:8084/api/now
   template: |
     {{ $now := .JSON.Int "now" }}{{ $prev := "" }}
     <div class="usage">

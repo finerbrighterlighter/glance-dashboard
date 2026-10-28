@@ -73,6 +73,10 @@ cognitive perspectives (cited NN/g and Glance docs/source), judged blind.
 | **Norway** | Trondheim clock, NOK rate (THB, MMK, JPY, USD, EUR) / NRK tabs (Trøndelag, Toppsaker, Norge, Urix) | Trondheim weather, Aurora outlook |
 
 Widgets that read other local projects:
+- **Cron jobs** (Homelab, top of the main column) — `assets/cronwatch/status.json`, written every
+  30 min by `~/Scripts/cron_watch.sh` (the same checks that send the Telegram alerts). Failed jobs
+  show first, with the reason and the start time. A tap opens the list of ok jobs. The header
+  turns red with "watcher stale" when the file is older than 45 min.
 - **YNAB · Thailand** — `assets/ynab/ynab.json`, written 4x/day by `~/Sandbox/ynab/glance.py`
   (the YNAB dashboard's Now-tab numbers). Title links to the YNAB dashboard (:8086).
 - **AI usage** — the usage dashboard's `/api/now` over Tailscale Serve (:8084); the dashboard
@@ -108,7 +112,7 @@ Tracked in Git:
 Not tracked:
 - `.env` — contains secrets
 - runtime data / Docker state
-- widget caches (`assets/f1`, `assets/youtube`, `assets/tailscale`, `assets/aurora`) and `assets/ynab`
+- widget caches (`assets/f1`, `assets/youtube`, `assets/tailscale`, `assets/aurora`, `assets/cronwatch`) and `assets/ynab`
 
 ---
 

@@ -1,16 +1,18 @@
+# One tab per tunnel (one remote-managed tunnel per machine, see ~/Sandbox/cloudflare/CLAUDE.md):
+# CF_TUNNEL_ID = fibrilinux, CF_TUNNEL_ID_ORANGEFI = orangefi. Template and auth header shared via anchors.
 - type: custom-api
-  title: Tunnel
+  title: Tunnel · fibrilinux
   title-url: https://one.dash.cloudflare.com/${CF_ACCOUNT_ID}/networks/connectors
   cache: 1m
   url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID}
-  headers:
+  headers: &cf_auth
     Authorization: Bearer ${CF_API_TOKEN}
   subrequests:
     routes:
       url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID}/configurations
       headers:
         Authorization: Bearer ${CF_API_TOKEN}
-  template: |
+  template: &cf_tunnel_template |
     {{ if not (.JSON.Bool "success") }}
       <p class="color-negative">Cloudflare API error {{ .Response.StatusCode }}</p>
     {{ else }}
@@ -31,3 +33,15 @@
         {{ end }}{{ end }}
       </ul>
     {{ end }}
+
+- type: custom-api
+  title: Tunnel · orangefi
+  title-url: https://one.dash.cloudflare.com/${CF_ACCOUNT_ID}/networks/connectors
+  cache: 1m
+  url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID_ORANGEFI}
+  headers: *cf_auth
+  subrequests:
+    routes:
+      url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID_ORANGEFI}/configurations
+      headers: *cf_auth
+  template: *cf_tunnel_template

@@ -1,5 +1,8 @@
 services:
   glance:
+    # Dashboard runs on orangefi only: its .env sets COMPOSE_PROFILES=dashboard. fibrilinux runs just
+    # glance-agent; its widget data is served by ~/Sandbox/glance_assets (2026-10-29).
+    profiles: [dashboard]
     container_name: glance
     image: glanceapp/glance
     restart: unless-stopped
@@ -19,4 +22,16 @@ services:
       glance.icon: sh:glance
       glance.url: https://home.htunteza.com
       glance.description: Personal Dashboard
+      glance.hide: "true"
+
+  # System metrics for the server-stats widget (both hosts run one; see agent/agent.example.yml).
+  glance-agent:
+    container_name: glance-agent
+    image: glanceapp/agent
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./agent/agent.yml:/app/config/agent.yml:ro
+      - /:/hostfs:ro
+    labels:
       glance.hide: "true"
