@@ -15,7 +15,7 @@ branding:
 # copy of the URL) into the header (desktop) and the mobile menu, beside the theme picker,
 # then hides the footer. Without JS the footer link stays. Styles: .logout-* in assets/user.css.
 # The same script adds ‹ › tab buttons to group widgets on touch screens and ‹ › page buttons to the
-# phone bottom bar (see the comments inside).
+# phone bottom bar that walk columns, then pages (see the comments inside).
 document:
   head: |
     <script>
@@ -88,24 +88,52 @@ document:
       new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
       document.addEventListener("DOMContentLoaded", scan);
     })();
-    // Phones: ‹ › at the two ends of Glance's bottom bar (.mobile-navigation-icons) go to the previous/next page,
-    // in the order of the page list (.mobile-navigation-page-links .nav-item; current = .nav-item-current).
-    // Disabled on the first/last page. If Glance renames these classes, no buttons appear. Styles: .page-arrow.
+    // Phones: ‹ › at the two ends of Glance's bottom bar (.mobile-navigation-icons) walk one strip: the columns
+    // of this page (Glance's column radios .mobile-navigation-input), then the next/previous page in the order of
+    // the page list (.mobile-navigation-page-links .nav-item; current = .nav-item-current). Going forward lands on
+    // the next page's first column, going back on the previous page's last column (handoff via sessionStorage,
+    // key glanceColumn). Greyed out only at the very start/end. If Glance renames these classes, no buttons
+    // appear. Styles: .page-arrow.
     document.addEventListener("DOMContentLoaded", () => {
       const bar = document.querySelector(".mobile-navigation-icons");
       const links = Array.from(document.querySelectorAll(".mobile-navigation-page-links .nav-item"));
-      const i = links.findIndex((a) => a.classList.contains("nav-item-current"));
-      if (!bar || links.length < 2 || i < 0) return;
-      const make = (cls, link, label, sign) => {
-        const a = document.createElement(link ? "a" : "span");
-        a.className = "page-arrow " + cls + (link ? "" : " page-arrow-off");
-        a.textContent = sign;
-        a.setAttribute("aria-label", link ? label + ": " + link.textContent.trim() : label);
-        if (link) a.href = link.getAttribute("href");
-        return a;
+      const page = links.findIndex((a) => a.classList.contains("nav-item-current"));
+      if (!bar || page < 0) return;
+      const cols = () => Array.from(document.querySelectorAll('.mobile-navigation-input[name="column"]'));
+      const col = () => cols().findIndex((r) => r.checked);
+      const pick = (i) => { const r = cols()[i]; if (r && !r.checked) r.click(); };
+      try {
+        const want = sessionStorage.getItem("glanceColumn");
+        sessionStorage.removeItem("glanceColumn");
+        if (want === "first") pick(0);
+        if (want === "last") pick(cols().length - 1);
+      } catch (err) { /* storage blocked: Glance's default column */ }
+      const go = (link, where) => {
+        try { sessionStorage.setItem("glanceColumn", where); } catch (err) { /* lands on the default column */ }
+        location.href = link.getAttribute("href");
       };
-      bar.prepend(make("page-arrow-prev", links[i - 1], "Previous page", "\u2039"));
-      bar.append(make("page-arrow-next", links[i + 1], "Next page", "\u203A"));
+      const make = (cls, label, sign) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "page-arrow " + cls; b.setAttribute("aria-label", label);
+        b.textContent = sign;
+        return b;
+      };
+      const prev = make("page-arrow-prev", "Previous column or page", "\u2039");
+      const next = make("page-arrow-next", "Next column or page", "\u203A");
+      const sync = () => {
+        prev.disabled = col() <= 0 && page === 0;
+        next.disabled = col() >= cols().length - 1 && page === links.length - 1;
+      };
+      prev.addEventListener("click", () => {
+        if (col() > 0) { pick(col() - 1); sync(); } else if (page > 0) go(links[page - 1], "last");
+      });
+      next.addEventListener("click", () => {
+        if (col() < cols().length - 1) { pick(col() + 1); sync(); } else if (page < links.length - 1) go(links[page + 1], "first");
+      });
+      document.addEventListener("change", (e) => { if (e.target.matches && e.target.matches(".mobile-navigation-input")) sync(); });
+      bar.prepend(prev);
+      bar.append(next);
+      sync();
     });
     </script>
 

@@ -234,10 +234,10 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
   color:var(--color-primary);cursor:pointer}
 .tab-arrow:disabled{color:var(--color-text-subdue);opacity:.35;cursor:default}
 
-/* Phones: ‹ › previous/next page at the two ends of the bottom bar (script in config/glance.yml). */
+/* Phones: ‹ › at the two ends of the bottom bar walk columns, then pages (script in config/glance.yml). */
 .page-arrow{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
-  font-size:1.6rem;line-height:1;color:var(--color-primary);text-decoration:none}
-.page-arrow-off{color:var(--color-text-subdue);opacity:.35}
+  font-size:1.6rem;line-height:1;color:var(--color-primary);background:none;border:0;cursor:pointer}
+.page-arrow:disabled{color:var(--color-text-subdue);opacity:.35;cursor:default}
 
 /* Same symbols on every device: iOS draws some of Glance's pseudo-element symbols as colour emoji (blue ↗ boxes).
    U+FE0E (variation selector 15) asks for the plain text glyph; font-variant-emoji backs it up where supported.

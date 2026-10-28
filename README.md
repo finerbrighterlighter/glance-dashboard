@@ -135,9 +135,11 @@ title, and a sideways swipe means back/forward in mobile Safari). The script in 
 next `[role="tab"]`, so Glance's own tab logic runs. It depends on the class `widget-group-header` and the ARIA roles
 `tablist`/`tab` with `aria-selected`. After a Glance update, check once on a phone: if Glance renamed those, the
 buttons do not appear and tapping still works. Styles: `.tab-arrow` in `assets/user.css`.
-Phones also get ‹ › at the two ends of Glance's bottom bar: previous/next page in the order of the page list
-(Home, Homelab, Fun, Norway), greyed out on the first/last page. They depend on `.mobile-navigation-icons` and the
-page list's `.nav-item` / `.nav-item-current`. Styles: `.page-arrow`.
+Phones also get ‹ › at the two ends of Glance's bottom bar. They walk one strip: this page's columns, then the
+next/previous page (order of the page list). Forward lands on the next page's first column, back on the previous
+page's last column (handoff in `sessionStorage`, key `glanceColumn`). Greyed out only at the very start (Home, first
+column) and end (Norway, last column). They depend on `.mobile-navigation-icons`, the column radios
+`.mobile-navigation-input` and the page list's `.nav-item` / `.nav-item-current`. Styles: `.page-arrow`.
 Symbols: iOS draws some of Glance's own pseudo-element symbols (↗ after bookmarks and visited links, ◀ on summaries)
 as colour emoji. `assets/user.css` re-sets them with U+FE0E (text presentation) so every device shows the same glyph.
 Country flags stay emoji on purpose (no text form). In our own templates use only symbols without an emoji form
