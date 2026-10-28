@@ -233,3 +233,8 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .tab-arrow{flex:none;min-width:44px;min-height:44px;font-size:1.6rem;line-height:1;background:none;border:0;
   color:var(--color-primary);cursor:pointer}
 .tab-arrow:disabled{color:var(--color-text-subdue);opacity:.35;cursor:default}
+
+/* Phones: ‹ › previous/next page at the two ends of the bottom bar (script in config/glance.yml). */
+.page-arrow{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+  font-size:1.6rem;line-height:1;color:var(--color-primary);text-decoration:none}
+.page-arrow-off{color:var(--color-text-subdue);opacity:.35}

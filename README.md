@@ -135,6 +135,9 @@ title, and a sideways swipe means back/forward in mobile Safari). The script in 
 next `[role="tab"]`, so Glance's own tab logic runs. It depends on the class `widget-group-header` and the ARIA roles
 `tablist`/`tab` with `aria-selected`. After a Glance update, check once on a phone: if Glance renamed those, the
 buttons do not appear and tapping still works. Styles: `.tab-arrow` in `assets/user.css`.
+Phones also get ‹ › at the two ends of Glance's bottom bar: previous/next page in the order of the page list
+(Home, Homelab, Fun, Norway), greyed out on the first/last page. They depend on `.mobile-navigation-icons` and the
+page list's `.nav-item` / `.nav-item-current`. Styles: `.page-arrow`.
 
 ---
 

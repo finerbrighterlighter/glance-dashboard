@@ -14,7 +14,8 @@ branding:
 # Glance has no header-link option. This script copies the footer's Log out link (the only
 # copy of the URL) into the header (desktop) and the mobile menu, beside the theme picker,
 # then hides the footer. Without JS the footer link stays. Styles: .logout-* in assets/user.css.
-# The same script adds ‹ › tab buttons to group widgets on touch screens (see the comment inside).
+# The same script adds ‹ › tab buttons to group widgets on touch screens and ‹ › page buttons to the
+# phone bottom bar (see the comments inside).
 document:
   head: |
     <script>
@@ -87,6 +88,25 @@ document:
       new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
       document.addEventListener("DOMContentLoaded", scan);
     })();
+    // Phones: ‹ › at the two ends of Glance's bottom bar (.mobile-navigation-icons) go to the previous/next page,
+    // in the order of the page list (.mobile-navigation-page-links .nav-item; current = .nav-item-current).
+    // Disabled on the first/last page. If Glance renames these classes, no buttons appear. Styles: .page-arrow.
+    document.addEventListener("DOMContentLoaded", () => {
+      const bar = document.querySelector(".mobile-navigation-icons");
+      const links = Array.from(document.querySelectorAll(".mobile-navigation-page-links .nav-item"));
+      const i = links.findIndex((a) => a.classList.contains("nav-item-current"));
+      if (!bar || links.length < 2 || i < 0) return;
+      const make = (cls, link, label, sign) => {
+        const a = document.createElement(link ? "a" : "span");
+        a.className = "page-arrow " + cls + (link ? "" : " page-arrow-off");
+        a.textContent = sign;
+        a.setAttribute("aria-label", link ? label + ": " + link.textContent.trim() : label);
+        if (link) a.href = link.getAttribute("href");
+        return a;
+      };
+      bar.prepend(make("page-arrow-prev", links[i - 1], "Previous page", "\u2039"));
+      bar.append(make("page-arrow-next", links[i + 1], "Next page", "\u203A"));
+    });
     </script>
 
 theme:
