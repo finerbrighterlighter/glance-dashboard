@@ -246,3 +246,6 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .visited-indicator:not(.text-truncate)::after,
 .visited-indicator.text-truncate::before{content:"\2197\FE0E";font-variant-emoji:text}
 .summary::after{content:"\25C0\FE0E";font-variant-emoji:text}
+/* Phones: hide Glance's column pills; the ‹ › arrows walk the columns instead, so the bar is the same on every page:
+   ‹ | ↑ top | ☰ pages | ›. The radios stay in the DOM (the arrow script selects them). */
+.mobile-navigation-icons > label:has(> .mobile-navigation-input[name="column"]){display:none}

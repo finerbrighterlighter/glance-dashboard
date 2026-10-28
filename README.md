@@ -140,6 +140,8 @@ next/previous page (order of the page list). Forward lands on the next page's fi
 page's last column (handoff in `sessionStorage`, key `glanceColumn`). Greyed out only at the very start (Home, first
 column) and end (Norway, last column). They depend on `.mobile-navigation-icons`, the column radios
 `.mobile-navigation-input` and the page list's `.nav-item` / `.nav-item-current`. Styles: `.page-arrow`.
+Glance's column pills are hidden (CSS `:has()` on the column radios), so the phone bar is the same on every page:
+‹ | ↑ top | ☰ pages | ›.
 Symbols: iOS draws some of Glance's own pseudo-element symbols (↗ after bookmarks and visited links, ◀ on summaries)
 as colour emoji. `assets/user.css` re-sets them with U+FE0E (text presentation) so every device shows the same glyph.
 Country flags stay emoji on purpose (no text form). In our own templates use only symbols without an emoji form
