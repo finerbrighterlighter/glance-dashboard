@@ -1,4 +1,5 @@
-# Public *.htunteza.com hosts and Workers, alphabetical: what the internet sees (the host tabs link to the tailnet instead).
+# Public *.htunteza.com hosts and Workers, alphabetical by service name (same names as the host tabs; the
+# hostname is in the link): what the internet sees. The host tabs link to the tailnet instead.
 # Hosts behind Cloudflare Access are checked without login: Access answers its sign-in page (200), so green means
 # Cloudflare edge + Access for that host are up, not the backend (the host tabs check the backends).
 # Shown as a tab in the edge group on the homelab page, next to edge traffic and visitors.
@@ -6,35 +7,35 @@
   title: Services · edge
   cache: 1m
   sites:
-    - title: analytics.htunteza.com
-      url: https://analytics.htunteza.com
-      icon: mdi:chart-areaspline
-    - title: home.htunteza.com
+    - title: Glance
       url: https://home.htunteza.com
       icon: sh:glance
-    - title: id.htunteza.com
+    - title: Pocket ID
       url: https://id.htunteza.com
       check-url: https://id.htunteza.com/healthz
       alt-status-codes: [204]
       icon: sh:pocket-id
-    # Public MCP host (tunnel orangefi): OAuth, metadata and /wiki live here; no Access app on this host.
-    - title: mcp.htunteza.com/wiki
-      url: https://mcp.htunteza.com/health
-      icon: sh:obsidian
-    - title: share.htunteza.com
+    - title: Share Links
       url: https://share.htunteza.com
       check-url: https://share.htunteza.com/s/health
       icon: mdi:share-variant
-    - title: usage.htunteza.com
+    - title: Usage Dashboard
       url: https://usage.htunteza.com
       icon: mdi:gauge
-    - title: wiki.htunteza.com
+    - title: Web Analytics
+      url: https://analytics.htunteza.com
+      icon: mdi:chart-areaspline
+    - title: Wiki
       url: https://wiki.htunteza.com
       icon: sh:obsidian
     # Access bypass app wiki-mcp-bypass: public without login.
-    - title: wiki.htunteza.com/mcp
+    - title: Wiki MCP · fibrilinux
       url: https://wiki.htunteza.com/health
       icon: sh:obsidian
-    - title: ynab.htunteza.com
+    # Public MCP host (tunnel orangefi): OAuth, metadata and /wiki live here; no Access app on this host.
+    - title: Wiki MCP · orangefi
+      url: https://mcp.htunteza.com/health
+      icon: sh:obsidian
+    - title: YNAB Dashboard
       url: https://ynab.htunteza.com
       icon: sh:ynab
