@@ -10,6 +10,12 @@
     - title: Glance
       url: https://home.htunteza.com
       icon: sh:glance
+    # ink e-ink dashboard: admin behind Access; /t/health is a device path (Access bypass), so this checks
+    # edge + tunnel + backend, not the sign-in page.
+    - title: Ink
+      url: https://ink.htunteza.com
+      check-url: https://ink.htunteza.com/t/health
+      icon: mdi:tablet-dashboard
     - title: Pocket ID
       url: https://id.htunteza.com
       check-url: https://id.htunteza.com/healthz
