@@ -36,6 +36,34 @@ def flag(code):
     return "".join(chr(0x1F1E6 + ord(ch) - 65) for ch in code.upper()) if len(code) == 2 and code.isalpha() else code
 
 
+# Titles some journals store in ALL CAPS get title case. Small words stay lower (English, Indonesian,
+# Romance); words with digits and known acronyms keep their case.
+SMALL = set("a an and as at but by for from in into nor of on or per the to via vs with "
+            "dan di ke dari pada untuk dengan yang dalam atau terhadap "
+            "de del la las los el y e da do das dos des du le les et en".split())
+ACRONYMS = {"AI", "ML", "MCAR", "MAR", "MNAR", "HIV", "AIDS", "COVID", "BMI", "ICU", "CKD", "SGLT2", "RCT", "USA", "UK",
+            "WHO", "DNA", "RNA", "MRI", "CT", "II", "III", "IV"}
+
+
+def recase(title):
+    letters = [ch for ch in title if ch.isalpha()]
+    if len(letters) < 12 or sum(ch.isupper() for ch in letters) / len(letters) < 0.8:
+        return title
+    out = []
+    for i, word in enumerate(title.split()):
+        def part(p, first):
+            core = p.strip("()[]:;,.?!\"'")
+            if core.upper() in ACRONYMS or any(ch.isdigit() for ch in core):
+                return p
+            low = p.lower()
+            if not first and core.lower() in SMALL:
+                return low
+            return low[:1].upper() + low[1:] if low[:1].isalpha() else low[:1] + low[1:2].upper() + low[2:]
+        after_colon = i > 0 and out[-1].endswith(":")
+        out.append("-".join(part(p, (i == 0 or after_colon) and j == 0) for j, p in enumerate(word.split("-"))))
+    return " ".join(out)
+
+
 def short_id(url):
     return url.rsplit("/", 1)[-1]
 
@@ -99,10 +127,10 @@ def build(today):
             for inst in a.get("institutions") or []:
                 if inst.get("display_name") and inst["display_name"] not in institutions:
                     institutions.append(inst["display_name"])
-        cites = [" ".join(titles[short_id(r)].split()) for r in c["referenced_works"] if short_id(r) in titles]
+        cites = [recase(" ".join(titles[short_id(r)].split())) for r in c["referenced_works"] if short_id(r) in titles]
         recent.append({
             "date": datetime.fromisoformat(c["publication_date"]).strftime("%d %b %Y"),
-            "title": " ".join((c["title"] or "(untitled)").split()),  # full; CSS truncates to the width
+            "title": recase(" ".join((c["title"] or "(untitled)").split())),  # full; CSS truncates to the width
             "url": c.get("doi") or c["id"],  # DOI when OpenAlex has one, else the OpenAlex page
             "source": source,
             "flags": " ".join(flag(c) for c in countries[:3]),
