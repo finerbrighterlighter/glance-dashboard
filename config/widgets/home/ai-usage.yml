@@ -11,7 +11,7 @@
     <div class="usage-updated size-h6{{ if not ($upd.After (offsetNow "-15m")) }} color-negative{{ end }}">
       last updated <span {{ $upd | toRelativeTime }}></span> ago{{ if not ($upd.After (offsetNow "-15m")) }} · laptop unreachable, showing the last known numbers{{ end }}
     </div>
-    {{/* "groups" comes from scripts/usage_cache.py: one card per provider, bars together, notes below */}}
+    {{/* "groups" comes from scripts/usage_cache.py: one group per provider, bars only (details: usage dashboard) */}}
     <div class="usage">
       {{ range .JSON.Array "groups" }}
       <div class="usage-group {{ if .Bool "stale" }}stale{{ end }}">
@@ -33,9 +33,6 @@
           <span class="usage-pct {{ if .Bool "hot" }}hi{{ else if .Bool "idle" }}idle{{ end }}">{{ if .Bool "idle" }}idle{{ else }}{{ printf "%.0f" (.Float "pct") }}%{{ end }}</span>
           {{ end }}
         </div>
-        {{ range .Array "notes" }}
-        <div class="usage-foot"><span class="usage-note-h">{{ .String "head" }}</span> {{ .String "text" }}</div>
-        {{ end }}
         {{ if .Bool "stale" }}<div class="usage-foot">stale</div>{{ end }}
         {{ end }}
       </div>
