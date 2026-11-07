@@ -11,30 +11,26 @@
     <div class="usage-updated size-h6{{ if not ($upd.After (offsetNow "-15m")) }} color-negative{{ end }}">
       last updated <span {{ $upd | toRelativeTime }}></span> ago{{ if not ($upd.After (offsetNow "-15m")) }} · laptop unreachable, showing the last known numbers{{ end }}
     </div>
-    {{/* "groups" comes from scripts/usage_cache.py: one group per provider, bars only (details: usage dashboard) */}}
-    <div class="usage">
-      {{ range .JSON.Array "groups" }}
-      <div class="usage-group {{ if .Bool "stale" }}stale{{ end }}">
-        <div class="usage-provider">{{ .String "name" }}</div>
-        {{ if .Exists "credit.balance" }}
-        <div class="usage-head">
-          <span>${{ printf "%.2f" (.Float "credit.balance") }} left</span>
-          <span class="usage-pace">{{ if ne (.String "credit.runway_days") "" }}~{{ printf "%.0f" (.Float "credit.runway_days") }} days{{ end }}</span>
-        </div>
-        <div class="usage-foot">${{ printf "%.2f" (.Float "credit.burn_per_day") }}/day · {{ .String "credit.burn_basis" }}{{ if .Bool "stale" }} · stale{{ end }}</div>
-        {{ else }}
-        <div class="usage-rows">
-          {{ range .Array "rows" }}
-          <span class="usage-label">{{ .String "label" }}</span>
-          <div class="usage-bar" title="{{ printf "%.0f" (.Float "pct") }}% used{{ if ne (.String "elapsed") "" }}, {{ printf "%.0f" (.Float "elapsed") }}% of the window gone{{ end }}">
-            <span class="usage-fill {{ if .Bool "hot" }}hi{{ end }}" style="width: {{ .Float "width" }}%"></span>
-            {{ if ne (.String "elapsed") "" }}<span class="usage-tick" style="left: {{ .Float "elapsed" }}%"></span>{{ end }}
-          </div>
-          <span class="usage-pct {{ if .Bool "hot" }}hi{{ else if .Bool "idle" }}idle{{ end }}">{{ if .Bool "idle" }}idle{{ else }}{{ printf "%.0f" (.Float "pct") }}%{{ end }}</span>
-          {{ end }}
-        </div>
-        {{ if .Bool "stale" }}<div class="usage-foot">stale</div>{{ end }}
-        {{ end }}
+    {{/* "groups" comes from scripts/usage_cache.py. One line per limit: provider (first row only) | limit | bar | %.
+         One grid for the whole widget, so every bar has the same width. Details stay on the usage dashboard. */}}
+    <div class="usage-grid">
+      {{ range $gi, $g := .JSON.Array "groups" }}
+      {{ $name := $g.String "name" }}{{ $gstale := $g.Bool "stale" }}
+      {{ if gt $gi 0 }}<span class="usage-gap"></span>{{ end }}
+      {{ if $g.Exists "credit.balance" }}
+      <span class="usage-prov {{ if $gstale }}stale{{ end }}">{{ $name }}</span>
+      <span class="usage-credit {{ if $gstale }}stale{{ end }}">${{ printf "%.2f" ($g.Float "credit.balance") }} left{{ if ne ($g.String "credit.runway_days") "" }} · ~{{ printf "%.0f" ($g.Float "credit.runway_days") }} d{{ end }}</span>
+      {{ else }}
+      {{ range $i, $r := $g.Array "rows" }}
+      {{ $st := ""}}{{ if $r.Bool "stale" }}{{ $st = "stale" }}{{ end }}
+      <span class="usage-prov {{ $st }}">{{ if eq $i 0 }}{{ $name }}{{ end }}</span>
+      <span class="usage-label {{ $st }} {{ if $r.Bool "idle" }}idle{{ end }}">{{ $r.String "label" }}</span>
+      <div class="usage-bar {{ $st }}" title="{{ printf "%.0f" ($r.Float "pct") }}% used{{ if ne ($r.String "elapsed") "" }}, {{ printf "%.0f" ($r.Float "elapsed") }}% of the window gone{{ end }}">
+        <span class="usage-fill {{ if $r.Bool "hot" }}hi{{ end }}" style="width: {{ $r.Float "width" }}%"></span>
+        {{ if ne ($r.String "elapsed") "" }}<span class="usage-tick" style="left: {{ $r.Float "elapsed" }}%"></span>{{ end }}
       </div>
+      <span class="usage-pct {{ $st }} {{ if $r.Bool "hot" }}hi{{ else if $r.Bool "idle" }}idle{{ end }}">{{ if $r.Bool "idle" }}idle{{ else }}{{ printf "%.0f" ($r.Float "pct") }}%{{ end }}</span>
+      {{ end }}
+      {{ end }}
       {{ end }}
     </div>
