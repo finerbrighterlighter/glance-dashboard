@@ -116,7 +116,7 @@ Widgets that read other local projects:
 |---|---|
 | **Cron jobs** (one tab per host) | `assets/cronwatch/status.json`, written every 30 min by `~/Scripts/cron_watch.sh` on each host (the same checks that send the Telegram alerts). Failed jobs show first, with the reason and the start time. The header turns red with "watcher stale" when the file is older than 45 min. |
 | **YNAB · Thailand** | `assets/ynab/ynab.json` on fibrilinux, written 4x/day by `~/Sandbox/ynab/glance.py` |
-| **AI usage** | `assets/usage/now.json`: a copy of the usage dashboard's `/api/now` on fibrilinux (:8084), refreshed every 5 min on orangefi by `scripts/usage_cache.py`; shows "last updated … ago", red after 15 min | The script also adds `groups`: one group per provider, bars together, then one note line per distinct reset time and one pace line (same layout as the usage dashboard's Now tab).
+| **AI usage** | `assets/usage/now.json`: a copy of the usage dashboard's `/api/now` on fibrilinux (:8084), refreshed every 5 min on orangefi by `scripts/usage_cache.py`; shows "last updated … ago", red after 15 min; `groups` per provider: bars together, one note line per distinct reset time, one pace line |
 | **Server stats** | `glance-agent` on each host (:27973, token `AGENT_TOKEN`) |
 | **What's Up Docker** (one tab per host) | each host's WUD (:8083). orangefi pins WUD to the digest fibrilinux runs: WUD 9.6.0+ needs an admin login, and the widget calls the API without auth. |
 
