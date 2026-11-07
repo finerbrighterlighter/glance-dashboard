@@ -109,20 +109,26 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .ynab-dot.yellow{background:hsl(43, 65%, 55%)}
 
 /* ---------- AI usage widget (homelab.yml) — usage dashboard /api/now ---------- */
-.usage{display:flex;flex-direction:column;gap:.2rem}
-.usage-provider{font:600 1.15rem var(--sans);color:var(--color-primary);margin-top:.9rem}
-.usage-provider:first-child{margin-top:0}
-.usage-row{margin-top:.35rem}
-.usage-row.stale{opacity:.5}
+.usage{display:flex;flex-direction:column}
+.usage-group{margin-top:.9rem}
+.usage-group:first-child{margin-top:0}
+.usage-group.stale{opacity:.5}
+.usage-provider{font:600 1.15rem var(--sans);color:var(--color-primary);margin-bottom:.35rem}
 .usage-head{display:flex;justify-content:space-between;align-items:baseline;color:var(--color-text-highlight)}
-.usage-pct{font-variant-numeric:tabular-nums}
+/* rows: fixed label and % columns, so every bar has the same width in every group */
+.usage-rows{display:grid;grid-template-columns:9.8em minmax(0,1fr) 2.6em;column-gap:.6em;row-gap:.45rem;align-items:center;
+  color:var(--color-text-highlight);margin-bottom:.35rem}
+.usage-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usage-pct{text-align:right;font-variant-numeric:tabular-nums}
 .usage-pct.hi{color:var(--color-negative)}
+.usage-pct.idle{color:var(--color-text-subdue)}
 /* bar: % used; tick = how far through the window you are */
-.usage-bar{position:relative;height:6px;margin:.3rem 0 .2rem;border-bottom:1px solid var(--color-separator)}
+.usage-bar{position:relative;height:6px;border-bottom:1px solid var(--color-separator)}
 .usage-fill{position:absolute;left:0;bottom:0;height:4px;background:var(--color-text-base)}
 .usage-fill.hi{background:var(--color-negative)}
 .usage-tick{position:absolute;bottom:-3px;height:11px;border-left:1px solid var(--color-primary)}
 .usage-foot{font:400 1.1rem var(--sans);color:var(--color-text-subdue)}
+.usage-note-h{color:var(--color-text-base)}
 .usage-pace.mid{color:var(--color-primary)}
 .usage-pace.hi{color:var(--color-negative)}
 
