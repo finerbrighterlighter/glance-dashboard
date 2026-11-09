@@ -4,12 +4,13 @@ Personal Glance dashboard configuration.
 
 This repository is designed to be **cloned and brought up with minimal thought**.
 
-Since 2026-10-29 one copy of this repo runs on two hosts. The dashboard runs on **orangefi** (Orange Pi).
-**fibrilinux** (the laptop) runs only `glance-agent`. The `.env` file on each host decides which services start.
+Since 2026-11-09 the dashboard runs on **oslo** (HostHatch VPS, `ssh oslo`; plan `~/Sandbox/vps/CLAUDE.md`).
+It ran on orangefi (Orange Pi) from 2026-10-29 to 2026-11-09. **fibrilinux** (the laptop) runs only `glance-agent`
+and is up only at times. The `.env` file on each host decides which services start.
 
 ```
-orangefi:   glance (profile "dashboard") + glance-agent   ──► https://orangefi.tailnet-name.ts.net (tailnet)
-                                                           ──► https://home.htunteza.com (Cloudflare tunnel orangefi + Access)
+oslo:       glance (profile "dashboard") + glance-agent   ──► https://oslo.tailnet-name.ts.net (tailnet)
+                                                           ──► https://home.htunteza.com (Cloudflare tunnel oslo-vps + Access)
 fibrilinux: glance-agent only; widget data that only the laptop makes is served by ~/Sandbox/glance_assets (:3080)
 ```
 
@@ -26,7 +27,7 @@ cp agent/agent.example.yml agent/agent.yml   # then set token = AGENT_TOKEN from
 docker compose up -d
 ```
 
-`docker compose up -d` starts Glance only when `.env` has `COMPOSE_PROFILES=dashboard` (orangefi).
+`docker compose up -d` starts Glance only when `.env` has `COMPOSE_PROFILES=dashboard` (oslo).
 Without that line it starts only `glance-agent` (fibrilinux).
 
 Glance listens on `127.0.0.1:3080` (`server.host` and `server.port` in `config/glance.yml`).
@@ -34,8 +35,7 @@ Tailscale Serve publishes it on the tailnet:
 
 ```bash
 sudo tailscale serve --bg --https=443 http://127.0.0.1:3080
-sudo tailscale serve --bg --https=3080 http://127.0.0.1:3080
-sudo tailscale serve --bg --https=27973 http://127.0.0.1:27973   # glance-agent, on both hosts
+sudo tailscale serve --bg --https=27973 http://127.0.0.1:27973   # glance-agent, on fibrilinux (oslo reads its own agent on loopback)
 ```
 
 Clone into `~/containers/glance`: the cron lines below use that path.
@@ -48,14 +48,15 @@ After copying `.env.example` → `.env`, fill in the required values:
 
 | Key | Purpose |
 |---|---|
-| `COMPOSE_PROFILES` | `dashboard` on orangefi, empty on fibrilinux |
-| `FIBRILINUX_CHECK`, `ORANGEFI_CHECK` | `http://127.0.0.1` for the host itself, `https://<host>.tailnet-name.ts.net` for the other host |
+| `COMPOSE_PROFILES` | `dashboard` on oslo, empty on fibrilinux |
+| `OSLO_CHECK`, `FIBRILINUX_CHECK` | on oslo: `OSLO_CHECK=http://127.0.0.1` (Glance's own host), `FIBRILINUX_CHECK=https://fibrilinux.tailnet-name.ts.net` |
 | `AGENT_TOKEN` | Shared glance-agent token (same on both hosts; also in `agent/agent.yml`) |
-| `CF_TUNNEL_ID`, `CF_TUNNEL_ID_ORANGEFI` | Cloudflare tunnel IDs for the two Tunnel tabs |
+| `CF_TUNNEL_ID_OSLO` | Cloudflare tunnel ID of `oslo-vps` for the one Tunnel tab (the tunnels `fibrilinux` and `orangefi` were deleted 2026-11-09) |
 | GitHub, Tailscale, Last.fm, NextDNS, WAQI, Cloudflare, GoatCounter keys | Widget APIs |
 
-Some widgets read caches written by scripts in `scripts/`. Add them to the crontab **on orangefi**
-(they need `tailscale` and `uvx` on the host):
+Some widgets read caches written by scripts in `scripts/`. Add them to the crontab **on oslo**
+(they need `tailscale` and `uvx` on the host; on oslo `uvx` comes from the venv `/opt/uv` on PATH). The 9 lines
+moved from orangefi on 2026-11-09:
 
 ```cron
 5 * * * *    ~/containers/glance/scripts/youtube_cache.py    # YouTube RSS feeds are down; yt-dlp instead
@@ -65,7 +66,7 @@ Some widgets read caches written by scripts in `scripts/`. Add them to the cront
 */15 * * * * ~/containers/glance/scripts/cloudflare_cache.py  # htunteza.com edge traffic, rolling 24 h (GraphQL)
 */15 * * * * ~/containers/glance/scripts/goatcounter_cache.py # htunteza.com visitors (GoatCounter API, GOATCOUNTER_TOKEN)
 */15 * * * * ~/containers/glance/scripts/pocketid_cache.py    # Pocket ID audit log (admin key ~/containers/pocket-id/secrets/api_key)
-*/5 * * * *  ~/containers/glance/scripts/usage_cache.py      # copy of fibrilinux's AI usage /api/now (kept while the laptop is down)
+*/5 * * * *  ~/containers/glance/scripts/usage_cache.py      # copy of the usage dashboard's /api/now on oslo (OSLO_CHECK)
 17 */6 * * * ~/containers/glance/scripts/openalex_cache.py  # research impact (OpenAlex, anonymous; citations by citing year)
 ```
 
@@ -85,15 +86,15 @@ docker compose up -d
 
 ## Two hosts, one config
 
-The same files run on both hosts. Only `.env` and `agent/agent.yml` differ.
+The same files run on both hosts (oslo and fibrilinux). Only `.env` and `agent/agent.yml` differ.
 
 | Rule | Reason |
 |---|---|
 | A host checks its own services on `http://127.0.0.1:<port>` and the other host's services on its tailnet name | Tailscale Serve listeners accept tailnet traffic only, not loopback traffic. |
-| Every Tailscale Serve port equals its backend port (Glance also keeps `:443`) | `${FIBRILINUX_CHECK}:<port>` and `${ORANGEFI_CHECK}:<port>` then work from both hosts. |
+| Every Tailscale Serve port equals its backend port (Glance also keeps `:443`) | `${FIBRILINUX_CHECK}:<port>` and `${OSLO_CHECK}:<port>` then work from both hosts. |
 | Host Services tabs link to tailnet ports; public `*.htunteza.com` hosts are on the Services · edge tab | A click opens the service on its host. The exception is Pocket ID, which works only at `id.htunteza.com` (passkey origin). |
 | A health check never uses a URL behind Cloudflare Access | Glance cannot log in, and the Access sign-in page answers 200 when the backend is down. Edge entries behind Access only show that Cloudflare and Access answer. |
-| Widgets whose data exists only on fibrilinux read it there | `ynab`, `cronwatch` (fibrilinux tab) and WUD (fibrilinux tab) use `${FIBRILINUX_CHECK}`; when the laptop is down they show errors. `ai-usage` reads a copy on orangefi instead (last known numbers + "last updated … ago"). |
+| Widgets whose data exists only on fibrilinux read it there | `cronwatch` (fibrilinux tab) and WUD (fibrilinux tab) use `${FIBRILINUX_CHECK}`; when the laptop is down they show errors. `ynab` and `ai-usage` read data on oslo (YNAB runs there; usage data is pushed there from fibrilinux). |
 | Glance expands `${VAR}` inside YAML comments too | Never write a placeholder such as `${X}` in a comment. A missing variable stops Glance from starting. |
 
 ---
@@ -101,12 +102,13 @@ The same files run on both hosts. Only `.env` and `agent/agent.yml` differ.
 ## Pages
 
 Layout chosen 2026-10-06 by a debate between agents arguing from semantic, structural and
-cognitive perspectives (cited NN/g and Glance docs/source), judged blind. Homelab was rebuilt for two hosts on 2026-10-29.
+cognitive perspectives (cited NN/g and Glance docs/source), judged blind. Homelab was rebuilt for two hosts on 2026-10-29
+and moved to the hosts oslo + fibrilinux on 2026-11-09.
 
 | Page | Left / main | Right |
 |---|---|---|
 | **Home** (landing) | search strip on top; YNAB · Thailand and AI usage side by side; Academic / Professional bookmarks; Research impact (OpenAlex); Research tabs (medRxiv, arXiv stat.ME, arXiv stat.AP+q-bio.PE, My papers) | clock (Pyinmana, Tokyo, Trondheim), Bangkok weather, air quality |
-| **Homelab** | server stats (Fibrilinux and Orangefi cards from glance-agent), NextDNS, Tailscale devices, Cloudflare tabs (Tunnel · fibrilinux, Tunnel · orangefi, Access logins, Pocket ID audit log, CF Status incidents) | one column per host (`hosts.yml`: Cron jobs and Services tabs), edge tabs (`services-edge.yml`: public hosts and Workers, Edge traffic, Visitors), WUD tabs per host and releases |
+| **Homelab** | server stats (Fibrilinux and Oslo cards from glance-agent), NextDNS, Tailscale devices, Cloudflare tabs (Tunnel · oslo-vps, Access logins, Pocket ID audit log, CF Status incidents) | one column per host (`hosts.yml`: Cron jobs and Services tabs; oslo tab: Glance, GoLink, Ink, Pocket ID, Usage Dashboard, What's Up Docker, Wiki, Wiki MCP, YNAB Dashboard), edge tabs (`services-edge.yml`: public hosts and Workers, Edge traffic, Visitors), WUD tabs per host and releases |
 | **Fun** | Baseball (MLB scores, r/baseball) and F1 (next race, drivers, teams, r/formula1) side by side; Watch (YouTube); Korean variety subreddits; r/apple and r/ynab | Last.fm, Anime Airing (AniList: my list, popular), xkcd |
 | **Norway** | Trondheim clock, NOK rate (THB, MMK, JPY, USD, EUR) / NRK tabs (Trøndelag, Toppsaker, Norge, Urix) | Trondheim weather, Aurora outlook |
 
@@ -115,10 +117,10 @@ Widgets that read other local projects:
 | Widget | Source |
 |---|---|
 | **Cron jobs** (one tab per host) | `assets/cronwatch/status.json`, written every 30 min by `~/Scripts/cron_watch.sh` on each host (the same checks that send the Telegram alerts). Failed jobs show first, with the reason and the start time. The header turns red with "watcher stale" when the file is older than 45 min. |
-| **YNAB · Thailand** | `assets/ynab/ynab.json` on fibrilinux, written 4x/day by `~/Sandbox/ynab/glance.py` |
-| **AI usage** | `assets/usage/now.json`: a copy of the usage dashboard's `/api/now` on fibrilinux (:8084), refreshed every 5 min on orangefi by `scripts/usage_cache.py`; shows "last updated … ago", red after 15 min; `groups` per provider, drawn one line per limit: provider, limit, bar, % (reset and pace details stay on the usage dashboard) |
+| **YNAB · Thailand** | `assets/ynab/ynab.json` on oslo (`${OSLO_CHECK}:3080/assets/ynab/ynab.json`), written every 10 min by `~/Sandbox/ynab/glance.py` (YNAB `run.sh` cron on oslo) |
+| **AI usage** | `assets/usage/now.json`: a copy of the usage dashboard's `/api/now` on oslo (:8084, data pushed from fibrilinux), refreshed every 5 min on oslo by `scripts/usage_cache.py`; `updated_at` comes from `providers.*.last_ok` (data age, not request time); shows "last updated … ago", red after 15 min; `groups` per provider, drawn one line per limit: provider, limit, bar, % (reset and pace details stay on the usage dashboard) |
 | **Server stats** | `glance-agent` on each host (:27973, token `AGENT_TOKEN`) |
-| **What's Up Docker** (one tab per host) | each host's WUD (:8083). orangefi pins WUD to the digest fibrilinux runs: WUD 9.6.0+ needs an admin login, and the widget calls the API without auth. |
+| **What's Up Docker** (one tab per host: fibrilinux, oslo) | each host's WUD (:8083). oslo pins WUD to the digest fibrilinux runs (compose copied from orangefi): WUD 9.6.0+ needs an admin login, and the widget calls the API without auth. |
 
 ## Look
 
@@ -179,10 +181,10 @@ Not tracked:
 
 ## Updating
 
-Edit on fibrilinux (the working copy), commit, then copy the changed files to orangefi:
+Edit on fibrilinux (the working copy), commit, then copy the changed files to oslo:
 ```bash
-rsync -a config/ orangefi:containers/glance/config/   # Glance reloads config files by itself
-ssh orangefi 'cd ~/containers/glance && docker compose up -d'   # only after compose.yaml or .env changes
+rsync -a config/ oslo:containers/glance/config/   # Glance reloads config files by itself
+ssh oslo 'cd ~/containers/glance && docker compose up -d'   # only after compose.yaml or .env changes
 ```
 
 ---

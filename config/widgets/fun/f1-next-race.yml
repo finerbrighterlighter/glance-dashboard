@@ -62,6 +62,7 @@
         </p>
         <p class="size-h5">{{ $fp1Date }} at {{ $fp1Time }}</p>
 
+        {{ if and (ne ($session.String "schedule.fp2.date") "null") (ne ($session.String "schedule.fp2.date") "") }}
         <!-- Free Practice 2 -->
         <p class="color-primary">
           <span>Free Practice 2</span>
@@ -77,7 +78,9 @@
           {{ end }}
         </p>
         <p class="size-h5">{{ $fp2Date }} at {{ $fp2Time }}</p>
+        {{ end }}
 
+        {{ if and (ne ($session.String "schedule.fp3.date") "null") (ne ($session.String "schedule.fp3.date") "") }}
         <!-- Free Practice 3 -->
         <p class="color-primary">
           <span>Free Practice 3</span>
@@ -93,6 +96,7 @@
           {{ end }}
         </p>
         <p class="size-h5">{{ $fp3Date }} at {{ $fp3Time }}</p>
+        {{ end }}
 
         <!-- Sprint Qualifying - only if date is not null -->
         {{ if and (ne ($session.String "schedule.sprintQualy.date") "null") (ne ($session.String "schedule.sprintQualy.date") "") }}
@@ -134,7 +138,6 @@
       <ul class="size-h5 attachments">
         <li>{{ $session.String "circuit.country" }}</li>
         <li>{{ $session.String "circuit.city" }}</li>
-        <li>{{ $session.String "laps" }} Laps</li>
         <li>{{ $session.String "circuit.circuitName" }}</li>
       </ul>
     </div>

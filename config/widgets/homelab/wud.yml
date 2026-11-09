@@ -1,6 +1,6 @@
 # What's Up Docker, one tab per host (each host runs its own WUD on 127.0.0.1:8083, tailscale serve :8083).
-# orangefi's WUD is pinned to the digest fibrilinux runs: WUD 9.6.0+ needs an admin login, and this widget calls
-# the API without auth. The template is shared via a YAML anchor.
+# oslo's WUD (since 2026-11-09) is pinned to the digest fibrilinux runs: WUD 9.6.0+ needs an admin login, and this
+# widget calls the API without auth. The template is shared via a YAML anchor. The template is shared via a YAML anchor.
 - type: group
   widgets:
     - type: custom-api
@@ -56,8 +56,8 @@
           {{ end }}
         </ul>
     - type: custom-api
-      title: WUD · orangefi
+      title: WUD · oslo
       cache: 1h
-      url: ${ORANGEFI_CHECK}:8083/api/containers/
+      url: ${OSLO_CHECK}:8083/api/containers/
       method: GET
       template: *wud_template

@@ -1,18 +1,18 @@
-# One tab per tunnel (one remote-managed tunnel per machine, see ~/Sandbox/cloudflare/CLAUDE.md):
-# CF_TUNNEL_ID = fibrilinux, CF_TUNNEL_ID_ORANGEFI = orangefi. Template and auth header shared via anchors.
+# The Cloudflare Tunnel (one remote-managed tunnel, see ~/Sandbox/cloudflare/CLAUDE.md): oslo-vps since 2026-11-09.
+# The fibrilinux and orangefi tunnels were deleted 2026-11-09, so the tab group has one tab. CF_TUNNEL_ID_OSLO in .env.
 - type: custom-api
-  title: Tunnel · fibrilinux
-  title-url: https://dash.cloudflare.com/${CF_ACCOUNT_ID}/tunnels/${CF_TUNNEL_ID}/overview
+  title: Tunnel · oslo-vps
+  title-url: https://dash.cloudflare.com/${CF_ACCOUNT_ID}/tunnels/${CF_TUNNEL_ID_OSLO}/overview
   cache: 1m
-  url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID}
-  headers: &cf_auth
+  url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID_OSLO}
+  headers:
     Authorization: Bearer ${CF_API_TOKEN}
   subrequests:
     routes:
-      url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID}/configurations
+      url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID_OSLO}/configurations
       headers:
         Authorization: Bearer ${CF_API_TOKEN}
-  template: &cf_tunnel_template |
+  template: |
     {{ if not (.JSON.Bool "success") }}
       <p class="color-negative">Cloudflare API error {{ .Response.StatusCode }}</p>
     {{ else }}
@@ -33,15 +33,3 @@
         {{ end }}{{ end }}
       </ul>
     {{ end }}
-
-- type: custom-api
-  title: Tunnel · orangefi
-  title-url: https://dash.cloudflare.com/${CF_ACCOUNT_ID}/tunnels/${CF_TUNNEL_ID_ORANGEFI}/overview
-  cache: 1m
-  url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID_ORANGEFI}
-  headers: *cf_auth
-  subrequests:
-    routes:
-      url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID_ORANGEFI}/configurations
-      headers: *cf_auth
-  template: *cf_tunnel_template

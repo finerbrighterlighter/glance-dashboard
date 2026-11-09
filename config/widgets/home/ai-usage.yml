@@ -2,7 +2,7 @@
   title: AI usage
   title-url: https://usage.htunteza.com
   cache: 5m
-  # Copy of fibrilinux's usage dashboard /api/now, refreshed every 5 min on orangefi by scripts/usage_cache.py, so the
+  # Copy of fibrilinux's usage dashboard /api/now, refreshed every 5 min on oslo by scripts/usage_cache.py, so the
   # last numbers stay visible while the laptop is down. "last updated … ago" turns red when the copy is older than 15 min.
   url: http://localhost:3080/assets/usage/now.json
   template: |

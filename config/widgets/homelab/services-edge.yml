@@ -35,12 +35,8 @@
       url: https://wiki.htunteza.com
       icon: sh:obsidian
     # Access bypass app wiki-mcp-bypass: public without login.
-    - title: Wiki MCP · fibrilinux
+    - title: Wiki MCP
       url: https://wiki.htunteza.com/health
-      icon: sh:obsidian
-    # Public MCP host (tunnel orangefi): OAuth, metadata and /wiki live here; no Access app on this host.
-    - title: Wiki MCP · orangefi
-      url: https://mcp.htunteza.com/health
       icon: sh:obsidian
     - title: YNAB Dashboard
       url: https://ynab.htunteza.com

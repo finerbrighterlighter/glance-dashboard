@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "pocketid" / "stats.json"
 KEY = Path.home() / "containers" / "pocket-id" / "secrets" / "api_key"
-BASE = "http://127.0.0.1:8087/api/audit-logs/all"
+BASE = "https://id.htunteza.com/api/audit-logs/all"  # Pocket ID on oslo since 2026-11-09 (was loopback :8087 on orangefi)
 
 ROUTINE = {"SIGN_IN", "CLIENT_AUTHORIZATION"}
 LABELS = {
@@ -45,7 +45,7 @@ def fetch(key):
             "pagination[limit]": 100, "pagination[page]": page,
             "sort[column]": "createdAt", "sort[direction]": "desc",
         })
-        req = urllib.request.Request(f"{BASE}?{q}", headers={"X-API-Key": key})
+        req = urllib.request.Request(f"{BASE}?{q}", headers={"X-API-Key": key, "User-Agent": "glance-pocketid-cache/1.0"})  # Cloudflare 1010 blocks the urllib default UA
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 d = json.load(r)

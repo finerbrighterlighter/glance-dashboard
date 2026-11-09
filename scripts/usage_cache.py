@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""AI usage snapshot (fibrilinux usage dashboard) -> assets/usage/now.json for the AI usage widget (Home page).
+"""AI usage snapshot (usage dashboard) -> assets/usage/now.json for the AI usage widget (Home page).
 
-Source: the usage dashboard's /api/now on fibrilinux (~/Sandbox/usage_dashboard, tailscale serve :8084), reached via
-FIBRILINUX_CHECK in ../.env. Runs on orangefi so the widget keeps the last numbers while the laptop is down.
-Adds "updated_at" (RFC 3339, from the API's own "now") for the widget's "updated … ago" line, and "groups":
+Source: the usage dashboard's /api/now on oslo (~/Sandbox/usage_dashboard, 127.0.0.1:8084 via OSLO_CHECK in ../.env)
+since 2026-11-09. The collector runs on fibrilinux and pushes the db to oslo after each run, so the server always
+answers, also while the laptop is off. Adds "updated_at" (RFC 3339) = the newest successful collect over all
+providers (`providers.*.last_ok`), not the API's "now", for the widget's "updated … ago" line, and "groups":
 one entry per provider with its bar rows. Bars only: reset and pace details live on the usage dashboard.
 Run every 5 min from cron. On failure the previous file is kept.
 """
@@ -19,10 +20,10 @@ OUT = ROOT / "assets" / "usage" / "now.json"
 
 def base_url():
     for line in (ROOT / ".env").read_text().splitlines():
-        if line.startswith("FIBRILINUX_CHECK="):
+        if line.startswith("OSLO_CHECK="):
             if value := line.split("=", 1)[1].strip().strip('"'):
                 return value
-    sys.exit("usage cache: FIBRILINUX_CHECK missing in .env")
+    sys.exit("usage cache: OSLO_CHECK missing in .env")
 
 
 NAMES = {"claude": "Claude", "codex": "Codex", "copilot": "Copilot", "antigravity": "Antigravity",
@@ -63,7 +64,9 @@ def main():
     if not isinstance(data.get("cards"), list) or not data.get("now"):
         sys.exit("usage cache: unexpected response (no cards/now); keeping previous file")
     data["groups"] = groups(data)
-    data["updated_at"] = datetime.fromtimestamp(int(data["now"]), timezone.utc).isoformat()
+    # Data age, not request time: the server on oslo answers even when fibrilinux stopped pushing.
+    oks = [v.get("last_ok") for v in (data.get("providers") or {}).values() if isinstance(v.get("last_ok"), (int, float))]
+    data["updated_at"] = datetime.fromtimestamp(int(max(oks) if oks else data["now"]), timezone.utc).isoformat()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(data))

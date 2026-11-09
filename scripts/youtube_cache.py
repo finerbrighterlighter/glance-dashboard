@@ -16,6 +16,7 @@ manual subs are looked up again, since channels often add subs after upload.
 """
 import glob
 import json
+import shutil
 import subprocess
 import sys
 import time
@@ -35,13 +36,15 @@ RECHECK_DAYS = 7
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "youtube" / "videos.json"
 CAPTIONS = OUT.with_name("captions.json")
+# uvx: /usr/bin on orangefi (Debian package), /usr/local/bin on oslo (venv /opt/uv). Cron PATH lacks /usr/local/bin.
+UVX = shutil.which("uvx", path="/usr/local/bin:/usr/bin:/bin") or "/usr/bin/uvx"
 # Full video lookups need a JS runtime; yt-dlp only looks for deno by default.
 NODE = (sorted(glob.glob(str(Path.home() / ".config/nvm/versions/node/*/bin/node"))) or [None])[-1]
 
 
 def channel_videos(channel_id):
     proc = subprocess.run(
-        ["/usr/bin/uvx", "yt-dlp@latest", "-J", "--flat-playlist",
+        [UVX, "yt-dlp@latest", "-J", "--flat-playlist",
          "-I", f"1:{PER_CHANNEL}",
          "--extractor-args", "youtubetab:approximate_date",
          f"https://www.youtube.com/channel/{channel_id}/videos"],
@@ -85,7 +88,7 @@ def add_captions(videos):
         or (cache[v["id"]] != "manual" and now - v["timestamp"] < RECHECK_DAYS * 86400)
     ]
     if todo:
-        cmd = ["/usr/bin/uvx", "yt-dlp@latest", "--ignore-errors", "--skip-download", "-j"]
+        cmd = [UVX, "yt-dlp@latest", "--ignore-errors", "--skip-download", "-j"]
         if NODE:
             cmd[3:3] = ["--js-runtimes", f"node:{NODE}"]
         proc = subprocess.run(cmd + [v["url"] for v in todo], capture_output=True, text=True, timeout=600)

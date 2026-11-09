@@ -3,8 +3,8 @@
   columns:
     - size: small
       widgets:
-        # One card per host, both from glance-agent (agent/), so this file is the same on both Glance
-        # instances: the *_CHECK variables are loopback on that host, tailnet name on the other (see services.yml).
+        # One card per host, both from glance-agent (agent/). OSLO_CHECK is loopback (Glance runs on oslo),
+        # FIBRILINUX_CHECK the tailnet name (see widgets/homelab/hosts.yml).
         - type: server-stats
           servers:
             - type: remote
@@ -12,15 +12,15 @@
               url: ${FIBRILINUX_CHECK}:27973
               token: ${AGENT_TOKEN}
             - type: remote
-              name: Orangefi
-              url: ${ORANGEFI_CHECK}:27973
+              name: Oslo
+              url: ${OSLO_CHECK}:27973
               token: ${AGENT_TOKEN}
 
         - $include: widgets/homelab/nextdns.yml
 
         - $include: widgets/homelab/tailscale.yml
 
-        # Cloudflare: tunnels `fibrilinux` + `orangefi` (one tab each) + Access + Pocket ID audit log + platform incidents
+        # Cloudflare: tunnel `oslo-vps` + Access + Pocket ID audit log + platform incidents
         # (ops: ~/Sandbox/cloudflare/CLAUDE.md).
         # CF_API_TOKEN is read-only: Tunnel, Access audit logs, Account + Zone Analytics.
         - type: group

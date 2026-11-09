@@ -5,8 +5,8 @@
   title: YNAB · Thailand
   title-url: https://ynab.htunteza.com
   cache: 30m
-  # Data lives on fibrilinux only: both Glance instances read it there (FIBRILINUX_CHECK, see services.yml).
-  url: ${FIBRILINUX_CHECK}:3080/assets/ynab/ynab.json
+  # Written on oslo by ~/Sandbox/ynab/glance.py (every 10 min, run.sh) into assets/ynab/ since 2026-11-09.
+  url: ${OSLO_CHECK}:3080/assets/ynab/ynab.json
   template: |
     {{ $thr := 0.6 }}{{ if ne (.JSON.String "p_over_threshold") "" }}{{ $thr = .JSON.Float "p_over_threshold" }}{{ end }}
     <div class="ynab">
