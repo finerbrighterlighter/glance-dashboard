@@ -70,7 +70,8 @@ def build(tok, now):
         "plan": f"{s['plan']['name']} · {s['location']['city']}",
         "bw_used": bw["used_gb"],
         "bw_total": total,
-        "bw_pct": round(pct),
+        "bw_pct": round(pct, 1),
+        "bw_width": min(100.0, max(0.0, pct)),  # same rule as usage_cache.py "width"
         "bw_warn": pct >= BW_WARN_PCT,
         "billing_status": b["status"],
         "billing_ok": b["status"] == "Active",
