@@ -53,6 +53,7 @@ After copying `.env.example` → `.env`, fill in the required values:
 | `AGENT_TOKEN` | Shared glance-agent token (same on both hosts; also in `agent/agent.yml`) |
 | `CF_TUNNEL_ID_OSLO` | Cloudflare tunnel ID of `oslo-vps` for the one Tunnel tab (the tunnels `fibrilinux` and `orangefi` were deleted 2026-11-09) |
 | GitHub, Tailscale, Last.fm, NextDNS, WAQI, Cloudflare, GoatCounter keys | Widget APIs |
+| `HOSTHATCH_API_KEY` | Read-only HostHatch API key for the HostHatch widget. Set it with `scripts/set_hosthatch_key.sh` (checks that the key is read-only). |
 
 Some widgets read caches written by scripts in `scripts/`. Add them to the crontab **on oslo**
 (they need `tailscale` and `uvx` on the host; on oslo `uvx` comes from the venv `/opt/uv` on PATH). The 9 lines
@@ -68,6 +69,7 @@ moved from orangefi on 2026-11-09:
 */15 * * * * ~/containers/glance/scripts/pocketid_cache.py    # Pocket ID audit log (admin key ~/containers/pocket-id/secrets/api_key)
 */5 * * * *  ~/containers/glance/scripts/usage_cache.py      # copy of the usage dashboard's /api/now on oslo (OSLO_CHECK)
 17 */6 * * * ~/containers/glance/scripts/openalex_cache.py  # research impact (OpenAlex, anonymous; citations by citing year)
+*/15 * * * * ~/containers/glance/scripts/hosthatch_cache.py   # oslo VPS at HostHatch: bandwidth, billing, snapshots, actions (read-only HOSTHATCH_API_KEY)
 ```
 
 Run each once by hand after cloning so the widgets have data immediately.
@@ -175,7 +177,7 @@ Not tracked:
 - `agent/agent.yml` — contains the agent token
 - runtime data / Docker state
 - widget caches (`assets/f1`, `assets/youtube`, `assets/tailscale`, `assets/aurora`, `assets/cloudflare`,
-  `assets/goatcounter`, `assets/openalex`, `assets/pocketid`, `assets/usage`, `assets/cronwatch`) and `assets/ynab`
+  `assets/goatcounter`, `assets/openalex`, `assets/pocketid`, `assets/usage`, `assets/cronwatch`, `assets/hosthatch`) and `assets/ynab`
 
 ---
 

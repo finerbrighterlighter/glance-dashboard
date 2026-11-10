@@ -35,6 +35,7 @@ assets/openalex/
 assets/pocketid/
 assets/usage/
 assets/cronwatch/
+assets/hosthatch/
 
 # glance-agent config holds the token
 agent/agent.yml

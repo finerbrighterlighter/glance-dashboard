@@ -16,6 +16,8 @@
               url: ${OSLO_CHECK}:27973
               token: ${AGENT_TOKEN}
 
+        - $include: widgets/homelab/hosthatch.yml
+
         - $include: widgets/homelab/nextdns.yml
 
         - $include: widgets/homelab/tailscale.yml

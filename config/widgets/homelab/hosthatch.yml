@@ -1,0 +1,56 @@
+# HostHatch account view of oslo: scripts/hosthatch_cache.py (cron */15, read-only HOSTHATCH_API_KEY) -> assets/hosthatch/oslo.json.
+# Left column, under server-stats. Red: server not running, bandwidth >= 80 %, billing not Active, failed action.
+# Snapshots dim when the newest is > 7 days old. "stale" = no write for 45 min (same rule as the cron widget).
+# Actions are console/API actions only: a reboot by the provider does not show (see ~/Sandbox/vps/CLAUDE.md).
+# Bandwidth "this month": HostHatch does not say which day the counter resets, so no reset date is shown.
+- type: custom-api
+  title: HostHatch · oslo
+  title-url: https://console.hosthatch.com/
+  cache: 5m
+  url: http://localhost:3080/assets/hosthatch/oslo.json
+  template: |
+    {{ $updated := .JSON.String "updated" | parseTime "rfc3339" }}
+    <div class="flex justify-between items-center">
+      <span class="size-h5 {{ if .JSON.Bool "running" }}color-positive{{ else }}color-negative{{ end }}">● {{ .JSON.String "status" }}</span>
+      <span class="size-h6 color-subdue">{{ .JSON.String "plan" }}</span>
+    </div>
+
+    <div class="margin-top-10">
+      <div class="flex justify-between size-h6">
+        <span>Bandwidth</span>
+        <span class="{{ if .JSON.Bool "bw_warn" }}color-negative{{ else }}color-highlight{{ end }}">{{ .JSON.Int "bw_used" }} / {{ .JSON.Int "bw_total" }} GB</span>
+      </div>
+      <div style="height: 6px; border-radius: 3px; margin-top: 4px; background: var(--color-widget-background-highlight); overflow: hidden;">
+        <div style="height: 100%; width: max({{ .JSON.Int "bw_pct" }}%, 2px); background: var({{ if .JSON.Bool "bw_warn" }}--color-negative{{ else }}--color-primary{{ end }});"></div>
+      </div>
+    </div>
+
+    <ul class="list list-gap-4 margin-top-10 size-h6">
+      <li class="flex justify-between gap-10">
+        <span>Billing</span>
+        <span class="{{ if .JSON.Bool "billing_ok" }}color-highlight{{ else }}color-negative{{ end }}">{{ if not (.JSON.Bool "billing_ok") }}{{ .JSON.String "billing_status" }} · {{ end }}{{ .JSON.String "amount" }} due {{ .JSON.String "due" }} ({{ .JSON.Int "due_in_days" }} d)</span>
+      </li>
+      {{ if .JSON.String "credit" }}
+      <li class="flex justify-between gap-10"><span>Credit</span><span class="color-highlight">${{ .JSON.String "credit" }}</span></li>
+      {{ end }}
+      <li class="flex justify-between gap-10">
+        <span>Snapshots</span>
+        <span class="{{ if .JSON.Bool "snap_old" }}color-subdue{{ else }}color-highlight{{ end }}">{{ .JSON.Int "snap_count" }} / {{ .JSON.Int "snap_slots" }}{{ if .JSON.String "snap_newest_at" }} · newest <span {{ .JSON.String "snap_newest_at" | parseTime "rfc3339" | toRelativeTime }}></span> ago{{ end }}</span>
+      </li>
+    </ul>
+
+    <div class="size-h6 color-subdue margin-top-10">Console / API actions</div>
+    <ul class="list list-gap-4 size-h6">
+      {{ range .JSON.Array "actions" }}
+      <li class="flex justify-between gap-10">
+        <span class="{{ if .Bool "ok" }}color-highlight{{ else }}color-negative{{ end }} text-truncate">{{ .String "type" }}{{ if not (.Bool "ok") }} · {{ .String "status" }}{{ end }}</span>
+        <span {{ .String "at" | parseTime "rfc3339" | toRelativeTime }}></span>
+      </li>
+      {{ else }}
+      <li class="color-subdue">No actions yet</li>
+      {{ end }}
+    </ul>
+
+    <div class="size-h6 color-subdue text-right margin-top-10">
+      {{ if not ($updated.After (offsetNow "-45m")) }}<span class="color-negative">stale · </span>{{ end }}updated <span {{ $updated | toRelativeTime }}></span> ago
+    </div>
