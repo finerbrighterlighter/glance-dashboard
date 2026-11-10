@@ -20,9 +20,9 @@
         <span>Bandwidth</span>
         <span class="{{ if .JSON.Bool "bw_warn" }}color-negative{{ else }}color-highlight{{ end }}">{{ .JSON.Int "bw_used" }} / {{ .JSON.Int "bw_total" }} GB</span>
       </div>
-      {{/* Same bar as the AI usage widget (.usage-bar in assets/user.css). No tick: the reset day is unknown. */}}
-      <div class="usage-bar" style="margin-top: 4px" title="{{ .JSON.Float "bw_pct" }}% of this month's traffic used">
-        <span class="usage-fill {{ if .JSON.Bool "bw_warn" }}hi{{ end }}" style="width: {{ .JSON.Float "bw_width" }}%"></span>
+      {{/* Same bar as the AI usage widget (.meter in assets/user.css). No tick: the reset day is unknown. */}}
+      <div class="meter" style="margin-top: 4px" title="{{ .JSON.Float "bw_pct" }}% of this month's traffic used">
+        <span class="meter-fill {{ if .JSON.Bool "bw_warn" }}hi{{ end }}" style="width: {{ .JSON.Float "bw_width" }}%"></span>
       </div>
     </div>
 

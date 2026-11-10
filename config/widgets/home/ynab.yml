@@ -46,9 +46,9 @@
           <span class="ynab-pover {{ if ge $po $thr }}hi{{ else if ge $po (div $thr 2.0) }}mid{{ end }}" title="Chance of ending the month over budget">{{ printf "%.0f" (mul $po 100.0) }}%</span>
           {{ end }}
         </div>
-        <div class="ynab-bar" title="Spent ฿{{ formatNumber (toInt $s) }} of ฿{{ formatNumber (toInt $f) }}; by today you'd usually be at ฿{{ formatNumber (toInt (.Float "expected_to_date")) }}">
-          <span class="ynab-bar-fill {{ if gt $s $f }}over{{ end }}" style="width: {{ mul (div $s $scale) 100.0 }}%"></span>
-          {{ if le (.Float "expected_to_date") $scale }}<span class="ynab-bar-tick" style="left: {{ mul (div (.Float "expected_to_date") $scale) 100.0 }}%"></span>{{ end }}
+        <div class="meter ynab-bar" title="Spent ฿{{ formatNumber (toInt $s) }} of ฿{{ formatNumber (toInt $f) }}; by today you'd usually be at ฿{{ formatNumber (toInt (.Float "expected_to_date")) }}">
+          <span class="meter-fill {{ if gt $s $f }}hi{{ end }}" style="width: {{ mul (div $s $scale) 100.0 }}%"></span>
+          {{ if le (.Float "expected_to_date") $scale }}<span class="meter-tick" style="left: {{ mul (div (.Float "expected_to_date") $scale) 100.0 }}%"></span>{{ end }}
         </div>
         <div class="ynab-row-foot">฿{{ formatNumber (toInt $s) }} / {{ formatNumber (toInt $f) }} · heading to ฿{{ formatNumber (toInt (.Float "projected")) }}</div>
       </div>

@@ -3,6 +3,13 @@
  * Newsreader for what is read, Karla for labels; no cards / shadows / rounded boxes.
  * Colours live in glance.yml theme (dark default + "editorial-light" preset). */
 
+/* ---------- Shared bar (.meter): YNAB pace, AI usage, HostHatch bandwidth ----------
+   Hairline track; fill = share used (.hi = over the limit, red); optional tick = where you should be by now. */
+.meter{position:relative;height:6px;border-bottom:1px solid var(--color-separator)}
+.meter-fill{position:absolute;left:0;bottom:0;height:4px;background:var(--color-text-base)}
+.meter-fill.hi{background:var(--color-negative)}
+.meter-tick{position:absolute;bottom:-3px;height:11px;border-left:1px solid var(--color-primary)}
+
 /* ---------- fonts (self-hosted, OFL; copied from the YNAB dashboard) ---------- */
 @font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2")}
 @font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2")}
@@ -95,10 +102,7 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .ynab-pover.mid{color:var(--color-primary)}
 .ynab-pover.hi{color:var(--color-negative)}
 /* pace bar: spent of budget, tick = where spending usually is by today */
-.ynab-bar{position:relative;height:6px;margin:.35rem 0 .25rem;border-bottom:1px solid var(--color-separator)}
-.ynab-bar-fill{position:absolute;left:0;bottom:0;height:4px;background:var(--color-text-base)}
-.ynab-bar-fill.over{background:var(--color-negative)}
-.ynab-bar-tick{position:absolute;bottom:-3px;height:11px;border-left:1px solid var(--color-primary)}
+.ynab-bar{margin:.35rem 0 .25rem}
 .ynab-row-foot{font:400 1.1rem var(--sans);color:var(--color-text-subdue);font-variant-numeric:tabular-nums}
 .ynab-calm{color:var(--color-text-subdue);font-style:italic}
 .ynab-over{font:500 1.15rem var(--sans);margin-top:.4rem}
@@ -120,11 +124,6 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .usage-grid .stale{opacity:.5}
 .usage-pct{text-align:right;font-variant-numeric:tabular-nums}
 .usage-pct.hi{color:var(--color-negative)}
-/* bar: % used; tick = how far through the window you are */
-.usage-bar{position:relative;height:6px;border-bottom:1px solid var(--color-separator)}
-.usage-fill{position:absolute;left:0;bottom:0;height:4px;background:var(--color-text-base)}
-.usage-fill.hi{background:var(--color-negative)}
-.usage-tick{position:absolute;bottom:-3px;height:11px;border-left:1px solid var(--color-primary)}
 
 /* ---------- Aurora widget (norway.yml) ---------- */
 .aurora{display:flex;flex-direction:column;gap:.45rem}

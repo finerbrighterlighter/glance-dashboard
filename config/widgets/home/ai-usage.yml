@@ -25,9 +25,9 @@
       {{ $st := ""}}{{ if $r.Bool "stale" }}{{ $st = "stale" }}{{ end }}
       <span class="usage-prov {{ $st }}">{{ if eq $i 0 }}{{ $name }}{{ end }}</span>
       <span class="usage-label {{ $st }} {{ if $r.Bool "idle" }}idle{{ end }}">{{ $r.String "label" }}</span>
-      <div class="usage-bar {{ $st }}" title="{{ printf "%.0f" ($r.Float "pct") }}% used{{ if ne ($r.String "elapsed") "" }}, {{ printf "%.0f" ($r.Float "elapsed") }}% of the window gone{{ end }}">
-        <span class="usage-fill {{ if $r.Bool "hot" }}hi{{ end }}" style="width: {{ $r.Float "width" }}%"></span>
-        {{ if ne ($r.String "elapsed") "" }}<span class="usage-tick" style="left: {{ $r.Float "elapsed" }}%"></span>{{ end }}
+      <div class="meter {{ $st }}" title="{{ printf "%.0f" ($r.Float "pct") }}% used{{ if ne ($r.String "elapsed") "" }}, {{ printf "%.0f" ($r.Float "elapsed") }}% of the window gone{{ end }}">
+        <span class="meter-fill {{ if $r.Bool "hot" }}hi{{ end }}" style="width: {{ $r.Float "width" }}%"></span>
+        {{ if ne ($r.String "elapsed") "" }}<span class="meter-tick" style="left: {{ $r.Float "elapsed" }}%"></span>{{ end }}
       </div>
       <span class="usage-pct {{ $st }} {{ if $r.Bool "hot" }}hi{{ else if $r.Bool "idle" }}idle{{ end }}">{{ if $r.Bool "idle" }}idle{{ else }}{{ printf "%.0f" ($r.Float "pct") }}%{{ end }}</span>
       {{ end }}
