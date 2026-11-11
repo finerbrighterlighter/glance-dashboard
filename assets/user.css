@@ -91,7 +91,7 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 
 /* ---------- YNAB widget (home.yml) — mirrors the YNAB dashboard's Now tab ---------- */
 .ynab{display:flex;flex-direction:column;gap:.4rem}
-.ynab-cycle{font:500 1.15rem var(--sans);color:var(--color-text-subdue);margin-top:-.2rem}
+.ynab-cycle{font-family:var(--sans);font-size:var(--font-size-h6);font-weight:400;color:var(--color-text-subdue)}  /* same as .usage-updated (size-h6), so the top lines of YNAB and AI usage align side by side */
 .ynab-k{font:600 1.15rem var(--sans);color:var(--color-primary);margin-top:1rem;letter-spacing:.01em}
 .ynab-big{font:400 2.6rem/1.1 var(--serif);color:var(--color-text-highlight);font-variant-numeric:lining-nums tabular-nums}
 .ynab-note{font:600 1.05rem var(--sans);margin-left:.6rem;vertical-align:middle;letter-spacing:.02em}
