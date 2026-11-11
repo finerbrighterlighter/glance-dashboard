@@ -1,4 +1,4 @@
-# Aurora outlook: scripts/aurora_cache.py (cron */30) -> assets/aurora/aurora.json.
+# Aurora outlook: ~/Sandbox/feeds/collectors/aurora_cache.py (cron */30) -> ~/feeds/aurora/aurora.json (served at /assets/aurora/aurora.json).
 # NOAA SWPC Kp now + forecast, NOAA OVATION cell for Trondheim, Open-Meteo clouds/sun.
 # Styles: .aurora-* in assets/user.css.
 - type: custom-api

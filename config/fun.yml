@@ -10,10 +10,6 @@
               title: Baseball
               widgets:
                 - $include: widgets/fun/mlb-today.yml
-                - type: reddit
-                  subreddit: baseball
-                  show-thumbnails: true
-                  collapse-after: 3
             - type: group
               title: F1
               widgets:
@@ -47,36 +43,8 @@
                       </li>
                       {{ end }}
                     </ul>
-                - type: reddit
-                  subreddit: formula1
-                  show-thumbnails: true
-                  collapse-after: 3
 
         - $include: widgets/fun/watch.yml
-
-        - type: group
-          title: Korean variety talk
-          widgets:
-            - type: reddit
-              subreddit: koreanvariety
-              show-thumbnails: true
-              collapse-after: 3
-            - type: reddit
-              subreddit: runningman
-              show-thumbnails: true
-              collapse-after: 3
-
-        - type: split-column
-          max-columns: 2
-          widgets:
-            - type: reddit
-              subreddit: apple
-              show-thumbnails: true
-              collapse-after: 3
-            - type: reddit
-              subreddit: ynab
-              show-thumbnails: true
-              collapse-after: 3
 
     - size: small
       widgets:

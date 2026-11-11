@@ -1,5 +1,5 @@
-# Edge traffic for htunteza.com, rolling 24 h: scripts/cloudflare_cache.py (cron */15)
-# -> assets/cloudflare/edge.json (GraphQL needs a computed time range, which Glance can't send).
+# Edge traffic for htunteza.com, rolling 24 h: ~/Sandbox/feeds/collectors/cloudflare_cache.py (cron */15)
+# -> ~/feeds/cloudflare/edge.json (served at /assets/cloudflare/edge.json) (GraphQL needs a computed time range, which Glance can't send).
 - type: custom-api
   title: Edge · htunteza.com
   title-url: https://dash.cloudflare.com/${CF_ACCOUNT_ID}/htunteza.com/analytics/traffic

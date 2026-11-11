@@ -1,5 +1,5 @@
 # YouTube's RSS feeds 404 since 2026-10-04, so the built-in `videos` widget can't fetch.
-# scripts/youtube_cache.py (cron, hourly) lists uploads with yt-dlp; channels live there.
+# ~/Sandbox/feeds/collectors/youtube_cache.py (cron, hourly) lists uploads with yt-dlp; channels live there.
 # Count-based, not days: newest 8 per channel (PER_CHANNEL), merged, newest 25 kept (LIMIT).
 # Busy channels fill more of the row; the window is ~2 weeks at current upload pace.
 # EN patch: solid = channel's English subs, dashed = auto captions on English videos.

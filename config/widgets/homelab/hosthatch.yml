@@ -1,4 +1,4 @@
-# HostHatch account view of oslo: scripts/hosthatch_cache.py (cron */15, read-only HOSTHATCH_API_KEY) -> assets/hosthatch/oslo.json.
+# HostHatch account view of oslo: ~/Sandbox/feeds/collectors/hosthatch_cache.py (cron */15, read-only HOSTHATCH_API_KEY) -> ~/feeds/hosthatch/oslo.json (served at /assets/hosthatch/oslo.json).
 # Left column, under server-stats. Red: server not running, bandwidth >= 80 %, billing not Active, failed action.
 # Snapshots dim when the newest is > 7 days old. "stale" = no write for 45 min (same rule as the cron widget).
 # Actions are console/API actions only: a reboot by the provider does not show (see ~/Sandbox/vps/CLAUDE.md).

@@ -1,4 +1,4 @@
-# Research impact (OpenAlex): scripts/openalex_cache.py (cron every 6 h) -> assets/openalex/impact.json.
+# Research impact (OpenAlex): ~/Sandbox/feeds/collectors/openalex_cache.py (cron every 6 h) -> ~/feeds/openalex/impact.json (served at /assets/openalex/impact.json).
 # Bars count citations by the CITING work's year (OpenAlex's own counts_by_year bins by the cited paper's year).
 # "+N" = citing works first seen in the last 30 days. "Recently cited by" sorts by first-seen date. Styles: .oa-* in assets/user.css.
 - type: custom-api

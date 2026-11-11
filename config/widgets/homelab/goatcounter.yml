@@ -1,4 +1,4 @@
-# Hugo site visitors (GoatCounter): scripts/goatcounter_cache.py (cron */15) -> assets/goatcounter/stats.json.
+# Hugo site visitors (GoatCounter): ~/Sandbox/feeds/collectors/goatcounter_cache.py (cron */15) -> ~/feeds/goatcounter/stats.json (served at /assets/goatcounter/stats.json).
 # Counts are visitors (GoatCounter's unique-per-session count), days in the site's timezone. Styles: .gc-* in assets/user.css.
 - type: custom-api
   title: Visitors · htunteza.com

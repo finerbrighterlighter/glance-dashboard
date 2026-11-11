@@ -1,11 +1,11 @@
-# Pocket ID audit log: scripts/pocketid_cache.py (cron */15) -> assets/pocketid/stats.json.
+# Pocket ID audit log: ~/Sandbox/feeds/collectors/pocketid_cache.py (cron */15) -> ~/feeds/pocketid/stats.json (served at /assets/pocketid/stats.json).
 # Tab in the Cloudflare group, after Access. Alerts = non-routine events in the last 7 days (also a red line on Access).
 # Geo from CF headers (Pocket ID CLOUDFLARE_LOCATION_HEADERS); IP shows only its last group.
 - type: custom-api
   title: Pocket ID
   title-url: https://id.htunteza.com/settings/audit-log/global
   cache: 5m
-  # Written on oslo by scripts/pocketid_cache.py (cron */15; Pocket ID on oslo since 2026-11-09).
+  # Written on oslo by ~/Sandbox/feeds/collectors/pocketid_cache.py (cron */15; Pocket ID on oslo since 2026-11-09).
   url: http://localhost:3080/assets/pocketid/stats.json
   template: |
     <div class="flex justify-between text-center">

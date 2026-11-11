@@ -5,10 +5,10 @@
   url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/access/logs/access_requests?limit=10
   headers:
     Authorization: Bearer ${CF_API_TOKEN}
-  # Red line when Pocket ID logged a non-routine event in the last 7 days (scripts/pocketid_cache.py, widget pocket-id.yml).
+  # Red line when Pocket ID logged a non-routine event in the last 7 days (~/Sandbox/feeds/collectors/pocketid_cache.py, widget pocket-id.yml).
   subrequests:
     pocketid:
-      # Written on oslo by scripts/pocketid_cache.py (cron */15; Pocket ID on oslo since 2026-11-09).
+      # Written on oslo by ~/Sandbox/feeds/collectors/pocketid_cache.py (cron */15; Pocket ID on oslo since 2026-11-09).
       url: http://localhost:3080/assets/pocketid/stats.json
   template: |
     {{ $pid := .Subrequest "pocketid" }}
