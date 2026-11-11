@@ -211,6 +211,13 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .oa-bar{width:70%;min-height:1px;background:var(--color-text-subdue);opacity:.55}
 .oa-year:last-child .oa-bar{background:var(--color-primary);opacity:1}
 .oa-y{position:absolute;bottom:-1.3rem;font:400 1rem var(--sans);color:var(--color-text-subdue)}
+/* "Recently cited by" meta row (date · journal · flags) stays on one line: only the journal is cut ("…").
+   Its "•" moves to the next item as ::before, so the cut never hides the separator. */
+.oa-meta{flex-wrap:nowrap;min-width:0}
+.oa-meta > li{flex:none;white-space:nowrap}
+.oa-meta > .oa-src{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.oa-meta > .oa-src::after{content:none}
+.oa-meta > .oa-src + li::before{content:'•' / "";color:var(--color-text-subdue);margin:0 .4rem;position:relative;top:.1rem}
 
 /* ---------- Cron jobs (widgets/homelab/cronwatch.yml): failures first, ok jobs in a tap-to-open list ---------- */
 .cronwatch-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.25rem 1rem;margin-bottom:.75rem}
