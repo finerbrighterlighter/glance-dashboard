@@ -53,26 +53,12 @@ After copying `.env.example` → `.env`, fill in the required values:
 | `AGENT_TOKEN` | Shared glance-agent token (same on both hosts; also in `agent/agent.yml`) |
 | `CF_TUNNEL_ID_OSLO` | Cloudflare tunnel ID of `oslo-vps` for the one Tunnel tab (the tunnels `fibrilinux` and `orangefi` were deleted 2026-11-09) |
 | GitHub, Tailscale, Last.fm, NextDNS, WAQI, Cloudflare, GoatCounter keys | Widget APIs |
-| `HOSTHATCH_API_KEY` | Read-only HostHatch API key for the HostHatch widget. Set it with `scripts/set_hosthatch_key.sh` (checks that the key is read-only). |
+| `HOSTHATCH_API_KEY` | Read-only HostHatch API key for the HostHatch widget. The HostHatch collector moved to `~/Sandbox/feeds` on 2026-11-11 and reads its own copy from `~/Sandbox/feeds/env` (set it with `~/Sandbox/feeds/collectors/set_hosthatch_key.sh`). |
 
-Some widgets read caches written by scripts in `scripts/`. Add them to the crontab **on oslo**
-(they need `tailscale` and `uvx` on the host; on oslo `uvx` comes from the venv `/opt/uv` on PATH). The 9 lines
-moved from orangefi on 2026-11-09:
-
-```cron
-5 * * * *    ~/containers/glance/scripts/youtube_cache.py    # YouTube RSS feeds are down; yt-dlp instead
-15 * * * *   ~/containers/glance/scripts/f1_cache.sh         # f1api.dev is slower than Glance's timeout
-*/15 * * * * ~/containers/glance/scripts/tailscale_names.sh  # names for devices shared into the tailnet
-*/30 * * * * ~/containers/glance/scripts/aurora_cache.py      # Trondheim aurora outlook (NOAA + Open-Meteo)
-*/15 * * * * ~/containers/glance/scripts/cloudflare_cache.py  # htunteza.com edge traffic, rolling 24 h (GraphQL)
-*/15 * * * * ~/containers/glance/scripts/goatcounter_cache.py # htunteza.com visitors (GoatCounter API, GOATCOUNTER_TOKEN)
-*/15 * * * * ~/containers/glance/scripts/pocketid_cache.py    # Pocket ID audit log (admin key ~/containers/pocket-id/secrets/api_key)
-*/5 * * * *  ~/containers/glance/scripts/usage_cache.py      # copy of the usage dashboard's /api/now on oslo (OSLO_CHECK)
-17 */6 * * * ~/containers/glance/scripts/openalex_cache.py  # research impact (OpenAlex, anonymous; citations by citing year)
-*/15 * * * * ~/containers/glance/scripts/hosthatch_cache.py   # oslo VPS at HostHatch: bandwidth, billing, snapshots, actions (read-only HOSTHATCH_API_KEY)
-```
-
-Run each once by hand after cloning so the widgets have data immediately.
+Some widgets read caches that the collectors of `~/Sandbox/feeds` write to `~/feeds/<name>/` on oslo
+(moved out of this repo on 2026-11-11). `compose.yaml` mounts each data folder at its old path
+`/app/assets/<name>`, so the widget URLs did not change. The cron lines, the collector list, and the
+secrets file are in `~/Sandbox/feeds` (`crontab.txt`, `registry.json`, `env`).
 
 Videos widget ("Watch", on Fun): count-based, not a date window. `youtube_cache.py` takes the newest
 8 uploads per channel (`PER_CHANNEL`), merges them and keeps the newest 25 (`LIMIT`).
