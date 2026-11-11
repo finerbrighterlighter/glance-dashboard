@@ -39,3 +39,4 @@ assets/hosthatch/
 
 # glance-agent config holds the token
 agent/agent.yml
+.cloudflare/
