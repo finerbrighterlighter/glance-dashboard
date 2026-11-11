@@ -127,7 +127,7 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .usage-grid{display:grid;grid-template-columns:auto auto minmax(3rem,1fr) 2.6em;column-gap:.7em;row-gap:.4rem;
   align-items:center;color:var(--color-text-highlight)}
 .usage-gap{grid-column:1/-1;height:.25rem}
-.usage-prov{font-weight:600;white-space:nowrap;color:var(--color-primary)}  /* title colour: separates the provider groups */
+.usage-prov{font-weight:600;white-space:nowrap;color:var(--color-text-highlight)}  /* brightest text: separates provider groups; brown stays for titles */
 .usage-label{white-space:nowrap}
 .usage-label.idle,.usage-pct.idle{color:var(--color-text-subdue)}
 .usage-credit{grid-column:2/-1;text-align:right;font-variant-numeric:tabular-nums}
