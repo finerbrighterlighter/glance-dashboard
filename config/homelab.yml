@@ -83,6 +83,8 @@
                 - Apollo-Reborn/Apollo-Reborn
                 - Balackburn/Apollo
                 - glanceapp/glance
+                # Koito runs our own build (koito-between, ~/containers/koito/build); WUD cannot see it. New release = rebuild.
+                - gabehf/Koito
                 - dockerhub:stnsmith/fossflow
                 - dockerhub:iib0011/omni-tools
                 - dockerhub:stirlingtools/stirling-pdf
