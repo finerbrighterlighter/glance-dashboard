@@ -16,6 +16,10 @@
       url: https://ink.htunteza.com
       check-url: https://ink.htunteza.com/t/health
       icon: mdi:tablet-dashboard
+    - title: Koito
+      url: https://music.htunteza.com
+      check-url: https://music.htunteza.com/apis/web/v1/health
+      icon: sh:koito
     - title: Pocket ID
       url: https://id.htunteza.com
       check-url: https://id.htunteza.com/healthz
