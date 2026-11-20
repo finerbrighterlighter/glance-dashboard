@@ -20,6 +20,10 @@
       url: https://music.htunteza.com
       check-url: https://music.htunteza.com/apis/web/v1/health
       icon: sh:koito
+    # Koito admin behind Access (Pocket ID group music); checked without login, so green = edge + Access up.
+    - title: Koito Admin
+      url: https://music-admin.htunteza.com
+      icon: sh:koito
     - title: Pocket ID
       url: https://id.htunteza.com
       check-url: https://id.htunteza.com/healthz
@@ -35,6 +39,10 @@
     - title: Web Analytics
       url: https://analytics.htunteza.com
       icon: mdi:chart-areaspline
+    # The public site itself: Worker hugo-between (www redirects here).
+    - title: Website
+      url: https://htunteza.com
+      icon: mdi:web
     - title: Wiki
       url: https://wiki.htunteza.com
       icon: sh:obsidian
