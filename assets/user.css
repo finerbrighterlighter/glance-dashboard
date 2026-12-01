@@ -268,3 +268,6 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 
 /* AI usage: "updated … ago" line of the cached copy (red when stale). */
 .usage-updated{margin-bottom:8px;color:var(--color-text-subdue)}
+
+/* Wiki · recent (Home): folder kicker above each page title, like the wiki reader's own kicker. */
+.wiki-kicker{font:600 1.05rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--color-primary)}

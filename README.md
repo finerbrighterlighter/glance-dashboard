@@ -95,7 +95,7 @@ and moved to the hosts oslo + fibrilinux on 2026-11-09.
 
 | Page | Left / main | Right |
 |---|---|---|
-| **Home** (landing) | search strip on top; YNAB · Thailand and AI usage side by side; Academic / Professional bookmarks; Research impact (OpenAlex); Research tabs (medRxiv, arXiv stat.ME, arXiv stat.AP+q-bio.PE, My papers) | clock (Pyinmana, Tokyo, Trondheim), Bangkok weather, air quality |
+| **Home** (landing) | search strip on top; YNAB · Thailand and AI usage side by side; Academic / Professional bookmarks; Research impact (OpenAlex); Research tabs (medRxiv, arXiv stat.ME, arXiv stat.AP+q-bio.PE, My papers) | clock (Pyinmana, Tokyo, Trondheim), Bangkok weather, air quality, Wiki · recent |
 | **Homelab** | server stats (Fibrilinux and Oslo cards from glance-agent), NextDNS, Tailscale devices, Cloudflare tabs (Tunnel · oslo-vps, Access logins, Pocket ID audit log, CF Status incidents) | one column per host (`hosts.yml`: Cron jobs and Services tabs; oslo tab: Glance, GoLink, Ink, Pocket ID, Usage Dashboard, What's Up Docker, Wiki, Wiki MCP, YNAB Dashboard), edge tabs (`services-edge.yml`: public hosts and Workers, Edge traffic, Visitors), WUD tabs per host and releases |
 | **Fun** | Baseball (MLB scores, r/baseball) and F1 (next race, drivers, teams, r/formula1) side by side; Watch (YouTube); Korean variety subreddits; r/apple and r/ynab | Last.fm, Anime Airing (AniList: my list, popular), xkcd |
 | **Norway** | Trondheim clock, NOK rate (THB, MMK, JPY, USD, EUR) / NRK tabs (Trøndelag, Toppsaker, Norge, Urix) | Trondheim weather, Aurora outlook |
@@ -107,6 +107,7 @@ Widgets that read other local projects:
 | **Cron jobs** (one tab per host) | `assets/cronwatch/status.json`, written every 30 min by `~/Scripts/cron_watch.sh` on each host (the same checks that send the Telegram alerts). Failed jobs show first, with the reason and the start time. The header turns red with "watcher stale" when the file is older than 45 min. |
 | **YNAB · Thailand** | `assets/ynab/ynab.json` on oslo (`${OSLO_CHECK}:3080/assets/ynab/ynab.json`), written every 10 min by `~/Sandbox/ynab/glance.py` (YNAB `run.sh` cron on oslo) |
 | **AI usage** | `assets/usage/now.json`: a copy of the usage dashboard's `/api/now` on oslo (:8084, data pushed from fibrilinux), refreshed every 5 min on oslo by `scripts/usage_cache.py`; `updated_at` comes from `providers.*.last_ok` (data age, not request time); shows "last updated … ago", red after 15 min; `groups` per provider, drawn one line per limit: provider, limit, bar, % (reset and pace details stay on the usage dashboard) |
+| **Wiki · recent** | `static/recent.json` of the wiki reader on oslo (`${OSLO_CHECK}:3003`), written on every wiki build by `~/Sandbox/wiki_web/recent.py`: the 5 pages edited last (same mtime sorts by title A-Z). Each row links to `https://wiki.htunteza.com/<slug>`. |
 | **Server stats** | `glance-agent` on each host (:27973, token `AGENT_TOKEN`) |
 | **What's Up Docker** (one tab per host: fibrilinux, oslo) | each host's WUD (:8083). oslo pins WUD to the digest fibrilinux runs (compose copied from orangefi): WUD 9.6.0+ needs an admin login, and the widget calls the API without auth. |
 

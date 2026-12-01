@@ -143,3 +143,5 @@
           hide-location: true
 
         - $include: widgets/home/air-quality.yml
+
+        - $include: widgets/home/wiki-recent.yml

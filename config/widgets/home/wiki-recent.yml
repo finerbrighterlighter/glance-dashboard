@@ -1,0 +1,21 @@
+# Wiki · recent: the 5 wiki pages edited last. ~/Sandbox/wiki_web/recent.py writes static/recent.json on every
+# wiki build (build.sh, timer every 5 min on oslo). Newest mtime first; same mtime sorts by title A-Z.
+# Read on loopback (Glance and the wiki reader both run on oslo); links open the public reader (Access login).
+# Styles: .wiki-* in assets/user.css.
+- type: custom-api
+  title: Wiki · recent
+  title-url: https://wiki.htunteza.com/recent.base
+  cache: 5m
+  url: ${OSLO_CHECK}:3003/static/recent.json
+  template: |
+    <ul class="list list-gap-10 wiki-recent">
+      {{ range .JSON.Array "items" }}
+      <li>
+        <div class="size-h6 wiki-kicker">{{ .String "folder" }}</div>
+        <a class="color-highlight block text-truncate" href="{{ .String "url" }}" target="_blank" rel="noreferrer" title="{{ .String "path" }}">{{ .String "title" }}</a>
+        <div class="size-h6 color-subdue" {{ .String "mtime" | parseTime "rfc3339" | toRelativeTime }}></div>
+      </li>
+      {{ else }}
+      <li class="color-subdue">No pages</li>
+      {{ end }}
+    </ul>
