@@ -4,12 +4,14 @@
     - size: small
       widgets:
         - type: clock
+          css-class: tile-yellow
           hour-format: 24h
           timezones:
             - timezone: Europe/Oslo
               label: Trondheim
 
         - type: custom-api
+          css-class: tile-navy
           title: NOK rate
           cache: 6h
           url: https://open.er-api.com/v6/latest/NOK
@@ -26,6 +28,7 @@
     - size: full
       widgets:
         - type: group
+          css-class: tile-light
           title: "NRK"
           widgets:
             - type: rss
@@ -64,6 +67,7 @@
     - size: small
       widgets:
         - type: weather
+          css-class: tile-navy
           title: Trondheim
           location: Trondheim, Norway
           units: metric

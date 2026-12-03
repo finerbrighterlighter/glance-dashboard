@@ -1,4 +1,5 @@
 - type: custom-api
+  css-class: tile-light
   title: NextDNS Analytics
   title-url: https://my.nextdns.io/${NEXTDNS_PROFILE_ID}/analytics
   cache: 1h

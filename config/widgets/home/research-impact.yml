@@ -2,6 +2,7 @@
 # Bars count citations by the CITING work's year (OpenAlex's own counts_by_year bins by the cited paper's year).
 # "+N" = citing works first seen in the last 30 days. "Recently cited by" sorts by first-seen date. Styles: .oa-* in assets/user.css.
 - type: custom-api
+  css-class: tile-white
   title: Research impact · OpenAlex
   title-url: https://openalex.org/authors/A5065083669
   cache: 30m

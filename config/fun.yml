@@ -7,10 +7,12 @@
           max-columns: 2
           widgets:
             - type: group
+              css-class: tile-navy
               title: Baseball
               widgets:
                 - $include: widgets/fun/mlb-today.yml
             - type: group
+              css-class: tile-yellow
               title: F1
               widgets:
                 - $include: widgets/fun/f1-next-race.yml
@@ -51,6 +53,7 @@
         - $include: widgets/fun/listenbrainz.yml
 
         - type: group
+          css-class: tile-light
           title: "Anime Airing"
           widgets:
             - type: custom-api
@@ -103,6 +106,7 @@
                 </ul>
 
         - type: custom-api
+          css-class: tile-yellow
           title: xkcd
           cache: 12h
           url: https://xkcd.com/info.0.json

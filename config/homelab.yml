@@ -6,6 +6,7 @@
         # One card per host, both from glance-agent (agent/). OSLO_CHECK is loopback (Glance runs on oslo),
         # FIBRILINUX_CHECK the tailnet name (see widgets/homelab/hosts.yml).
         - type: server-stats
+          css-class: tile-navy
           servers:
             - type: remote
               name: Fibrilinux
@@ -26,6 +27,7 @@
         # (ops: ~/Sandbox/cloudflare/CLAUDE.md).
         # CF_API_TOKEN is read-only: Tunnel, Access audit logs, Account + Zone Analytics.
         - type: group
+          css-class: tile-light
           widgets:
             - $include: widgets/homelab/cloudflare-tunnel.yml
 
@@ -63,6 +65,7 @@
 
         # Public site: Workers + public paths, edge traffic, visitors.
         - type: group
+          css-class: tile-yellow
           widgets:
             - $include: widgets/homelab/services-edge.yml
 
@@ -77,6 +80,7 @@
           widgets:
             - $include: widgets/homelab/wud.yml
             - type: releases
+              css-class: tile-light
               cache: 1d
               # Without authentication the Github API allows for up to 60 requests per hour. You can create a
               # read-only token from your Github account settings and use it here to increase the limit.

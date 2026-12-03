@@ -1,4 +1,5 @@
 - type: custom-api
+  css-class: tile-navy
   title: Tailscale Devices
   title-url: https://login.tailscale.com/admin/machines
   url: https://api.tailscale.com/api/v2/tailnet/-/devices

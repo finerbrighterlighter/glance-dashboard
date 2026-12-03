@@ -2,6 +2,7 @@
 # NOAA SWPC Kp now + forecast, NOAA OVATION cell for Trondheim, Open-Meteo clouds/sun.
 # Styles: .aurora-* in assets/user.css.
 - type: custom-api
+  css-class: tile-yellow
   title: Aurora · Trondheim
   title-url: https://www.swpc.noaa.gov/products/aurora-30-minute-forecast
   cache: 15m

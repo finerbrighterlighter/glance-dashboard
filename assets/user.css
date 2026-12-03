@@ -1,20 +1,20 @@
-/* Glance — same editorial system as the usage dashboard
- * (YNAB dashboard style, retired 2026-11-30): paper and ink, one accent, hairlines.
- * Newsreader for what is read, Karla for labels; no cards / shadows / rounded boxes.
- * Colours live in glance.yml theme (dark default + "editorial-light" preset). */
+/* Glance — Metro system (wiki Personal/Design_Metro.md; tokens from ~/Sandbox/duck_station/web/src/styles/tokens.css).
+ * Moved from Editorial on 2026-12-04 (plan: ~/Sandbox/glance/docs/2026-12-04-metro-plan.md).
+ * Every widget is a flat colour tile (navy, yellow, light grey, white); tiles touch, no gaps, no rounding,
+ * no shadows. Red is a signal only. Atkinson Hyperlegible Next for text, Atkinson Hyperlegible Mono for numbers.
+ * A widget picks its tile colour with `css-class: tile-navy | tile-yellow | tile-light | tile-white` in YAML.
+ *
+ * How the colours work: Glance computes its --color-* variables once on :root from the theme (glance.yml).
+ * A child cannot make them recompute, so each tile class sets the --t-* values below and the shared tile rule
+ * maps them onto every --color-* variable Glance reads. Two schemes:
+ *   day   = OS light with the default theme, or the "metro" preset: white page.
+ *   night = OS dark with the default theme, or the "metro-night" preset: board-blue page (#0F1A33).
+ * Navy and yellow tiles look the same in both; light and white tiles change with the scheme (--s-* below). */
 
-/* ---------- Shared bar (.meter): AI usage, HostHatch bandwidth ----------
-   Hairline track; fill = share used (.hi = over the limit, red); optional tick = where you should be by now. */
-.meter{position:relative;height:6px;border-bottom:1px solid var(--color-separator)}
-.meter-fill{position:absolute;left:0;bottom:0;height:4px;background:var(--color-text-base)}
-.meter-fill.hi{background:var(--color-negative)}
-.meter-tick{position:absolute;bottom:-3px;height:11px;border-left:1px solid var(--color-primary)}
-
-/* ---------- fonts (self-hosted, OFL; copied from the YNAB dashboard) ---------- */
-@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2")}
-@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2")}
-@font-face{font-family:"Karla";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/karla-latin-wght-normal.woff2) format("woff2-variations"),url(fonts/karla-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:"Karla";font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/karla-latin-wght-italic.woff2) format("woff2-variations"),url(fonts/karla-latin-wght-italic.woff2) format("woff2")}
+/* ---------- fonts (self-hosted, OFL; copied from duck_station web/public/fonts) ---------- */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/AtkinsonHyperlegibleNext.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/AtkinsonHyperlegibleNext-Italic.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/AtkinsonHyperlegibleMono.woff2) format("woff2")}
 
 /* Non-Latin text (journal names, titles): "Script" maps each script to a named local font (macOS/iOS, Windows,
    Linux Noto). unicode-range keeps it to those scripts only, so Latin text and symbols the brand subsets lack
@@ -25,66 +25,200 @@
 @font-face{font-family:"Script";src:local("Thonburi"),local("Leelawadee UI"),local("LeelawadeeUI"),local("Noto Sans Thai"),local("Noto Sans Thai Regular"),local("NotoSansThai-Regular");unicode-range:U+0E00-0E7F}  /* Thai */
 @font-face{font-family:"Script";src:local("Geeza Pro"),local("GeezaPro"),local("Segoe UI"),local("SegoeUI"),local("Noto Sans Arabic"),local("Noto Sans Arabic Regular"),local("NotoSansArabic-Regular");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}  /* Arabic */
 @font-face{font-family:"Script";src:local("Kohinoor Devanagari"),local("KohinoorDevanagari-Regular"),local("Nirmala UI"),local("NirmalaUI"),local("Noto Sans Devanagari"),local("Noto Sans Devanagari Regular"),local("NotoSansDevanagari-Regular");unicode-range:U+0900-097F,U+A8E0-A8FF}  /* Devanagari */
+/* Scheme: day (Metro is a light system) is the default theme in glance.yml and ignores the OS setting.
+   Night is an opt-in preset ("metro-night" in the theme picker): charcoal page, so navy tiles stay visible. */
 :root{
+  --navy:#00205B; --yellow:#FFDC00; --red:#BA0C2F; --white:#FFFFFF; --grey:#F2F2F2; --board:#0F1A33;
   --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
-  --serif:"Newsreader","Script",Georgia,"Times New Roman",serif,var(--emoji);
-  --sans:"Karla","Script",system-ui,-apple-system,"Segoe UI",sans-serif,var(--emoji);
+  --sans:"Atkinson Hyperlegible Next","Script",system-ui,-apple-system,"Segoe UI",sans-serif,var(--emoji);
+  --mono:"Atkinson Hyperlegible Mono","Script",ui-monospace,monospace,var(--emoji);
+  --serif:var(--sans);           /* old name, still read by a few widget rules */
   --border-radius:0;
+  --widget-gap:0px;              /* tiles touch */
+  --content-bounds-padding:0px;  /* the board runs full bleed */
+  --tile-pad:clamp(14px,1.4vw,20px);
+  --s-page:var(--white);
+  --s-light-bg:var(--grey); --s-light-fg:var(--navy); --s-light-sub:#3C5481; --s-light-hi:var(--navy);
+  --s-light-rule:rgba(0,32,91,.22); --s-light-neg:var(--red); --s-light-inv:0;
+  --s-white-bg:var(--white); --s-white-fg:var(--navy); --s-white-sub:#3C5481; --s-white-hi:var(--navy);
+  --s-white-rule:rgba(0,32,91,.22); --s-white-neg:var(--red); --s-white-inv:0;
+}
+:root{color-scheme:light}
+:root[data-theme="metro-night"]{
+  --s-page:#0B0E14;
+  --s-light-bg:#262B36; --s-light-fg:#FFFFFF; --s-light-sub:#BFC5D0; --s-light-hi:var(--yellow);
+  --s-light-rule:rgba(255,255,255,.22); --s-light-neg:#FF8A9B; --s-light-inv:1;
+  --s-white-bg:#171B24; --s-white-fg:#FFFFFF; --s-white-sub:#BFC5D0; --s-white-hi:var(--yellow);
+  --s-white-rule:rgba(255,255,255,.22); --s-white-neg:#FF8A9B; --s-white-inv:1;
+  color-scheme:dark;
+  --t-ring:var(--yellow);  /* focus ring outside tiles (popovers, theme picker) */
+}
+
+/* ---------- tile colours ----------
+ * --t-bg tile, --t-fg text, --t-sub secondary text, --t-hi accent (links, current tab, bars),
+ * --t-rule hairlines, --t-neg the red signal (lighter on dark tiles for contrast), --t-ring focus ring,
+ * --t-inv 1 = invert flat (black) icons. */
+.tile-navy, .mobile-navigation{
+  --t-bg:var(--navy); --t-fg:#FFFFFF; --t-sub:#BFC7D6; --t-hi:var(--yellow);
+  --t-rule:rgba(255,255,255,.28); --t-neg:#FF8A9B; --t-ring:var(--yellow); --t-inv:1}
+.tile-yellow, .header-container, .mobile-reachability-header{
+  --t-bg:var(--yellow); --t-fg:var(--navy); --t-sub:#404F44; --t-hi:var(--navy);
+  --t-rule:rgba(0,32,91,.25); --t-neg:var(--red); --t-ring:var(--navy); --t-inv:0}
+.tile-light, :where(:is(.page-column, .head-widgets) > .widget, .masonry-column > .widget){
+  --t-bg:var(--s-light-bg); --t-fg:var(--s-light-fg); --t-sub:var(--s-light-sub); --t-hi:var(--s-light-hi);
+  --t-rule:var(--s-light-rule); --t-neg:var(--s-light-neg); --t-ring:var(--s-light-hi); --t-inv:var(--s-light-inv)}
+.tile-white{
+  --t-bg:var(--s-white-bg); --t-fg:var(--s-white-fg); --t-sub:var(--s-white-sub); --t-hi:var(--s-white-hi);
+  --t-rule:var(--s-white-rule); --t-neg:var(--s-white-neg); --t-ring:var(--s-white-hi); --t-inv:var(--s-white-inv)}
+
+/* A tile is a top-level widget of a column, a head widget, or a child of a split-column. Widgets inside a
+   group are its tabs, not tiles: they inherit the group's colours. */
+:is(.page-column, .head-widgets) > .widget:not(.widget-type-split-column), .masonry-column > .widget, .mobile-navigation, .header-container, .mobile-reachability-header{
+  --color-background:var(--t-bg);
+  --color-widget-background:var(--t-bg);
+  --color-widget-background-highlight:var(--t-rule);
+  --color-widget-content-border:var(--t-rule);
+  --color-separator:var(--t-rule);
+  --color-progress-border:var(--t-rule);
+  --color-progress-value:var(--t-fg);
+  --color-vertical-progress-value:var(--t-fg);
+  --color-graph-gridlines:var(--t-rule);
+  --color-text-highlight:var(--t-fg);
+  --color-text-paragraph:var(--t-fg);
+  --color-text-base:var(--t-fg);
+  --color-text-base-muted:var(--t-sub);
+  --color-text-subdue:var(--t-sub);
+  --color-primary:var(--t-hi);
+  --color-positive:var(--t-hi);
+  --color-negative:var(--t-neg);
+  background:var(--t-bg);color:var(--t-fg)}
+:is(.page-column, .head-widgets) > .widget:not(.widget-type-split-column), .masonry-column > .widget{
+  padding:var(--tile-pad);display:flex;flex-direction:column;min-width:0}
+.page-column > .widget > .widget-content, .masonry-column > .widget > .widget-content{flex:1}
+/* the split-column wrapper is no tile: its children are */
+.page-column > .widget-type-split-column{padding:0;background:none;display:flex;flex-direction:column}
+.widget-type-split-column > .widget-content{flex:1;display:flex;flex-direction:column}
+.widget-type-split-column .masonry{flex:1}
+.masonry-column{display:flex;flex-direction:column}
+/* selection and inner scrollbars follow the tile */
+:is(.page-column, .head-widgets) > .widget:not(.widget-type-split-column), .masonry-column > .widget{scrollbar-color:var(--t-sub) transparent}
+:is(.page-column, .head-widgets) > .widget ::selection, .masonry-column > .widget ::selection{background:var(--t-hi);color:var(--t-bg)}
+/* flat icons are black SVGs; Glance inverts them per scheme, a tile inverts them per tile colour */
+:root .page-column > .widget .flat-icon, :root .masonry-column > .widget .flat-icon, :root .head-widgets .flat-icon,
+:root .mobile-navigation .flat-icon{filter:invert(var(--t-inv)) !important}
+
+/* ---------- page: no gaps; the last tile of each column grows, so columns end level (no holes) ---------- */
+html, body{background:var(--s-page)}
+body{--color-background:var(--s-page)}
+.page{padding-block:0}
+.page-columns, .masonry{gap:0}
+@media (min-width: 1191px) {   /* Glance shows all columns side by side from 1191 px (its phone layout is max-width 1190px) */
+  .page-column{display:flex;flex-direction:column}
+  .page-column > .widget:last-child{flex:1}
+}
+.masonry{align-items:stretch}
+.masonry-column > .widget:last-child{flex:1}
+.widget + .widget{margin-top:0}
+.head-widgets{margin-bottom:0}
+.content-bounds{max-width:none}
+
+/* the search head widget needs no title: the input says what it is */
+.head-widgets .widget-type-search .widget-header{display:none}
+/* short pages: the board fills the screen below the header, so no white band shows under the tiles */
+@media (min-width: 1191px) {
+  .page-columns{min-height:calc(100dvh - 45px)}
 }
 
 /* ---------- type ---------- */
-body{font-family:var(--serif);font-optical-sizing:auto;font-variant-numeric:lining-nums tabular-nums}
-input,button,select,
-.nav, .nav-item, .mobile-navigation,
-.widget-header, .widget-group-title, .expand-toggle-button,
-.size-h6, .size-h5, .text-very-compact, .list-horizontal-text{font-family:var(--sans)}
+body{font-family:var(--sans);font-variant-ligatures:normal;font-variant-numeric:lining-nums tabular-nums;line-height:1.45}
+input,button,select{font-family:var(--sans)}
+/* numbers, times and short meta lines: the mono twin */
+.list-horizontal-text, .text-very-compact, [data-dynamic-relative-time], .clock-time, .weather-column-value,
+.weather-column-time, .usage-pct, .usage-credit, .wud-value, .oa-kpis .size-h3, .oa-y, .aurora-t,
+.monitor-site-status-icon-compact + *, .server-stats .size-h5{font-family:var(--mono)}
+/* no uppercase anywhere: titles keep their own case (Metro) */
+.uppercase, .widget-group-title, .widget-header, .widget-header *, .expand-toggle-button{text-transform:none !important}
 
-/* widget titles read like the dashboards' kicker: small Karla, accent colour */
-/* (Glance's root is 10px, so 1.3rem ≈ the dashboards' .78rem kicker at 16px) */
-.widget-header{font-size:1.3rem;font-weight:600;letter-spacing:.01em;color:var(--color-primary);
-  padding-left:0;padding-right:0;margin-bottom:.6rem}
-.widget-header *{color:inherit;text-transform:none;font-size:inherit;letter-spacing:inherit}
-
-
-/* ---------- no cards: hairline above each widget, flat everything ---------- */
+/* widget title inside the tile: Atkinson 800, the tile's text colour */
+.widget-header{padding:0;margin-bottom:1rem;font:800 1.7rem/1.15 var(--sans);letter-spacing:-.005em;color:var(--t-fg)}
+.widget-header *{color:inherit;font:inherit;letter-spacing:inherit}
+.widget-header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--t-hi)}
 .widget-content:not(.widget-content-frameless), .widget-content-frame{
-  background:transparent;border:0;border-top:1px solid var(--color-separator);
-  box-shadow:none;border-radius:0;padding-left:0;padding-right:0}
-.widget-group-header, .widget-group-title{border-radius:0}
-img, .thumbnail, .bookmarks-icon-container{border-radius:0}
+  background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+.widget-content:has(.expand-toggle-button:last-child){padding-bottom:0}
 *{box-shadow:none !important}
+img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 
-/* ---------- Log out (moved out of the footer by the document.head script in glance.yml) ----------
- * desktop: quiet Karla label at the right end of the header, after the theme picker;
- * mobile: a "Log out" row under "Change theme" in the menu. */
-.header .logout-link{align-self:center;margin-left:2rem;padding:.6rem 0;font:500 1.3rem var(--sans);
-  color:var(--color-text-subdue);white-space:nowrap;text-decoration:none}
-.header .logout-link:hover, .header .logout-link:focus-visible{color:var(--color-primary)}
-.logout-row{margin-top:1rem;min-height:4.4rem;color:var(--color-text-base);text-decoration:none}
+/* group tabs: Atkinson 700; the current tab gets a 3 px accent underline */
+.widget-group-header{margin-bottom:1rem}
+.widget-group-header .widget-header{margin-bottom:0;gap:1.6rem}
+.widget-group-title{font:700 1.5rem/1.3 var(--sans);color:var(--t-sub);border-bottom:3px solid transparent;padding-bottom:.3rem}
+.widget-group-title:hover:not(.widget-group-title-current){color:var(--t-fg);border-bottom-color:var(--t-rule)}
+.widget-group-title-current{color:var(--t-fg);border-bottom-color:var(--t-hi)}
+/* a group's child widgets sit flat inside the group tile */
+.widget-group-content > .widget{padding:0}
+
+/* ---------- focus: Metro ring in the tile's ring colour ---------- */
+*:focus-visible{outline:3px solid var(--t-ring, var(--navy));outline-offset:2px;border-radius:0}
+
+/* ---------- header: the yellow top bar (full bleed), navy text, red underline on the current page ---------- */
+.header-container, .mobile-reachability-header{margin-top:0;background:var(--yellow);color:var(--navy)}
+.header{padding-inline:var(--tile-pad)}
+.logo{color:var(--navy);border-right:1px solid rgba(0,32,91,.25)}
+.nav-item{font:700 1.5rem var(--sans);color:var(--navy);border-bottom:3px solid transparent}
+.nav-item:not(.nav-item-current):hover{color:var(--navy);border-bottom-color:rgba(0,32,91,.35)}
+.nav-item.nav-item-current{color:var(--navy);border-bottom-color:var(--red)}
+.header .theme-picker, .header .ui-icon{color:var(--navy);stroke:var(--navy)}
+
+/* yellow-tile red: the thin-margin pair (4.9:1); keep it bold */
+.tile-yellow .color-negative{font-weight:700}
+
+/* Glance colours that read the page theme, not the tile: weather bars */
+.weather-bar{background-color:var(--t-rule);border-color:var(--t-sub)}
+.weather-column-current .weather-bar, .weather-column:hover .weather-bar{background-color:var(--t-hi);border-color:var(--t-hi)}
+
+/* ---------- phone bottom bar (Glance's own; the ‹ › arrows in glance.yml need it): navy, yellow marks ---------- */
+.mobile-navigation{border:0;border-radius:0;background:var(--navy);color:#FFFFFF}
+.mobile-navigation-label, .hamburger-icon{color:#FFFFFF}
+.mobile-navigation-pill{background:#FFFFFF}
+.mobile-navigation-input:checked + .mobile-navigation-pill{background:var(--yellow)}
+.mobile-navigation-page-links .nav-item{color:#FFFFFF}
+/* the board has no side padding (--content-bounds-padding 0); the phone menu keeps its own inset */
+.mobile-navigation-actions > *, .mobile-navigation-page-links{padding-inline:var(--tile-pad)}
+.mobile-navigation-page-links .nav-item.nav-item-current{border-bottom-color:var(--yellow)}
+
+/* ---------- Clock tiles: split-flap look for the main time (Atkinson Mono 700, yellow on the board colour) ---------- */
+.clock-time, .clock-time span{color:var(--yellow) !important}
+.clock-time{display:inline-block;font-weight:700;background:var(--board);
+  padding:.05em .3em;letter-spacing:.04em;background-image:linear-gradient(to bottom,transparent calc(50% - .5px),rgba(255,255,255,.18) calc(50% - .5px),rgba(255,255,255,.18) calc(50% + .5px),transparent calc(50% + .5px))}
+
+/* ---------- motion ----------
+ * Metro: no fade-ins. Glance fades group tabs and pages in; the group fade could also stick part-way
+ * (seen in headless Chromium 2026-12-04: a tab panel stayed at ~40% opacity). */
+.widget-group-content, .page-content{animation:none !important}
+/* respect the OS setting for the rest */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+/* ---------- Log out (moved out of the footer by the document.head script in glance.yml) ---------- */
+.header .logout-link{align-self:center;margin-left:2rem;padding:.6rem 0;font:700 1.4rem var(--sans);
+  color:var(--navy);white-space:nowrap;text-decoration:none}
+.header .logout-link:hover, .header .logout-link:focus-visible{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--red)}
+.logout-row{margin-top:1rem;min-height:4.4rem;color:inherit;text-decoration:none}
 .logout-moved .footer{display:none}
 
-/* ---------- follow system light/dark ----------
- * Glance has no "auto" theme: the scheme is chosen server-side (data-scheme on <html>).
- * When the default theme is active and the OS is in light mode, apply the
- * editorial-light preset's variables here (values copied from glance.yml presets,
- * plus what Glance's own [data-scheme=light] rules do). Picking any other preset in
- * the theme picker opts out. */
-@media (prefers-color-scheme: light) {
-  :root[data-theme="default"]{
-    --scheme: 100% -;
-    --bgh: 220; --bgs: 13%; --bgl: 95%; --cm: 1.1;
-    --color-primary: hsl(37, 84%, 29%);
-    --color-positive: hsl(123, 23%, 39%);
-    --color-negative: hsl(358, 66%, 34%);
-    color-scheme: light;
-  }
-  :root[data-theme="default"] .flat-icon{filter:none !important}
-}
+/* ---------- Shared bar (.meter): AI usage, HostHatch bandwidth ----------
+   Hairline track; fill = share used (.hi = over the limit, red); optional tick = where you should be by now. */
+.meter{position:relative;height:6px;border-bottom:1px solid var(--color-separator)}
+.meter-fill{position:absolute;left:0;bottom:0;height:4px;background:var(--color-text-base)}
+.meter-fill.hi{background:var(--color-negative)}
+.meter-tick{position:absolute;bottom:-3px;height:11px;border-left:1px solid var(--color-primary)}
 
 /* ---------- Videos: English-caption patch (home.yml Videos widget) ----------
  * solid = English subtitles from the channel, dashed = YouTube auto captions */
 .yt-thumb{position:relative}
-.yt-cc{position:absolute;top:6px;right:6px;font:700 1rem/1 var(--sans);letter-spacing:.06em;
+.yt-cc{position:absolute;top:6px;right:6px;font:700 1.1rem/1 var(--mono);
   padding:3px 5px;color:var(--color-primary);background:var(--color-background)}
 .yt-cc-manual{background:var(--color-primary);color:var(--color-background)}
 .yt-cc-auto{border:1px dashed var(--color-primary);padding:2px 4px}
@@ -105,7 +239,7 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 /* ---------- Aurora widget (norway.yml) ---------- */
 .aurora{display:flex;flex-direction:column;gap:.45rem}
 .aurora-verdict{font:400 1.7rem/1.2 var(--serif);color:var(--color-text-highlight);margin-bottom:.3rem}
-.aurora-verdict.good{color:var(--color-positive)}
+.aurora-verdict.good{color:var(--color-positive);font-weight:800}  /* weight, not colour: on light tiles the accent is the text colour */
 .aurora-verdict.maybe{color:var(--color-primary)}
 .aurora-line{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
 .aurora-line > span:first-child{font:600 1.1rem var(--sans);color:var(--color-text-subdue)}
@@ -117,7 +251,7 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .aurora-step{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center}
 .aurora-bar{width:60%;background:var(--color-text-subdue);opacity:.6}
 .aurora-bar.hot{background:var(--color-positive);opacity:1}
-.aurora-t{position:absolute;bottom:-1.4rem;font:400 1rem var(--sans);color:var(--color-text-subdue)}
+.aurora-t{position:absolute;bottom:-1.4rem;font:400 1.1rem var(--mono);color:var(--color-text-subdue)}
 .aurora-foot{font:400 1.1rem/1.5 var(--sans);color:var(--color-text-subdue);margin-top:.6rem;padding-top:.6rem;
   border-top:1px solid var(--color-separator)}
 .aurora-foot b{font-weight:600;color:var(--color-text-base)}
@@ -130,21 +264,6 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .research a.color-primary-if-not-visited:hover{color:var(--color-primary)}
 .research .list-horizontal-text,.research .list-horizontal-text a{font-size:var(--font-size-h6);color:var(--color-text-subdue)}
 .research .rss-detailed-description{font-size:var(--font-size-h6);color:var(--color-text-subdue)}
-
-/* ---------- Icons: monotone, to match the editorial theme ----------
- * Brand icons (sh:/di:) are full colour; grey them out, hover included, so they sit with the
- * one-colour si:/mdi: icons. auto-invert (flat) icons keep Glance's own light/dark invert.
- * Dark scheme gets a small lift so dark logos (WUD, OpenCode) stay readable on #15171a. */
-.monitor-site-icon:not(.flat-icon),
-.monitor-site:hover .monitor-site-icon:not(.flat-icon),
-.docker-container-icon:not(.flat-icon),
-.docker-container:hover .docker-container-icon:not(.flat-icon){filter:grayscale(1) brightness(1.25) contrast(1.05)}
-@media (prefers-color-scheme: light) {
-  :root[data-theme="default"] .monitor-site-icon:not(.flat-icon),
-  :root[data-theme="default"] .monitor-site:hover .monitor-site-icon:not(.flat-icon),
-  :root[data-theme="default"] .docker-container-icon:not(.flat-icon),
-  :root[data-theme="default"] .docker-container:hover .docker-container-icon:not(.flat-icon){filter:grayscale(1) contrast(1.1)}
-}
 
 /* ---------- Tailscale devices (widgets/homelab/tailscale.yml): hover swaps OS/user for the IP ---------- */
 .device-name-container-tailscale{display:flex;align-items:center;gap:8px}
@@ -164,8 +283,7 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .wud-label{font-size:1.2rem;opacity:.9;text-align:center}
 .wud-value{font-size:1.4rem;margin-top:.25rem;text-align:center}
 .wud-count{font-size:1.45rem!important}
-.wud-sep{width:3px;height:3.5rem;margin:0 1rem;border-radius:2px;align-self:center;
-  background:linear-gradient(to bottom,transparent,rgba(255,255,255,.05) 20%,rgba(255,255,255,.05) 80%,transparent)}
+.wud-sep{width:1px;height:3.5rem;margin:0 1rem;align-self:center;background:var(--color-separator)}
 @container widget (min-width: 550px) {
   .wud-info{justify-content:flex-start;gap:2rem;padding:.5rem}
   .wud-sep{align-self:flex-start;margin:0 2rem}
@@ -181,13 +299,13 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 /* ---------- Research impact (widgets/home/research-impact.yml): KPIs + citations-per-year bars ---------- */
 .oa-kpis{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.5rem 2.5rem}
 .oa-kpis .size-h3{font-variant-numeric:tabular-nums lining-nums}
-.oa-new{font:600 1.1rem var(--sans);color:var(--color-positive);margin-left:.4rem;vertical-align:super}
+.oa-new{font:800 1.1rem var(--sans);color:var(--color-positive);margin-left:.4rem;vertical-align:super}
 .oa-years{display:flex;gap:4px;height:44px;margin-left:auto;min-width:12rem;padding-bottom:1.3rem;
   border-bottom:1px solid var(--color-separator);position:relative}
 .oa-year{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center}
 .oa-bar{width:70%;min-height:1px;background:var(--color-text-subdue);opacity:.55}
 .oa-year:last-child .oa-bar{background:var(--color-primary);opacity:1}
-.oa-y{position:absolute;bottom:-1.3rem;font:400 1rem var(--sans);color:var(--color-text-subdue)}
+.oa-y{position:absolute;bottom:-1.3rem;font:400 1.1rem var(--mono);color:var(--color-text-subdue)}
 /* "Recently cited by" meta row (date · journal · flags) stays on one line: only the journal is cut ("…").
    Its "•" moves to the next item as ::before, so the cut never hides the separator. */
 .oa-meta{flex-wrap:nowrap;min-width:0}
@@ -237,4 +355,9 @@ img, .thumbnail, .bookmarks-icon-container{border-radius:0}
 .usage-updated{margin-bottom:8px;color:var(--color-text-subdue)}
 
 /* Wiki · recent (Home): folder kicker above each page title, like the wiki reader's own kicker. */
-.wiki-kicker{font:600 1.05rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--color-primary)}
+.wiki-kicker{font:700 1.15rem var(--sans);color:var(--color-primary)}
+
+/* Brand icons (sh:/di:) are full colour; grey them, so they sit with the one-colour si:/mdi: icons on any tile. */
+.monitor-site-icon:not(.flat-icon), .monitor-site:hover .monitor-site-icon:not(.flat-icon),
+.docker-container-icon:not(.flat-icon), .docker-container:hover .docker-container-icon:not(.flat-icon){filter:grayscale(1) contrast(1.1)}
+.tile-navy .monitor-site-icon:not(.flat-icon), .tile-navy .docker-container-icon:not(.flat-icon){filter:grayscale(1) brightness(1.4)}

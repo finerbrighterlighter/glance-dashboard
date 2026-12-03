@@ -6,6 +6,7 @@
 # (docs.hosthatch.com/networking, "Bandwidth Usage"). Exit-node traffic counts twice (in to oslo, out to the client).
 # The tick marks how far the month is: a fill left of the tick is under pace.
 - type: custom-api
+  css-class: tile-yellow
   title: HostHatch · oslo
   title-url: https://console.hosthatch.com/
   cache: 5m

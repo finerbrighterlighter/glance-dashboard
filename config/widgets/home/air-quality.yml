@@ -1,4 +1,5 @@
 - type: custom-api
+  css-class: tile-navy
   title: Air Quality
   cache: 10m
   url: https://api.waqi.info/feed/geo:${WAQI_LAT};${WAQI_LON}/?token=${WAQI_TOKEN}
@@ -31,12 +32,12 @@
 
         <div>
           <div class="size-h3 color-highlight">{{ $humidity }}%</div>
-          <div class="size-h6">HUMIDITY</div>
+          <div class="size-h6">Humidity</div>
         </div>
 
         <div>
           <div class="size-h3 color-highlight">{{ $ozone }} μg/m³</div>
-          <div class="size-h6">OZONE</div>
+          <div class="size-h6">Ozone</div>
         </div>
 
         <div>
@@ -46,7 +47,7 @@
 
         <div>
           <div class="size-h3 color-highlight">{{ $pressure }} hPa</div>
-          <div class="size-h6">PRESSURE</div>
+          <div class="size-h6">Pressure</div>
         </div>
 
       </div>

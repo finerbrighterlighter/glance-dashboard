@@ -6,6 +6,7 @@
 # Markup copied from Glance's videos.html / video-card-contents.html so it looks the same.
 # When the feeds return, switch back to `type: videos` with the same channel list.
 - type: custom-api
+  css-class: tile-light
   title: Watch
   frameless: true
   cache: 30m

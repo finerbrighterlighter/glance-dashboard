@@ -1,4 +1,5 @@
 - type: custom-api
+  css-class: tile-light
   title: AI usage
   title-url: https://usage.htunteza.com
   cache: 5m

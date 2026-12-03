@@ -1,6 +1,7 @@
 # Recent plays from ListenBrainz (public read API, no token). Moved off Last.fm 2026-11-19:
 # Last.fm API keys need Pro from 2026-12-01. multi-scrobbler on oslo sends plays here.
 - type: custom-api
+  css-class: tile-navy
   title: ListenBrainz
   title-url: https://listenbrainz.org/user/${LISTENBRAINZ_USERNAME}/
   cache: 2m
@@ -26,7 +27,7 @@
         <li class="flex items-center gap-10">
           {{ $rel := .String "track_metadata.mbid_mapping.caa_release_mbid" }}
           {{ if $rel }}
-          <div style="border-radius: 5px; min-width: 5rem; max-width: 5rem; overflow: hidden;" class="card">
+          <div style="min-width: 5rem; max-width: 5rem; overflow: hidden;" class="card">
             <img src="https://coverartarchive.org/release/{{ $rel }}/front-250" alt="" loading="lazy">
           </div>
           {{ end }}

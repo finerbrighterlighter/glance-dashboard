@@ -113,12 +113,21 @@ Widgets that read other local projects:
 
 ## Look
 
-`assets/user.css` restyles Glance to match the YNAB and usage dashboards: paper/ink palette
-with one gold accent, Newsreader + Karla (self-hosted in `assets/fonts/`), hairlines instead of
-cards. The palette is the `theme` block in `config/glance.yml` (dark default, `editorial-light`
-preset); with the default theme the page follows the system light/dark setting (CSS media
-query mirroring the `editorial-light` values — keep both in sync). Widget-specific styles are
-prefixed `.ynab-*`, `.usage-*`, `.aurora-*`, `.yt-*`, `.wud-*`, `.cronwatch-*`, `*-tailscale`. Nav logo: the duck from htunteza.com.
+`assets/user.css` restyles Glance in the Metro system (since 2026-12-04; wiki `Personal/Design_Metro.md`).
+Every widget is a flat colour tile. Tiles touch each other, with no gaps, no rounding and no shadows.
+The board runs full bleed under a yellow top bar. Red is a signal only (errors, failures, over-limit values).
+Fonts: Atkinson Hyperlegible Next for text and Atkinson Hyperlegible Mono for numbers (self-hosted in `assets/fonts/`).
+
+| Item | Where |
+|---|---|
+| Tile colour of a widget | `css-class: tile-navy \| tile-yellow \| tile-light \| tile-white` in the page or widget YAML. A widget without a class is light. Widgets inside a group take the group's colour. |
+| Colour rule | No tile touches 2 or more tiles of its own colour. Check each page at desktop and phone width after a change. |
+| Day scheme (default) | `theme` block in `config/glance.yml`: white page. It ignores the OS light/dark setting. |
+| Night scheme | Preset `metro-night` in the theme picker: charcoal page, light and white tiles turn charcoal (`--s-*` in `user.css`). |
+| Tile variables | `--t-*` per tile class in `user.css`, mapped onto Glance's `--color-*` variables |
+
+Widget-specific styles are
+prefixed `.usage-*`, `.aurora-*`, `.yt-*`, `.wud-*`, `.cronwatch-*`, `*-tailscale`. Nav logo: the duck from htunteza.com.
 Log out (Cloudflare Access logout, all *.htunteza.com apps): `branding.custom-footer` holds the link; a `document.head`
 script in `glance.yml` copies it to the header's right end (desktop) and a row under "Change theme" in the mobile menu, then hides the footer.
 Glance v0.8.7: some functions in the upstream docs (e.g. `FloatOr`, `toUpper`) are not in this release.

@@ -19,6 +19,16 @@ branding:
 document:
   head: |
     <script>
+    // Browser chrome colour (meta theme-color): Metro's yellow top bar in both schemes. Glance writes the page
+    // background there (white or charcoal), so the phone's status bar would not join the yellow header.
+    (() => {
+      let m = document.querySelector('meta[name="theme-color"]');
+      if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.append(m); }
+      m.content = "#FFDC00";
+      // Glance v0.8.x writes color-scheme "dark" even for a light theme; follow data-scheme instead.
+      const cs = document.querySelector('meta[name="color-scheme"]');
+      if (cs) cs.content = document.documentElement.dataset.scheme === "light" ? "light" : "dark";
+    })();
     document.addEventListener("DOMContentLoaded", () => {
       const a = document.querySelector("footer .logout-link");
       const header = document.querySelector(".header");
@@ -153,31 +163,24 @@ document:
     </script>
 
 theme:
-  # Editorial system shared with the usage dashboard and Actual Budget theme
-  # (~/Sandbox/actual_budget/theme/actual-editorial.css): dark paper #15171a, ink #e9e7e0, accent #dcb85a
-  background-color: 216 11 9
-  contrast-multiplier: 1.1
-  primary-color: 43 65 61
-  positive-color: 120 24 59
-  negative-color: 356 62 68
+  # Metro system (wiki Personal/Design_Metro.md), since 2026-12-04. Day is the default and ignores the OS:
+  # Metro is a light system. Night is an opt-in preset. Tile colours live in assets/user.css (--t-*, --s-*).
+  light: true
+  background-color: 0 0 100       # white page
+  contrast-multiplier: 1.0
+  primary-color: 219 100 18       # navy #00205B
+  positive-color: 219 100 18      # no green in Metro: "ok" uses the accent
+  negative-color: 348 88 39       # red #BA0C2F, signal only
 
   disable-picker: false
   presets:
-    editorial-light:
-      light: true
-      # paper #f2f3f5, ink #1b1d20, accent #8a5a0c
-      background-color: 220 13 95
-      contrast-multiplier: 1.1
-      primary-color: 37 84 29
-      positive-color: 123 23 39
-      negative-color: 358 66 34
-
-    rose-pine:
-      background-color: 249 22 12
+    metro-night:
+      # charcoal page #0B0E14; navy and yellow tiles stay, light and white tiles turn charcoal (user.css)
+      background-color: 220 29 6
       contrast-multiplier: 1.0
-      primary-color: 2 55 83
-      positive-color: 189 43 73
-      negative-color: 343 76 68
+      primary-color: 52 100 50    # yellow #FFDC00
+      positive-color: 52 100 50
+      negative-color: 352 100 77  # light red #FF8A9B (contrast on navy)
   custom-css-file: /assets/user.css
 
 

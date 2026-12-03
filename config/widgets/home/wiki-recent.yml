@@ -3,6 +3,7 @@
 # Read on loopback (Glance and the wiki reader both run on oslo); links open the public reader (Access login).
 # Styles: .wiki-* in assets/user.css.
 - type: custom-api
+  css-class: tile-light
   title: Wiki · recent
   title-url: https://wiki.htunteza.com/recent.base
   cache: 5m

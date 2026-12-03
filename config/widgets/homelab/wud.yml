@@ -2,6 +2,7 @@
 # oslo's WUD (since 2026-11-09) is pinned to the digest fibrilinux runs: WUD 9.6.0+ needs an admin login, and this
 # widget calls the API without auth. The template is shared via a YAML anchor. The template is shared via a YAML anchor.
 - type: group
+  css-class: tile-navy
   widgets:
     - type: custom-api
       title: WUD · fibrilinux
