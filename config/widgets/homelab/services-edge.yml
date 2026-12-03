@@ -21,6 +21,22 @@
     - title: Debrid Media Manager
       url: https://dmm.htunteza.com
       icon: mdi:magnet
+    # duck_station (~/Sandbox/duck_station), the htunteza.com successor. Beta site: Worker htunteza-beta behind
+    # Access (app beta); it works when fib is off. Green = edge + Access up. Duck icon: a public site (favicon rule).
+    # oslo cron_watch cf_beta checks the 302 to the Access login.
+    - title: Duck Station · beta
+      url: https://beta.htunteza.com
+      icon: /assets/brand/duck_mascot.svg
+    # Admin: oslo tunnel -> fib tailscale serve :8443 -> PocketBase, behind Access (app web-admin). Green = edge +
+    # Access up, not fib (the fib tab checks PocketBase). No cron_watch alarm: fib is often off (same as Shelfmark).
+    - title: Duck Station · admin
+      url: https://web-admin.htunteza.com/admin/
+      icon: sh:pocketbase
+    # Live tile data, public (no Access): a real check through the tunnel to Caddy duck-now on oslo.
+    - title: Duck Station · now.json
+      url: https://now.htunteza.com/now.json
+      check-url: https://now.htunteza.com/now.json
+      icon: mdi:code-json
     - title: Glance
       url: https://home.htunteza.com
       icon: sh:glance

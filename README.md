@@ -82,7 +82,7 @@ The same files run on both hosts (oslo and fibrilinux). Only `.env` and `agent/a
 | Every Tailscale Serve port equals its backend port (Glance also keeps `:443`) | `${FIBRILINUX_CHECK}:<port>` and `${OSLO_CHECK}:<port>` then work from both hosts. |
 | Host Services tabs link to tailnet ports; public `*.htunteza.com` hosts are on the Services · edge tab | A click opens the service on its host. The exception is Pocket ID, which works only at `id.htunteza.com` (passkey origin). |
 | A health check never uses a URL behind Cloudflare Access | Glance cannot log in, and the Access sign-in page answers 200 when the backend is down. Edge entries behind Access only show that Cloudflare and Access answer. |
-| Widgets whose data exists only on fibrilinux read it there | `cronwatch` (fibrilinux tab) and WUD (fibrilinux tab) use `${FIBRILINUX_CHECK}`; when the laptop is down they show errors. `ynab` and `ai-usage` read data on oslo (YNAB runs there; usage data is pushed there from fibrilinux). |
+| Widgets whose data exists only on fibrilinux read it there | `cronwatch` (fibrilinux tab) and WUD (fibrilinux tab) use `${FIBRILINUX_CHECK}`; when the laptop is down they show errors. `ai-usage` reads data on oslo (usage data is pushed there from fibrilinux). The YNAB widget was retired on 2026-11-30. |
 | Glance expands `${VAR}` inside YAML comments too | Never write a placeholder such as `${X}` in a comment. A missing variable stops Glance from starting. |
 
 ---
@@ -95,8 +95,8 @@ and moved to the hosts oslo + fibrilinux on 2026-11-09.
 
 | Page | Left / main | Right |
 |---|---|---|
-| **Home** (landing) | search strip on top; YNAB · Thailand and AI usage side by side; Academic / Professional bookmarks; Research impact (OpenAlex); Research tabs (medRxiv, arXiv stat.ME, arXiv stat.AP+q-bio.PE, My papers) | clock (Pyinmana, Tokyo, Trondheim), Bangkok weather, air quality, Wiki · recent |
-| **Homelab** | server stats (Fibrilinux and Oslo cards from glance-agent), NextDNS, Tailscale devices, Cloudflare tabs (Tunnel · oslo-vps, Access logins, Pocket ID audit log, CF Status incidents) | one column per host (`hosts.yml`: Cron jobs and Services tabs; oslo tab: Glance, GoLink, Ink, Pocket ID, Usage Dashboard, What's Up Docker, Wiki, Wiki MCP, YNAB Dashboard), edge tabs (`services-edge.yml`: public hosts and Workers, Edge traffic, Visitors), WUD tabs per host and releases |
+| **Home** (landing) | search strip on top; AI usage; Academic / Professional bookmarks; Research impact (OpenAlex); Research tabs (medRxiv, arXiv stat.ME, arXiv stat.AP+q-bio.PE, My papers) | clock (Pyinmana, Tokyo, Trondheim), Bangkok weather, air quality, Wiki · recent |
+| **Homelab** | server stats (Fibrilinux and Oslo cards from glance-agent), NextDNS, Tailscale devices, Cloudflare tabs (Tunnel · oslo-vps, Access logins, Pocket ID audit log, CF Status incidents) | one column per host (`hosts.yml`: Cron jobs and Services tabs; fibrilinux tab: Duck Station · admin, FossFlow, Glance data, Meridian, Mermaid, OmniTools, OpenCode, Shelfmark, Stirling PDF, What's Up Docker; oslo tab: Audiobookshelf, Calibre-Web, Debrid Media Manager, Duck Station · now.json, Glance, GoLink, Ink, Koito, Koito Admin, Multi-Scrobbler, Pocket ID, Usage Dashboard, What's Up Docker, Wiki, Wiki MCP), edge tabs (`services-edge.yml`: public hosts and Workers incl. the Duck Station beta, admin and now.json; `now-feed.yml`: Now feed; Edge traffic; Visitors), WUD tabs per host and releases |
 | **Fun** | Baseball (MLB scores, r/baseball) and F1 (next race, drivers, teams, r/formula1) side by side; Watch (YouTube); Korean variety subreddits; r/apple and r/ynab | Last.fm, Anime Airing (AniList: my list, popular), xkcd |
 | **Norway** | Trondheim clock, NOK rate (THB, MMK, JPY, USD, EUR) / NRK tabs (Trøndelag, Toppsaker, Norge, Urix) | Trondheim weather, Aurora outlook |
 
@@ -105,7 +105,7 @@ Widgets that read other local projects:
 | Widget | Source |
 |---|---|
 | **Cron jobs** (one tab per host) | `assets/cronwatch/status.json`, written every 30 min by `~/Scripts/cron_watch.sh` on each host (the same checks that send the Telegram alerts). Failed jobs show first, with the reason and the start time. The header turns red with "watcher stale" when the file is older than 45 min. |
-| **YNAB · Thailand** | `assets/ynab/ynab.json` on oslo (`${OSLO_CHECK}:3080/assets/ynab/ynab.json`), written every 10 min by `~/Sandbox/ynab/glance.py` (YNAB `run.sh` cron on oslo) |
+| **Now feed** (edge group, Homelab) | duck_station's `now.json` from Caddy `duck-now` on oslo (`${OSLO_CHECK}:8100/now.json`, public at `now.htunteza.com`), written by the oslo timers `htb-now-listening` (5 min) and `htb-now-hourly`. One line per section with its `fetched_at` age. A line turns red when the last try failed (`ok` false) or the data is old (Listening over 15 min, the hourly sections over 2 h 10 min). Alarms: oslo cron_watch `duck_now` and `cf_now`. |
 | **AI usage** | `assets/usage/now.json`: a copy of the usage dashboard's `/api/now` on oslo (:8084, data pushed from fibrilinux), refreshed every 5 min on oslo by `scripts/usage_cache.py`; `updated_at` comes from `providers.*.last_ok` (data age, not request time); shows "last updated … ago", red after 15 min; `groups` per provider, drawn one line per limit: provider, limit, bar, % (reset and pace details stay on the usage dashboard) |
 | **Wiki · recent** | `static/recent.json` of the wiki reader on oslo (`${OSLO_CHECK}:3003`), written on every wiki build by `~/Sandbox/wiki_web/recent.py`: the 5 pages edited last (same mtime sorts by title A-Z). Each row links to `https://wiki.htunteza.com/<slug>`. |
 | **Server stats** | `glance-agent` on each host (:27973, token `AGENT_TOKEN`) |

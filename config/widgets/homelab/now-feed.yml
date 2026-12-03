@@ -1,0 +1,23 @@
+# Now feed: freshness of duck_station's now.json (live tiles of the beta site). Read on loopback from Caddy
+# duck-now on oslo (127.0.0.1:8100). Each section keeps its last good data and fetched_at when its source fails,
+# so an old fetched_at or ok=false means that fetcher is failing. Red: listening (timer every 5 min) older
+# than 15 min; watching, reading, photos (hourly timer) older than 2h10m; the whole file older than 15 min.
+# Alarm: oslo cron_watch duck_now (file older than 1 h) and cf_now (public URL).
+- type: custom-api
+  title: Now feed
+  title-url: https://now.htunteza.com/now.json
+  cache: 5m
+  url: ${OSLO_CHECK}:8100/now.json
+  template: |
+    {{ $u := .JSON.String "updated_at" | parseTime "rfc3339" }}
+    <div class="size-h6{{ if not ($u.After (offsetNow "-15m")) }} color-negative{{ end }}">updated <span {{ $u | toRelativeTime }}></span> ago</div>
+    <ul class="list list-gap-4 margin-top-10">
+      {{ $t := .JSON.String "listening.fetched_at" | parseTime "rfc3339" }}
+      <li class="size-h6{{ if or (not (.JSON.Bool "listening.ok")) (not ($t.After (offsetNow "-15m"))) }} color-negative{{ end }}"><span class="color-highlight">Listening</span> · fetched <span {{ $t | toRelativeTime }}></span> ago{{ if not (.JSON.Bool "listening.ok") }} · last try failed{{ end }}</li>
+      {{ $t = .JSON.String "watching.fetched_at" | parseTime "rfc3339" }}
+      <li class="size-h6{{ if or (not (.JSON.Bool "watching.ok")) (not ($t.After (offsetNow "-130m"))) }} color-negative{{ end }}"><span class="color-highlight">Watching</span> · fetched <span {{ $t | toRelativeTime }}></span> ago{{ if not (.JSON.Bool "watching.ok") }} · last try failed{{ end }}</li>
+      {{ $t = .JSON.String "reading.fetched_at" | parseTime "rfc3339" }}
+      <li class="size-h6{{ if or (not (.JSON.Bool "reading.ok")) (not ($t.After (offsetNow "-130m"))) }} color-negative{{ end }}"><span class="color-highlight">Reading</span> · fetched <span {{ $t | toRelativeTime }}></span> ago{{ if not (.JSON.Bool "reading.ok") }} · last try failed{{ end }}</li>
+      {{ $t = .JSON.String "photos.fetched_at" | parseTime "rfc3339" }}
+      <li class="size-h6{{ if or (not (.JSON.Bool "photos.ok")) (not ($t.After (offsetNow "-130m"))) }} color-negative{{ end }}"><span class="color-highlight">Photos</span> · fetched <span {{ $t | toRelativeTime }}></span> ago{{ if not (.JSON.Bool "photos.ok") }} · last try failed{{ end }}</li>
+    </ul>

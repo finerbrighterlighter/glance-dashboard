@@ -66,6 +66,8 @@
           widgets:
             - $include: widgets/homelab/services-edge.yml
 
+            - $include: widgets/homelab/now-feed.yml
+
             - $include: widgets/homelab/cloudflare-edge.yml
 
             - $include: widgets/homelab/goatcounter.yml
