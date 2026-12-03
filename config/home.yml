@@ -45,7 +45,6 @@
         - type: split-column
           max-columns: 2
           widgets:
-            - $include: widgets/home/ynab.yml
             # AI usage: the usage dashboard's /api/now (~/Sandbox/usage_dashboard, collector */5 min),
             # read over Tailscale Serve (the dashboard only listens on 127.0.0.1). Styles: .usage-* in user.css.
             # OpenRouter is prepaid credit: balance + runway, never a % bar.

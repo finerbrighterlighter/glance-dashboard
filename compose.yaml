@@ -19,10 +19,10 @@ services:
       - /home/finer/feeds/hosthatch:/app/assets/hosthatch:ro
       - /home/finer/feeds/openalex:/app/assets/openalex:ro
       - /home/finer/feeds/pocketid:/app/assets/pocketid:ro
+      - /home/finer/feeds/research:/app/assets/research:ro
       - /home/finer/feeds/tailscale:/app/assets/tailscale:ro
       - /home/finer/feeds/usage:/app/assets/usage:ro
       - /home/finer/feeds/youtube:/app/assets/youtube:ro
-      - /home/finer/feeds/ynab:/app/assets/ynab:ro
       - /etc/localtime:/etc/localtime:ro
       # Optionally, also mount docker socket if you want to use the docker containers widget
       - /var/run/docker.sock:/var/run/docker.sock:ro

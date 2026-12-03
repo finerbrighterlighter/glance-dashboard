@@ -153,8 +153,8 @@ document:
     </script>
 
 theme:
-  # Editorial system shared with the YNAB + usage dashboards
-  # (~/Sandbox/ynab/dashboard/style.css): dark paper #15171a, ink #e9e7e0, accent #dcb85a
+  # Editorial system shared with the usage dashboard and Actual Budget theme
+  # (~/Sandbox/actual_budget/theme/actual-editorial.css): dark paper #15171a, ink #e9e7e0, accent #dcb85a
   background-color: 216 11 9
   contrast-multiplier: 1.1
   primary-color: 43 65 61

@@ -7,6 +7,20 @@
   title: Services · edge
   cache: 1m
   sites:
+    # Audiobookshelf: public, own login (no Access); /healthcheck is open.
+    - title: Audiobookshelf
+      url: https://audiobooks.htunteza.com
+      check-url: https://audiobooks.htunteza.com/healthcheck
+      icon: sh:audiobookshelf
+    # Calibre-Web-Automated: public, own login (no Access); /login is the open page.
+    - title: Calibre-Web
+      url: https://books.htunteza.com
+      check-url: https://books.htunteza.com/login
+      icon: sh:calibre-web
+    # Debrid Media Manager behind Access (group dmm); green = edge + Access up, not the app.
+    - title: Debrid Media Manager
+      url: https://dmm.htunteza.com
+      icon: mdi:magnet
     - title: Glance
       url: https://home.htunteza.com
       icon: sh:glance
@@ -29,6 +43,10 @@
       check-url: https://id.htunteza.com/healthz
       alt-status-codes: [204]
       icon: sh:pocket-id
+    # Shelfmark behind Access (group shelf) on fib via the oslo tunnel; green = edge + Access up, not fib.
+    - title: Shelfmark
+      url: https://shelf.htunteza.com
+      icon: sh:shelfmark
     - title: Share Links
       url: https://share.htunteza.com
       check-url: https://share.htunteza.com/s/health
@@ -50,6 +68,3 @@
     - title: Wiki MCP
       url: https://wiki.htunteza.com/health
       icon: sh:obsidian
-    - title: YNAB Dashboard
-      url: https://ynab.htunteza.com
-      icon: sh:ynab
