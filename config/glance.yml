@@ -166,7 +166,9 @@ theme:
   # Metro system (wiki Personal/Design_Metro.md), since 2026-12-04. Day is the default and ignores the OS:
   # Metro is a light system. Night is an opt-in preset. Tile colours live in assets/user.css (--t-*, --s-*).
   light: true
-  background-color: 0 0 100       # white page
+  # Yellow here only so Glance writes <meta name="theme-color" content="#ffdc00"> into the HTML (Safari tints its bar
+  # from it). user.css sets --bgh/--bgs/--bgl back to the real page colour (white) on :root.
+  background-color: 51.8 100 50
   contrast-multiplier: 1.0
   primary-color: 219 100 18       # navy #00205B
   positive-color: 219 100 18      # no green in Metro: "ok" uses the accent
@@ -176,7 +178,7 @@ theme:
   presets:
     metro-night:
       # charcoal page #0B0E14; navy and yellow tiles stay, light and white tiles turn charcoal (user.css)
-      background-color: 220 29 6
+      background-color: 51.8 100 50   # theme-color meta; user.css sets the real page #0B0E14
       contrast-multiplier: 1.0
       primary-color: 52 100 50    # yellow #FFDC00
       positive-color: 52 100 50

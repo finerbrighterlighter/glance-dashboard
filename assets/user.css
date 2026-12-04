@@ -44,6 +44,8 @@
   --s-white-rule:rgba(0,32,91,.22); --s-white-neg:var(--red); --s-white-inv:0;
 }
 :root{color-scheme:light}
+:root{--bgh:0;--bgs:0%;--bgl:100%}   /* real day page colour; glance.yml sets yellow only for the theme-color meta */
+:root[data-theme="metro-night"]{--bgh:220;--bgs:29%;--bgl:6%}
 :root[data-theme="metro-night"]{
   --s-page:#0B0E14;
   --s-light-bg:#262B36; --s-light-fg:#FFFFFF; --s-light-sub:#BFC5D0; --s-light-hi:var(--yellow);
@@ -366,3 +368,9 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .monitor-site-icon:not(.flat-icon), .monitor-site:hover .monitor-site-icon:not(.flat-icon),
 .docker-container-icon:not(.flat-icon), .docker-container:hover .docker-container-icon:not(.flat-icon){filter:grayscale(1) contrast(1.1)}
 .tile-navy .monitor-site-icon:not(.flat-icon), .tile-navy .docker-container-icon:not(.flat-icon){filter:grayscale(1) brightness(1.4)}
+
+/* Theme picker: the preset swatches show the theme background, which is yellow (only for the theme-color meta,
+   see glance.yml); a navy frame keeps the picker visible on the yellow top bar. */
+.theme-preset[data-key="default"]{--color:#FFFFFF !important}
+.theme-preset[data-key="metro-night"]{--color:#0B0E14 !important}
+.theme-choices .theme-preset{outline:2px solid var(--navy);outline-offset:-2px}
