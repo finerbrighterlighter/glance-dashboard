@@ -108,7 +108,12 @@
 :root .mobile-navigation .flat-icon{filter:invert(var(--t-inv)) !important}
 
 /* ---------- page: no gaps; the last tile of each column grows, so columns end level (no holes) ---------- */
-html, body{background:var(--s-page)}
+/* Safari 26 ignores meta theme-color and tints its bar from the page background (body, else html).
+   So html and body take the top-bar yellow (day and night, like duck_station base.css); the content area
+   below the bar paints the page colour over it, and fills the screen so no yellow shows under short pages. */
+html, body{background:var(--yellow)}
+.body-content{min-height:100vh;min-height:100dvh}
+.body-content > .content-bounds.grow, .body-content > .footer, .mobile-navigation-offset{background:var(--s-page)}
 body{--color-background:var(--s-page)}
 .page{padding-block:0}
 .page-columns, .masonry{gap:0}
