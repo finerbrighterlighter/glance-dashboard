@@ -1,7 +1,7 @@
 services:
   glance:
-    # Dashboard runs on orangefi only: its .env sets COMPOSE_PROFILES=dashboard. fibrilinux runs just
-    # glance-agent; its widget data is served by ~/Sandbox/glance_assets (2026-10-29).
+    # Dashboard runs on oslo only: its .env sets COMPOSE_PROFILES=dashboard. fibrilinux runs just
+    # glance-agent; its widget data is served by hosts/fibrilinux/glance-assets (moved 2026-12-06).
     profiles: [dashboard]
     container_name: glance
     image: glanceapp/glance
