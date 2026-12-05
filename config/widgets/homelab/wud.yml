@@ -1,6 +1,6 @@
 # What's Up Docker, one tab per host (each host runs its own WUD on 127.0.0.1:8083, tailscale serve :8083).
-# oslo's WUD (since 2026-11-09) is pinned to the digest fibrilinux runs: WUD 9.6.0+ needs an admin login, and this
-# widget calls the API without auth. The template is shared via a YAML anchor. The template is shared via a YAML anchor.
+# WUD 9.6.0+ needs auth: each tab sends a bearer token from .env (WUD_FIB_TOKEN, WUD_OSLO_TOKEN; since 2026-12-04,
+# committed 2026-12-06). The template is shared via a YAML anchor.
 - type: group
   css-class: tile-navy
   widgets:
@@ -9,6 +9,8 @@
       cache: 1h
       url: ${FIBRILINUX_CHECK}:8083/api/containers/
       method: GET
+      headers:
+        Authorization: Bearer ${WUD_FIB_TOKEN}
       # Based on the WUD Monitor v2.0 community widget, trimmed to what is shown:
       # summary row + containers with an update (version now → update kind and tag). Styles: .wud-* in assets/user.css.
       template: &wud_template |
@@ -61,4 +63,6 @@
       cache: 1h
       url: ${OSLO_CHECK}:8083/api/containers/
       method: GET
+      headers:
+        Authorization: Bearer ${WUD_OSLO_TOKEN}
       template: *wud_template
