@@ -9,7 +9,7 @@ branding:
   logo-url: /assets/brand/duck_mascot.svg
   # Ends the Cloudflare Access session for every *.htunteza.com app in this browser
   custom-footer: |
-    <p><a class="logout-link" href="https://tailnet-name.cloudflareaccess.com/cdn-cgi/access/logout" title="Sign out of all htunteza.com apps in this browser">Log out</a></p>
+    <p><a class="logout-link" href="https://${CF_ACCESS_TEAM}.cloudflareaccess.com/cdn-cgi/access/logout" title="Sign out of all htunteza.com apps in this browser">Log out</a></p>
 
 # Glance has no header-link option. This script copies the footer's Log out link (the only
 # copy of the URL) into the header (desktop) and the mobile menu, beside the theme picker,

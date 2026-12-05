@@ -2,7 +2,7 @@
 
 Location: `~/containers/glance/hosts/fibrilinux/glance-assets/` in the glance-dashboard repo since 2026-12-06 (was `~/Sandbox/glance_assets/`, no git).
 
-Glance runs on oslo since 2026-11-09 (`home.htunteza.com` and `https://oslo.tailnet-name.ts.net`; before: orangefi, 2026-10-29 to 2026-11-09).
+Glance runs on oslo since 2026-11-09 (`home.htunteza.com` and `https://oslo.<tailnet>`; before: orangefi, 2026-10-29 to 2026-11-09).
 One widget shows data that only fibrilinux produces: fibrilinux's cron_watch `status.json` (Cron jobs · fibrilinux tab, and ink's `cron_fibri` block). YNAB moved to oslo on 2026-11-09 and writes its Glance file there. This server publishes the fibrilinux data on the old Glance port,
 so the widget URLs did not change.
 
@@ -25,7 +25,7 @@ cron_watch.sh ──────► ~/containers/glance/assets/cronwatch/   ─�
 |---|---|
 | Glance widgets ynab, cronwatch (fibrilinux tab) | `${FIBRILINUX_CHECK}:3080/assets/...` |
 | Glance service entry "Glance data" | `${FIBRILINUX_CHECK}:3080/api/healthz` |
-| oslo Glance host tab "Services · fibrilinux" → "Glance data" (the orangefi `fibrilinux_up` job was dropped 2026-11-09: fibrilinux is up only at times) | `https://fibrilinux.tailnet-name.ts.net:3080/api/healthz` |
+| oslo Glance host tab "Services · fibrilinux" → "Glance data" (the orangefi `fibrilinux_up` job was dropped 2026-11-09: fibrilinux is up only at times) | `https://fibrilinux.<tailnet>:3080/api/healthz` |
 
 When fibrilinux is down, these widgets show errors on the Pi. That is correct: the data lives here.
 

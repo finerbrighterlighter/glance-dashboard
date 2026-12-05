@@ -9,7 +9,7 @@ It ran on orangefi (Orange Pi) from 2026-10-29 to 2026-11-09. **fibrilinux** (th
 and is up only at times. The `.env` file on each host decides which services start.
 
 ```
-oslo:       glance (profile "dashboard") + glance-agent   ──► https://oslo.tailnet-name.ts.net (tailnet)
+oslo:       glance (profile "dashboard") + glance-agent   ──► https://oslo.<tailnet> (tailnet)
                                                            ──► https://home.htunteza.com (Cloudflare tunnel oslo-vps + Access)
 fibrilinux: glance-agent only; widget data that only the laptop makes is served by hosts/fibrilinux/glance-assets (:3080)
 ```
@@ -49,7 +49,7 @@ After copying `.env.example` → `.env`, fill in the required values:
 | Key | Purpose |
 |---|---|
 | `COMPOSE_PROFILES` | `dashboard` on oslo, empty on fibrilinux |
-| `OSLO_CHECK`, `FIBRILINUX_CHECK` | on oslo: `OSLO_CHECK=http://127.0.0.1` (Glance's own host), `FIBRILINUX_CHECK=https://fibrilinux.tailnet-name.ts.net` |
+| `OSLO_CHECK`, `FIBRILINUX_CHECK` | on oslo: `OSLO_CHECK=http://127.0.0.1` (Glance's own host), `FIBRILINUX_CHECK=https://fibrilinux.<tailnet>` |
 | `AGENT_TOKEN` | Shared glance-agent token (same on both hosts; also in `agent/agent.yml`) |
 | `CF_TUNNEL_ID_OSLO` | Cloudflare tunnel ID of `oslo-vps` for the one Tunnel tab (the tunnels `fibrilinux` and `orangefi` were deleted 2026-11-09) |
 | GitHub, Tailscale, Last.fm, NextDNS, WAQI, Cloudflare, GoatCounter keys | Widget APIs |
@@ -209,7 +209,7 @@ The cache scripts are not in this repo. They live in `~/Sandbox/feeds` and run f
 ## Host network (since 2026-10-26)
 
 Glance and glance-agent use `network_mode: host`. Tailscale 1.104 binds the Tailscale Serve listeners to the
-`tailscale0` device, so a container on a Docker bridge network cannot reach `https://<host>.tailnet-name.ts.net:<port>`.
+`tailscale0` device, so a container on a Docker bridge network cannot reach `https://<host>.<tailnet>:<port>`.
 On the host network, Glance probes local services on `http://127.0.0.1:<port>` and the other host over the tailnet.
 Glance binds `127.0.0.1` only (since 2026-10-29): Tailscale Serve holds `:3080` on the tailnet address, and a bind
 on all interfaces failed with "address already in use". Asset subrequests use `http://localhost:3080/assets/...`.
