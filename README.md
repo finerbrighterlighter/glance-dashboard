@@ -11,7 +11,7 @@ and is up only at times. The `.env` file on each host decides which services sta
 ```
 oslo:       glance (profile "dashboard") + glance-agent   ──► https://oslo.tailnet-name.ts.net (tailnet)
                                                            ──► https://home.htunteza.com (Cloudflare tunnel oslo-vps + Access)
-fibrilinux: glance-agent only; widget data that only the laptop makes is served by ~/Sandbox/glance_assets (:3080)
+fibrilinux: glance-agent only; widget data that only the laptop makes is served by hosts/fibrilinux/glance-assets (:3080)
 ```
 
 ---
@@ -106,7 +106,7 @@ Widgets that read other local projects:
 |---|---|
 | **Cron jobs** (one tab per host) | `assets/cronwatch/status.json`, written every 30 min by `~/Scripts/cron_watch.sh` on each host (the same checks that send the Telegram alerts). Failed jobs show first, with the reason and the start time. The header turns red with "watcher stale" when the file is older than 45 min. |
 | **Now feed** (edge group, Homelab) | duck_station's `now.json` from Caddy `duck-now` on oslo (`${OSLO_CHECK}:8100/now.json`, public at `now.htunteza.com`), written by the oslo timers `htb-now-listening` (5 min) and `htb-now-hourly`. One line per section with its `fetched_at` age. A line turns red when the last try failed (`ok` false) or the data is old (Listening over 15 min, the hourly sections over 2 h 10 min). Since 2026-12-04 also Top artist (with its source, koito or listenbrainz). Audiobooks are part of Reading (no separate Audiobook line); Reading also turns red when one source fails ("AniList failing", "books failing", "audiobooks failing"). Alarms: oslo cron_watch `duck_now` and `cf_now`. |
-| **AI usage** | `assets/usage/now.json`: a copy of the usage dashboard's `/api/now` on oslo (:8084, data pushed from fibrilinux), refreshed every 5 min on oslo by `scripts/usage_cache.py`; `updated_at` comes from `providers.*.last_ok` (data age, not request time); shows "last updated … ago", red after 15 min; `groups` per provider, drawn one line per limit: provider, limit, bar, % (reset and pace details stay on the usage dashboard) |
+| **AI usage** | `assets/usage/now.json`: a copy of the usage dashboard's `/api/now` on oslo (:8084, data pushed from fibrilinux), refreshed every 5 min on oslo by `~/Sandbox/feeds/collectors/usage_cache.py`; `updated_at` comes from `providers.*.last_ok` (data age, not request time); shows "last updated … ago", red after 15 min; `groups` per provider, drawn one line per limit: provider, limit, bar, % (reset and pace details stay on the usage dashboard) |
 | **Wiki · recent** | `static/recent.json` of the wiki reader on oslo (`${OSLO_CHECK}:3003`), written on every wiki build by `~/Sandbox/wiki_web/recent.py`: the 5 pages edited last (same mtime sorts by title A-Z). Each row links to `https://wiki.htunteza.com/<slug>`. |
 | **Server stats** | `glance-agent` on each host (:27973, token `AGENT_TOKEN`) |
 | **What's Up Docker** (one tab per host: fibrilinux, oslo) | each host's WUD (:8083). oslo pins WUD to the digest fibrilinux runs (compose copied from orangefi): WUD 9.6.0+ needs an admin login, and the widget calls the API without auth. |
@@ -158,7 +158,7 @@ Country flags stay emoji on purpose (no text form). In our own templates use onl
 Tracked in Git:
 - `compose.yaml` — deployment definition (`glance` in profile `dashboard`, `glance-agent` always)
 - `agent/agent.example.yml` — glance-agent config template (loopback, port 27973, root mountpoint)
-- `scripts/` — cache scripts for widgets (see cron above)
+- `hosts/fibrilinux/glance-assets/` — the fibrilinux data server (`server.py`, systemd unit, `CLAUDE.md`). It serves the widget data that only the laptop makes on `:3080`. The unit is symlinked into `~/.config/systemd/user/`
 - `config/` — Glance configuration:
   - `glance.yml` — server, theme + page list; `home.yml`, `homelab.yml`, `fun.yml`, `norway.yml` — page layout
   - `widgets/<page>/*.yml` — custom-api widgets over ~25 lines, pulled in with `- $include: widgets/<page>/<name>.yml`.
@@ -169,21 +169,34 @@ Tracked in Git:
 - `.env.example` — required environment variables (no secrets)
 
 Not tracked:
-- `.env` — contains secrets
+- `.env` and its backups (`.env.*`) — contain secrets
 - `agent/agent.yml` — contains the agent token
 - runtime data / Docker state
 - widget caches (`assets/f1`, `assets/youtube`, `assets/tailscale`, `assets/aurora`, `assets/cloudflare`,
-  `assets/goatcounter`, `assets/openalex`, `assets/pocketid`, `assets/usage`, `assets/cronwatch`, `assets/hosthatch`) and `assets/ynab`
+  `assets/goatcounter`, `assets/openalex`, `assets/pocketid`, `assets/usage`, `assets/cronwatch`, `assets/hosthatch`, `assets/research`) and `assets/ynab`
 
 ---
 
 ## Updating
 
-Edit on fibrilinux (the working copy), commit, then copy the changed files to oslo:
-```bash
-rsync -a config/ oslo:containers/glance/config/   # Glance reloads config files by itself
-ssh oslo 'cd ~/containers/glance && docker compose up -d'   # only after compose.yaml or .env changes
+The fibrilinux copy is the source of truth. The oslo copy is a git checkout that accepts pushes (`receive.denyCurrentBranch updateInstead`, since 2026-12-06).
+
 ```
+fibrilinux ~/containers/glance (edit + commit)
+   ├── git push origin main ──► GitHub glance-dashboard (offsite history)
+   └── git push oslo main   ──► oslo ~/containers/glance (working tree updates in place)
+```
+
+1. Edit and commit on fibrilinux.
+2. Run `git push oslo main`. Glance reloads changed config files by itself.
+3. Run `git push origin main`.
+4. After a change to `compose.yaml` or `.env`, run `ssh oslo 'cd ~/containers/glance && docker compose up -d'`.
+
+The push to oslo fails when a tracked file on oslo has local edits. Do not edit on oslo. If an oslo edit exists, copy it to fibrilinux with `scp`, commit it there, then run `ssh oslo 'cd ~/containers/glance && git checkout -- .'` and push again.
+
+If a push adds a new `$include` widget file and Glance logs "Error watching config files", run `ssh oslo docker restart glance`.
+
+The cache scripts are not in this repo. They live in `~/Sandbox/feeds` and run from cron on oslo.
 
 ---
 
