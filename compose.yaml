@@ -37,6 +37,8 @@ services:
       glance.url: https://home.htunteza.com
       glance.description: Personal Dashboard
       glance.hide: "true"
+      # WUD 9 does not watch digests of non-semver tags by default.
+      wud.watch.digest: "true"
 
   # System metrics for the server-stats widget (both hosts run one; see agent/agent.example.yml).
   glance-agent:
@@ -49,3 +51,5 @@ services:
       - /:/hostfs:ro
     labels:
       glance.hide: "true"
+      # WUD 9 does not watch digests of non-semver tags by default.
+      wud.watch.digest: "true"
