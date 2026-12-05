@@ -3,6 +3,8 @@
 .env.local
 .env.production
 .env.dev
+.env.*
+!.env.example
 *.secret
 *.key
 
@@ -14,6 +16,7 @@ tmp/
 # OS / editor junk
 .DS_Store
 Thumbs.db
+*.bak*
 *.swp
 *.swo
 
@@ -36,6 +39,7 @@ assets/pocketid/
 assets/usage/
 assets/cronwatch/
 assets/hosthatch/
+assets/research/
 
 # glance-agent config holds the token
 agent/agent.yml
