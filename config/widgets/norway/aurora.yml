@@ -3,8 +3,8 @@
 # owner's current place (site now.json place section; Bangkok until the move 2027-01-19, then Trondheim).
 # The only aurora fetcher since 2026-12-11: duck_station's now.py reads the same file ("now" block).
 # Styles: .aurora-* in assets/user.css.
-# "Site duck": the live answer duck_station's Name tile uses (now.json aurora section, htb-now-aurora
-# every 15 min on this host reads the feeds "now" block: 1-minute Kp of the last 30 min >= 4, cloud < 60 %, sun < -12 deg).
+# One verdict (2026-12-11): verdict/verdict_level/likely come from aurora_cache.py verdict(); duck_station's
+# aurora duck uses the same `likely` (level "good" = go now). "Site duck" shows the site's copy (now.json).
 - type: custom-api
   css-class: tile-yellow
   title: Aurora
@@ -19,6 +19,7 @@
     <div class="aurora">
       <div class="aurora-verdict {{ .JSON.String "verdict_level" }}">{{ .JSON.String "verdict" }}</div>
       <div class="aurora-line"><span>Place</span><span>{{ .JSON.String "place.city" }} <span class="aurora-sub">follows Based in</span></span></div>
+      <div class="aurora-line" title="Live values: cloud now and darkness (sun below -12 deg) at the place; Kp = highest 1-minute value of the last 30 min. Good = dark, cloud < 60 %, and Kp >= 4 or a solar wind storm."><span>Right now</span><span>Kp {{ printf "%.1f" (.JSON.Float "now.kp_30m") }} <span class="aurora-sub">clouds {{ .JSON.Int "now.cloud" }}% · {{ if .JSON.Bool "now.dark" }}dark{{ else }}light{{ end }}</span></span></div>
       <div class="aurora-line"><span>Kp now</span><span>{{ printf "%.1f" (.JSON.Float "kp_now") }} <span class="aurora-sub">{{ .JSON.String "kp_now_level" }}</span></span></div>
       <div class="aurora-line"><span>Tonight</span><span>max Kp {{ printf "%.1f" (.JSON.Float "tonight.kp_max") }} <span class="aurora-sub">{{ .JSON.String "tonight.start" }}–{{ .JSON.String "tonight.end" }}</span></span></div>
       <div class="aurora-spark" title="Kp forecast in 3-hour steps (scale 0–9); line at Kp 3">
@@ -29,14 +30,14 @@
       {{ if ne (.JSON.String "tonight.cloud_mean") "" }}
       <div class="aurora-line"><span>Clouds</span><span>{{ .JSON.Int "tonight.cloud_start" }}% → {{ .JSON.Int "tonight.cloud_end" }}% <span class="aurora-sub">min {{ .JSON.Int "tonight.cloud_min" }}%</span></span></div>
       {{ end }}
-      {{ if .JSON.Exists "solar_wind.speed" }}
-      <div class="aurora-line" title="Solar wind at L1 (NOAA RTSW), about 30-60 min before it reaches Earth. Bz south (negative) lets the wind couple to Earth's field: the aurora grows. Fast wind (500+ km/s) with Bz south is the best sign."><span>Solar wind</span><span>{{ .JSON.Int "solar_wind.speed" }} km/s <span class="aurora-sub">Bz {{ .JSON.Int "solar_wind.bz" }} nT · {{ .JSON.String "solar_wind.bz_level" }}</span></span></div>
+      {{ if .JSON.Exists "solar_wind.speed_15m" }}
+      <div class="aurora-line" title="Solar wind of the last 15 min (NOAA, propagated to Earth: it arrives about 30-60 min later). Bz south (negative) lets the wind couple to Earth's field. Storm = mean Bz <= -10 nT and mean speed >= 500 km/s: counts as active in the verdict."><span>Solar wind</span><span>{{ .JSON.Int "solar_wind.speed_15m" }} km/s <span class="aurora-sub">Bz {{ printf "%.1f" (.JSON.Float "solar_wind.bz_15m") }} nT · {{ .JSON.String "solar_wind.bz_level" }}{{ if .JSON.Bool "solar_wind.storm" }} · storm{{ end }}</span></span></div>
       {{ end }}
       {{ if ne (.JSON.String "ovation.pct") "" }}
       <div class="aurora-line" title="NOAA OVATION aurora value (0–100) for this grid cell, about an hour ahead. Not a local % chance."><span>NOAA model</span><span>{{ .JSON.Int "ovation.pct" }} <span class="aurora-sub">of 100 · OVATION</span></span></div>
       {{ end }}
       {{ if $site.JSON.Exists "aurora.data" }}
-      <div class="aurora-line" title="duck_station's live rule, from this file's now block: Kp now >= 4 (NOAA 1-minute, last 30 min), cloud < 60 %, sun below -12 deg at the current place. The site shows the aurora duck only while the owner is based in Norway."><span>Site duck</span><span>{{ if $site.JSON.Bool "aurora.data.likely" }}aurora duck on{{ else }}off{{ end }} <span class="aurora-sub">Kp {{ printf "%.1f" ($site.JSON.Float "aurora.data.kp") }} · clouds {{ $site.JSON.Int "aurora.data.cloud" }}% · {{ if $site.JSON.Bool "aurora.data.dark" }}dark{{ else }}light{{ end }}</span></span></div>
+      <div class="aurora-line" title="The site's copy of this verdict (now.json aurora section): the aurora duck is on while the verdict is good. The site shows it only north of 55 N."><span>Site duck</span><span>{{ if $site.JSON.Bool "aurora.data.likely" }}aurora duck on{{ else }}off{{ end }} <span class="aurora-sub">Kp {{ printf "%.1f" ($site.JSON.Float "aurora.data.kp") }} · clouds {{ $site.JSON.Int "aurora.data.cloud" }}% · {{ if $site.JSON.Bool "aurora.data.dark" }}dark{{ else }}light{{ end }}</span></span></div>
       {{ end }}
       <div class="aurora-foot" title="Kp is a planet-wide 0–9 index, not where the aurora is: a rough guide only.">
         <b>Kp 2–3</b> north sky · <b>4+</b> brighter · <b>5+</b> overhead<br>
