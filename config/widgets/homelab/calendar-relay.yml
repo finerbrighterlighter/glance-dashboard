@@ -1,0 +1,36 @@
+# Calendar relay: work calendar pull on oslo (~/Sandbox/calendar_relay, cron :07 hourly).
+# Data: ~/feeds/calendar_relay/status.json (served at /assets/calendar_relay/status.json). The file holds no
+# secrets. Never show the feed URL or token here.
+# One line per account: short name (domain label after "@"), OK/FAIL, last good pull, event count; the error
+# text when the pull fails. One line per written feed. Red: ok false, last good pull older than 2 h, a feed
+# not written, or the file older than 2 h ("stale"; registry max_age_h is 3).
+# The accounts are an object, so the keys and the values are read as two arrays in the same order (gjson @keys / @values).
+# Left column, under HostHatch (yellow) and over NextDNS (light), so the tile is white.
+- type: custom-api
+  css-class: tile-white
+  title: Calendar relay
+  cache: 5m
+  url: http://localhost:3080/assets/calendar_relay/status.json
+  template: |
+    {{ $u := .JSON.String "updated" | parseTime "rfc3339" }}
+    {{ $keys := .JSON.Array "accounts.@keys" }}
+    <div class="size-h6{{ if not ($u.After (offsetNow "-2h")) }} color-negative{{ end }}">updated <span {{ $u | toRelativeTime }}></span> ago{{ if not ($u.After (offsetNow "-2h")) }} · stale{{ end }}</div>
+    <ul class="list list-gap-10 margin-top-10">
+      {{ range $i, $a := .JSON.Array "accounts.@values" }}
+      {{ $name := findSubmatch "@([^.]+)" ((index $keys $i).String "") }}
+      {{ $t := $a.String "last_ok" | parseTime "rfc3339" }}
+      {{ $bad := or (not ($a.Bool "ok")) (not ($t.After (offsetNow "-2h"))) }}
+      <li>
+        <div class="flex justify-between items-center">
+          <span class="size-h5 color-highlight">{{ $name }}</span>
+          <span class="size-h5 {{ if $bad }}color-negative{{ else }}color-positive{{ end }}">● {{ if $a.Bool "ok" }}OK{{ else }}FAIL{{ end }}</span>
+        </div>
+        <div class="size-h6{{ if $bad }} color-negative{{ end }}">last pull <span {{ $t | toRelativeTime }}></span> ago · {{ $a.Int "events" | formatNumber }} events</div>
+        {{ if not ($a.Bool "ok") }}<div class="size-h6 color-negative">{{ $a.String "error" }}</div>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+    {{ $fkeys := .JSON.Array "feeds.@keys" }}
+    {{ range $i, $f := .JSON.Array "feeds.@values" }}
+    <div class="size-h6 margin-top-5{{ if not ($f.Bool "written") }} color-negative{{ end }}">feed {{ (index $fkeys $i).String "" }} · {{ if $f.Bool "written" }}{{ $f.Int "events" | formatNumber }} events{{ else }}not written{{ end }}</div>
+    {{ end }}

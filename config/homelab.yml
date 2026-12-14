@@ -19,6 +19,8 @@
 
         - $include: widgets/homelab/hosthatch.yml
 
+        - $include: widgets/homelab/calendar-relay.yml
+
         - $include: widgets/homelab/nextdns.yml
 
         - $include: widgets/homelab/tailscale.yml

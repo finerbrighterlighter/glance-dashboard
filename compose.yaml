@@ -12,6 +12,7 @@ services:
       # Data folders come from ~/feeds (collectors in ~/Sandbox/feeds, 2026-11-11). Mounted at the old
       # paths, so the widget URLs /assets/<name>/... stay the same. ./assets keeps brand, fonts, user.css.
       - /home/finer/feeds/aurora:/app/assets/aurora:ro
+      - /home/finer/feeds/calendar_relay:/app/assets/calendar_relay:ro
       - /home/finer/feeds/cloudflare:/app/assets/cloudflare:ro
       - /home/finer/feeds/cronwatch:/app/assets/cronwatch:ro
       - /home/finer/feeds/f1:/app/assets/f1:ro
