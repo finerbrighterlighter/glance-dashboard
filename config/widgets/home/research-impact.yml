@@ -4,9 +4,9 @@
 - type: custom-api
   css-class: tile-white
   title: Research impact · OpenAlex
-  # title-url: works that cite any of my works. The collector rebuilds the OpenAlex search every 6 h
-  # (new papers join it) and writes it as a redirect page, ~/feeds/openalex/citing.html.
-  title-url: /assets/openalex/citing.html
+  # title-url: works that cite any of my works. htunteza.com/cited-by is a 302 that duck_station's build
+  # writes from openalex.json citing_url (the collector rebuilds it every 6 h; new papers join it).
+  title-url: https://htunteza.com/cited-by
   cache: 30m
   url: http://localhost:3080/assets/openalex/impact.json
   template: |
