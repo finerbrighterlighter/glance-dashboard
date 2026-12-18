@@ -56,7 +56,8 @@ The look follows the Metro design system. `assets/user.css` holds all of it.
 |---|---|
 | Tiles | Every widget is a flat colour tile: navy, yellow, light or white. Tiles touch, with no gaps, rounding or shadows. |
 | Colour | No tile touches two or more tiles of its own colour. Red shows only errors and failures. |
-| Type | [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) Next for text and Mono for numbers. The fonts are self-hosted. |
+| Type | [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) Next for text and Mono for numbers. The fonts are self-hosted variable files. Text is 16 px, small text is 14 px or more, and titles use weight 700 at most (Calm type). |
+| Controls | The search field, Show more, the cron job toggle and the theme picker are raised: 4 px corners and a hard shadow 4 px below and to the left, in the text colour of the tile. A pressed control moves into its shadow. Controls are 40 px high or more (44 px on touch screens). |
 | Schemes | The day scheme is the default. The night scheme is the `metro-night` preset in the theme picker. |
 | Phones | Arrow buttons step through tabs and columns, because a sideways swipe means back in mobile Safari. |
 

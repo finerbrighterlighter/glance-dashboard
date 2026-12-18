@@ -37,6 +37,15 @@
   --widget-gap:0px;              /* tiles touch */
   --content-bounds-padding:0px;  /* the board runs full bleed */
   --tile-pad:clamp(14px,1.4vw,20px);
+  /* Calm type (house_style guide ch. 5, 2026-12-18): text 16 px, meta 14 px or more, titles 700 at most.
+     Glance sets its sizes in rem of a 10 px root. The board is dense, so text stays 16 px on large screens too
+     (18 px pushes the AI usage grid and the clock rows past their tiles). */
+  --font-size-base:1.6rem; --font-size-h6:1.4rem; --font-size-h5:1.4rem; --font-size-h4:1.6rem;
+  --font-size-h3:1.8rem; --font-size-h2:2rem; --font-size-h1:2.2rem;
+  --title-lh:1.15; --tile-lh:1.05;
+  /* Raised controls (house_style guide ch. 6): 4 px corners, hard shadow 4 px down-left (chips 3 px) in the
+     text colour of the ground. --raised is set per ground (tile classes below). */
+  --r-ctl:4px; --raised-d:4px; --raised-d-s:3px; --raised:var(--navy); --raised-pale:#CFDBF2;
   --s-page:var(--white);
   --s-light-bg:var(--grey); --s-light-fg:var(--navy); --s-light-sub:#3C5481; --s-light-hi:var(--navy);
   --s-light-rule:rgba(0,32,91,.22); --s-light-neg:var(--red); --s-light-inv:0;
@@ -53,6 +62,7 @@
   --s-white-bg:#171B24; --s-white-fg:#FFFFFF; --s-white-sub:#BFC5D0; --s-white-hi:var(--yellow);
   --s-white-rule:rgba(255,255,255,.22); --s-white-neg:#FF8A9B; --s-white-inv:1;
   color-scheme:dark;
+  --s-light-raised:var(--raised-pale); --s-white-raised:var(--raised-pale);
   --t-ring:var(--yellow);  /* focus ring outside tiles (popovers, theme picker) */
 }
 
@@ -62,16 +72,18 @@
  * --t-inv 1 = invert flat (black) icons. */
 .tile-navy, .mobile-navigation{
   --t-bg:var(--navy); --t-fg:#FFFFFF; --t-sub:#BFC7D6; --t-hi:var(--yellow);
-  --t-rule:rgba(255,255,255,.28); --t-neg:#FF8A9B; --t-ring:var(--yellow); --t-inv:1}
+  --t-rule:rgba(255,255,255,.28); --t-neg:#FF8A9B; --t-ring:var(--yellow); --t-inv:1; --raised:var(--raised-pale)}
 .tile-yellow, .header-container, .mobile-reachability-header{
   --t-bg:var(--yellow); --t-fg:var(--navy); --t-sub:#404F44; --t-hi:var(--navy);
-  --t-rule:rgba(0,32,91,.25); --t-neg:var(--red); --t-ring:var(--navy); --t-inv:0}
+  --t-rule:rgba(0,32,91,.25); --t-neg:var(--red); --t-ring:var(--navy); --t-inv:0; --raised:var(--navy)}
 .tile-light, :where(:is(.page-column, .head-widgets) > .widget, .masonry-column > .widget){
   --t-bg:var(--s-light-bg); --t-fg:var(--s-light-fg); --t-sub:var(--s-light-sub); --t-hi:var(--s-light-hi);
-  --t-rule:var(--s-light-rule); --t-neg:var(--s-light-neg); --t-ring:var(--s-light-hi); --t-inv:var(--s-light-inv)}
+  --t-rule:var(--s-light-rule); --t-neg:var(--s-light-neg); --t-ring:var(--s-light-hi); --t-inv:var(--s-light-inv);
+  --raised:var(--s-light-raised, var(--navy))}
 .tile-white{
   --t-bg:var(--s-white-bg); --t-fg:var(--s-white-fg); --t-sub:var(--s-white-sub); --t-hi:var(--s-white-hi);
-  --t-rule:var(--s-white-rule); --t-neg:var(--s-white-neg); --t-ring:var(--s-white-hi); --t-inv:var(--s-white-inv)}
+  --t-rule:var(--s-white-rule); --t-neg:var(--s-white-neg); --t-ring:var(--s-white-hi); --t-inv:var(--s-white-inv);
+  --raised:var(--s-white-raised, var(--navy))}
 
 /* A tile is a top-level widget of a column, a head widget, or a child of a split-column. Widgets inside a
    group are its tabs, not tiles: they inherit the group's colours. */
@@ -133,11 +145,16 @@ body{--color-background:var(--s-page)}
 .head-widgets .widget-type-search .widget-header{display:none}
 /* short pages: the board fills the screen below the header, so no white band shows under the tiles */
 @media (min-width: 1191px) {
-  .page-columns{min-height:calc(100dvh - 45px)}
+  .page-columns{min-height:calc(100dvh - 56px)}
 }
 
 /* ---------- type ---------- */
-body{font-family:var(--sans);font-variant-ligatures:normal;font-variant-numeric:lining-nums tabular-nums;line-height:1.45}
+body{font-family:var(--sans);font-variant-ligatures:normal;font-variant-numeric:lining-nums tabular-nums;
+  font-size:var(--font-size-base);line-height:1.45;text-align:left;hyphens:manual}
+/* Calm type: no tight spacing. Glance tightens word spacing in compact meta lines and letter spacing in the
+   weather values. */
+.text-compact, .text-very-compact, .summary{word-spacing:normal}
+.weather-column-value, .weather-columns:hover .weather-column-value{letter-spacing:0;font-size:1.4rem}
 input,button,select{font-family:var(--sans)}
 /* numbers, times and short meta lines: the mono twin */
 .list-horizontal-text, .text-very-compact, [data-dynamic-relative-time], .clock-time, .weather-column-value,
@@ -146,8 +163,8 @@ input,button,select{font-family:var(--sans)}
 /* no uppercase anywhere: titles keep their own case (Metro) */
 .uppercase, .widget-group-title, .widget-header, .widget-header *, .expand-toggle-button{text-transform:none !important}
 
-/* widget title inside the tile: Atkinson 800, the tile's text colour */
-.widget-header{padding:0;margin-bottom:1rem;font:800 1.7rem/1.15 var(--sans);letter-spacing:-.005em;color:var(--t-fg)}
+/* widget title inside the tile: Atkinson 700, the tile's text colour */
+.widget-header{padding:0;margin-bottom:1rem;font:700 2rem/var(--title-lh) var(--sans);color:var(--t-fg)}
 .widget-header *{color:inherit;font:inherit;letter-spacing:inherit}
 .widget-header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--t-hi)}
 .widget-content:not(.widget-content-frameless), .widget-content-frame{
@@ -159,20 +176,20 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 /* group tabs: Atkinson 700; the current tab gets a 3 px accent underline */
 .widget-group-header{margin-bottom:1rem}
 .widget-group-header .widget-header{margin-bottom:0;gap:1.6rem}
-.widget-group-title{font:700 1.5rem/1.3 var(--sans);color:var(--t-sub);border-bottom:3px solid transparent;padding-bottom:.3rem}
+.widget-group-title{font:700 1.8rem/var(--title-lh) var(--sans);color:var(--t-sub);border-bottom:3px solid transparent;padding-bottom:.3rem}
 .widget-group-title:hover:not(.widget-group-title-current){color:var(--t-fg);border-bottom-color:var(--t-rule)}
 .widget-group-title-current{color:var(--t-fg);border-bottom-color:var(--t-hi)}
 /* a group's child widgets sit flat inside the group tile */
 .widget-group-content > .widget{padding:0}
 
 /* ---------- focus: Metro ring in the tile's ring colour ---------- */
-*:focus-visible{outline:3px solid var(--t-ring, var(--navy));outline-offset:2px;border-radius:0}
+*:focus-visible{outline:3px solid var(--t-ring, var(--navy));outline-offset:2px}
 
 /* ---------- header: the yellow top bar (full bleed), navy text, red underline on the current page ---------- */
 .header-container, .mobile-reachability-header{margin-top:0;background:var(--yellow);color:var(--navy)}
 .header{padding-inline:var(--tile-pad)}
 .logo{color:var(--navy);border-right:1px solid rgba(0,32,91,.25)}
-.nav-item{font:700 1.5rem var(--sans);color:var(--navy);border-bottom:3px solid transparent}
+.nav-item{font:700 1.6rem var(--sans);color:var(--navy);border-bottom:3px solid transparent}
 .nav-item:not(.nav-item-current):hover{color:var(--navy);border-bottom-color:rgba(0,32,91,.35)}
 .nav-item.nav-item-current{color:var(--navy);border-bottom-color:var(--red)}
 .header .theme-picker, .header .ui-icon{color:var(--navy);stroke:var(--navy)}
@@ -209,7 +226,7 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 }
 
 /* ---------- Log out (moved out of the footer by the document.head script in glance.yml) ---------- */
-.header .logout-link{align-self:center;margin-left:2rem;padding:.6rem 0;font:700 1.4rem var(--sans);
+.header .logout-link{align-self:center;margin-left:2rem;padding:.6rem 0;font:700 1.6rem var(--sans);
   color:var(--navy);white-space:nowrap;text-decoration:none}
 .header .logout-link:hover, .header .logout-link:focus-visible{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--red)}
 .logout-row{margin-top:1rem;min-height:4.4rem;color:inherit;text-decoration:none}
@@ -225,7 +242,7 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 /* ---------- Videos: English-caption patch (home.yml Videos widget) ----------
  * solid = English subtitles from the channel, dashed = YouTube auto captions */
 .yt-thumb{position:relative}
-.yt-cc{position:absolute;top:6px;right:6px;font:700 1.1rem/1 var(--mono);
+.yt-cc{position:absolute;top:6px;right:6px;font:700 1.4rem/1 var(--mono);
   padding:3px 5px;color:var(--color-primary);background:var(--color-background)}
 .yt-cc-manual{background:var(--color-primary);color:var(--color-background)}
 .yt-cc-auto{border:1px dashed var(--color-primary);padding:2px 4px}
@@ -235,7 +252,7 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .usage-grid{display:grid;grid-template-columns:auto auto minmax(3rem,1fr) 2.6em;column-gap:.7em;row-gap:.4rem;
   align-items:center;color:var(--color-text-highlight)}
 .usage-gap{grid-column:1/-1;height:.25rem}
-.usage-prov{font-weight:600;white-space:nowrap;color:var(--color-primary)}  /* title colour: separates the provider groups */
+.usage-prov{font-weight:700;white-space:nowrap;color:var(--color-primary)}  /* title colour: separates the provider groups */
 .usage-label{white-space:nowrap}
 .usage-label.idle,.usage-pct.idle{color:var(--color-text-subdue)}
 .usage-credit{grid-column:2/-1;text-align:right;font-variant-numeric:tabular-nums}
@@ -245,12 +262,12 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 
 /* ---------- Aurora widget (norway.yml) ---------- */
 .aurora{display:flex;flex-direction:column;gap:.45rem}
-.aurora-verdict{font:400 1.7rem/1.2 var(--serif);color:var(--color-text-highlight);margin-bottom:.3rem}
-.aurora-verdict.good{color:var(--color-positive);font-weight:800}  /* weight, not colour: on light tiles the accent is the text colour */
+.aurora-verdict{font:400 2rem/var(--title-lh) var(--serif);color:var(--color-text-highlight);margin-bottom:.3rem}
+.aurora-verdict.good{color:var(--color-positive);font-weight:700}  /* weight, not colour: on light tiles the accent is the text colour */
 .aurora-verdict.maybe{color:var(--color-primary)}
 .aurora-line{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
-.aurora-line > span:first-child{font:600 1.1rem var(--sans);color:var(--color-text-subdue)}
-.aurora-sub{font:400 1.1rem var(--sans);color:var(--color-text-subdue);margin-left:.3rem}
+.aurora-line > span:first-child{font:700 1.4rem var(--sans);color:var(--color-text-subdue)}
+.aurora-sub{font:400 1.4rem var(--sans);color:var(--color-text-subdue);margin-left:.3rem}
 /* Kp per 3-hour step, 0-9 scale; hairline at Kp 3 */
 .aurora-spark{position:relative;display:flex;gap:4px;height:44px;margin:.2rem 0 1.4rem;
   border-bottom:1px solid var(--color-separator)}
@@ -259,14 +276,14 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .aurora-bar{width:60%;background:var(--color-text-subdue);opacity:.6}
 .aurora-bar.hot{background:var(--color-positive);opacity:1}
 .aurora-t{position:absolute;bottom:-1.4rem;font:400 1.1rem var(--mono);color:var(--color-text-subdue)}
-.aurora-foot{font:400 1.1rem/1.5 var(--sans);color:var(--color-text-subdue);margin-top:.6rem;padding-top:.6rem;
+.aurora-foot{font:400 1.4rem/1.45 var(--sans);color:var(--color-text-subdue);margin-top:.6rem;padding-top:.6rem;
   border-top:1px solid var(--color-separator)}
-.aurora-foot b{font-weight:600;color:var(--color-text-base)}
+.aurora-foot b{font-weight:700;color:var(--color-text-base)}
 
 /* ---------- Research feeds (home.yml): no thumbnail column, keep the abstract snippet ---------- */
 .research .rss-detailed-thumbnail{display:none}
 .research .rss-detailed-description{max-width:90ch}
-.research a.color-primary-if-not-visited{font-size:var(--font-size-h4);line-height:1.4;color:var(--color-text-highlight)}
+.research a.color-primary-if-not-visited{font-size:var(--font-size-h4);line-height:var(--title-lh);color:var(--color-text-highlight)}
 .research a.color-primary-if-not-visited:visited{color:var(--color-text-subdue)}  /* read papers fade, like a reading list */
 .research a.color-primary-if-not-visited:hover{color:var(--color-primary)}
 .research .list-horizontal-text,.research .list-horizontal-text a{font-size:var(--font-size-h6);color:var(--color-text-subdue)}
@@ -287,9 +304,9 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 /* ---------- What's Up Docker (widgets/homelab/wud.yml) ---------- */
 .wud-info{display:flex;align-items:flex-start;justify-content:space-evenly;margin:1rem 0;width:100%}
 .wud-col{display:flex;flex-direction:column;align-items:center;min-width:4rem}
-.wud-label{font-size:1.2rem;opacity:.9;text-align:center}
-.wud-value{font-size:1.4rem;margin-top:.25rem;text-align:center}
-.wud-count{font-size:1.45rem!important}
+.wud-label{font-size:1.4rem;opacity:.9;text-align:center}
+.wud-value{font-size:1.6rem;margin-top:.25rem;text-align:center}
+.wud-count{font-size:1.6rem!important}
 .wud-sep{width:1px;height:3.5rem;margin:0 1rem;align-self:center;background:var(--color-separator)}
 @container widget (min-width: 550px) {
   .wud-info{justify-content:flex-start;gap:2rem;padding:.5rem}
@@ -306,7 +323,7 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 /* ---------- Research impact (widgets/home/research-impact.yml): KPIs + citations-per-year bars ---------- */
 .oa-kpis{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.5rem 2.5rem}
 .oa-kpis .size-h3{font-variant-numeric:tabular-nums lining-nums}
-.oa-new{font:800 1.1rem var(--sans);color:var(--color-positive);margin-left:.4rem;vertical-align:super}
+.oa-new{font:700 1.4rem var(--sans);color:var(--color-positive);margin-left:.4rem;vertical-align:super}
 .oa-years{display:flex;gap:4px;height:44px;margin-left:auto;min-width:12rem;padding-bottom:1.3rem;
   border-bottom:1px solid var(--color-separator);position:relative}
 .oa-year{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center}
@@ -362,7 +379,7 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .usage-updated{margin-bottom:8px;color:var(--color-text-subdue)}
 
 /* Wiki · recent (Home): folder kicker above each page title, like the wiki reader's own kicker. */
-.wiki-kicker{font:700 1.15rem var(--sans);color:var(--color-primary)}
+.wiki-kicker{font:700 1.4rem var(--sans);color:var(--color-primary)}
 
 /* Brand icons (sh:/di:) are full colour; grey them, so they sit with the one-colour si:/mdi: icons on any tile. */
 .monitor-site-icon:not(.flat-icon), .monitor-site:hover .monitor-site-icon:not(.flat-icon),
@@ -374,3 +391,41 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .theme-preset[data-key="default"]{--color:#FFFFFF !important}
 .theme-preset[data-key="metro-night"]{--color:#0B0E14 !important}
 .theme-choices .theme-preset{outline:2px solid var(--navy);outline-offset:-2px}
+
+/* ---------- Raised controls (house_style guide ch. 6 "Controls on screens", 2026-12-18) ----------
+   A control is a thing the user selects or types into: the search field, Show more, the cron "ok jobs" toggle,
+   the theme picker and its presets. It has 4 px corners and a hard shadow with no blur, 4 px down-left
+   (3 px on the small theme presets), in the text colour of its ground (--raised, set per tile).
+   On or pressed, it moves into its shadow. 40 px high or more, 44 px on touch.
+   Not controls, so flat: tiles, page links in the top bar, group tabs, bookmarks, and the ‹ › arrows
+   (they belong to the tab bar and the phone bottom bar, which are navigation).
+   The shadows need !important: the flat rule above sets "box-shadow:none !important" on every element. */
+.header-container{--header-height:56px}
+.search{border:2px solid var(--t-fg);border-radius:var(--r-ctl);background:var(--t-bg);padding-inline:1.2rem;
+  box-shadow:calc(-1 * var(--raised-d)) var(--raised-d) 0 var(--raised) !important}
+.search:focus-within{outline:3px solid var(--t-ring);outline-offset:2px}
+.search-input{height:4.8rem}
+.search kbd{border-radius:var(--r-ctl)}
+.expand-toggle-button, .cronwatch-ok summary{
+  width:auto;min-height:40px;display:inline-flex;align-items:center;gap:.6rem;margin-top:1.2rem;padding:0 1.4rem;
+  border:2px solid var(--t-fg);border-radius:var(--r-ctl);background:var(--t-bg);color:var(--t-fg);
+  box-shadow:calc(-1 * var(--raised-d)) var(--raised-d) 0 var(--raised) !important;
+  margin-left:var(--raised-d)}   /* room for the shadow on the left */
+.expand-toggle-button.container-expanded{width:auto}
+.current-theme-preview{min-height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;
+  padding:0 .8rem;border:2px solid var(--navy);border-radius:var(--r-ctl);background:var(--yellow);opacity:1;
+  box-shadow:calc(-1 * var(--raised-d)) var(--raised-d) 0 var(--navy) !important}
+.theme-choices .theme-preset{min-height:40px;border-radius:var(--r-ctl);outline:2px solid var(--navy);outline-offset:-2px;
+  box-shadow:calc(-1 * var(--raised-d-s)) var(--raised-d-s) 0 var(--navy) !important}
+:root[data-theme="metro-night"] .theme-choices .theme-preset{box-shadow:calc(-1 * var(--raised-d-s)) var(--raised-d-s) 0 var(--raised-pale) !important}
+.theme-choices .theme-preset::before{border-radius:calc(var(--r-ctl) + .4rem)}
+@media (pointer: coarse) {
+  .expand-toggle-button, .cronwatch-ok summary, .current-theme-preview, .theme-choices .theme-preset{min-height:44px}
+  .current-theme-preview{min-width:44px}
+}
+/* on, or pressed: the control moves into its shadow */
+.expand-toggle-button:active, .cronwatch-ok summary:active, .cronwatch-ok[open] > summary,
+.theme-picker.popover-active .current-theme-preview, .current-theme-preview:active{
+  transform:translate(calc(-1 * var(--raised-d)), var(--raised-d));box-shadow:none !important}
+.theme-choices .theme-preset.current, .theme-choices .theme-preset:active{
+  transform:translate(calc(-1 * var(--raised-d-s)), var(--raised-d-s));box-shadow:none !important}
