@@ -4,7 +4,7 @@ Description=Glance data server on 127.0.0.1:3080 (fibrilinux-only widget data fo
 [Service]
 Type=simple
 ExecStart=/usr/bin/python3 /home/finer/containers/glance/hosts/fibrilinux/glance-assets/server.py
-Restart=on-failure
+Restart=always
 RestartSec=5
 
 # Serves files only; whole home read-only.
