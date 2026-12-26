@@ -62,8 +62,8 @@
     --yellow:#E9C400;
     --raised:#BFD0F2;
     /* the token reds are 4.3:1 on night navy and 3.9:1 on night yellow; mixed to pass 4.5:1 as text */
-    --alert-on-navy:color-mix(in srgb, #FF8593 85%, #FFFFFF);
-    --alert-on-yellow:color-mix(in srgb, #BA0C2F 80%, #000000);
+    --alert-on-navy:#FFA3AD;
+    --alert-on-yellow:#9C0A27;
     --dark:1; --bgh:220; --bgs:37%; --bgl:8%;
   }
   :root[data-scheme]{--scheme: ;}   /* Glance's own switch for "lighter than" or "darker than" the page */
