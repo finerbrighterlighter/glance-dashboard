@@ -26,7 +26,7 @@ The "Works when" column names the tile title that the page shows. Data files com
 |---|---|---|---|---|
 | F01 | Open the dashboard from the internet after sign-in | `https://home.htunteza.com` | Without a session: 302 to the Access login. After sign-in: the Home page. | `compose.yaml`, `config/glance.yml` |
 | F02 | Open the dashboard on the tailnet without a login | `https://oslo.<tailnet>/` | HTTP 200 and the Home page. | `compose.yaml` (Tailscale Serve, outside this repo) |
-| F03 | Day scheme by default, night scheme from the theme picker | header theme picker, preset `metro-night` | The page turns charcoal; navy and yellow tiles stay. | `config/glance.yml` (`theme`), `assets/user.css` |
+| F03 | Light or dark scheme from the operating system, no switch | every page | With a dark OS setting the page is dark blue-black, the navy tiles are lighter and the yellow tiles are darker. An old `theme` cookie has no effect. | `config/glance.yml` (`theme`), `assets/user.css` |
 | F04 | Flat Metro tiles in navy, yellow, light and white, with self-hosted fonts | every widget (`css-class: tile-*`) | No rounding, gaps or shadows on tiles. Text uses Atkinson Hyperlegible. | `assets/user.css`, `assets/fonts/` |
 | F05 | Log out ends the Access session and then the Pocket ID session | header (desktop), mobile menu | A click goes to the Access logout, then to the Pocket ID sign-out page. | `config/glance.yml` (`custom-footer`, `document.head`) |
 | F06 | Phone: ‹ › buttons in the bottom bar step through columns, then pages | phone bottom bar | The next column shows. At the last column, the next page opens on its first column. | `config/glance.yml` (`document.head`) |
