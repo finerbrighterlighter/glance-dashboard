@@ -21,7 +21,7 @@
           <p>Queries</p>
           <p>{{ printf "%.0f" $total }}</p>
         </div>
-        <div style="flex: 1; text-align: center; color: var(--color-negative);">
+        <div style="flex: 1; text-align: center;">
           <p>Blocked</p>
           <p>{{ printf "%.0f" $blocked }}</p>
         </div>

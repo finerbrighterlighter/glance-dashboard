@@ -11,7 +11,7 @@
       <div class="flex-1"><div class="size-h6">Visits</div><div class="size-h3 color-highlight">{{ .JSON.String "visits" }}</div></div>
       <div class="flex-1"><div class="size-h6">Cached</div><div class="size-h3 color-highlight">{{ .JSON.String "cached_pct" }}</div></div>
       <div class="flex-1"><div class="size-h6">Bandwidth</div><div class="size-h3 color-highlight">{{ .JSON.String "bandwidth" }}</div></div>
-      <div class="flex-1"><div class="size-h6">Blocked</div><div class="size-h3 color-negative">{{ .JSON.String "blocked" }}</div></div>
+      <div class="flex-1"><div class="size-h6">Blocked</div><div class="size-h3 color-highlight">{{ .JSON.String "blocked" }}</div></div>
     </div>
     <div class="flex gap-20 margin-top-15" style="flex-wrap: wrap;">
       <div style="flex: 1 1 14rem;">
