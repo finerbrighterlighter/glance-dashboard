@@ -9,8 +9,8 @@
     {{ else }}
       {{ $games := (index $dates 0).Array "games" }}
       {{ $wid := printf "mlb-%d" now.UnixNano }}
-      <div id="{{ $wid }}" style="position:relative;padding-bottom:{{ if gt (len $games) 6 }}25px{{ else }}0px{{ end }};">
-        <input type="checkbox" id="{{ $wid }}-cb" style="display:none"/>
+      <div id="{{ $wid }}" style="position:relative;padding-bottom:{{ if gt (len $games) 6 }}44px{{ else }}0px{{ end }};">
+        <input type="checkbox" id="{{ $wid }}-cb" class="visually-hidden" aria-label="Show all games"/>
         <ul class="visible" style="list-style:none;padding:0;margin:0;">
           {{ $count := 0 }}
           {{ range $i, $g := $games }}
@@ -54,7 +54,7 @@
           {{ end }}
         </ul>
         {{ if gt (len $games) 6 }}
-          <label for="{{ $wid }}-cb" style="position:absolute;bottom:0px;right:0;cursor:pointer;color:var(--color-primary);font-size:16px;padding:5px;">
+          <label for="{{ $wid }}-cb" style="position:absolute;bottom:0px;right:0;cursor:pointer;color:var(--color-primary);min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;">
             <span style="display:inline-block;transition:transform .2s;font-size:20px;">&#9662;</span>
           </label>
         {{ end }}
@@ -62,6 +62,7 @@
           #{{ $wid }}-cb:not(:checked) ~ .all  { display:none!important }
           #{{ $wid }}-cb:checked   ~ .visible { display:none!important }
           #{{ $wid }}-cb:checked   ~ .all     { display:block!important }
+          #{{ $wid }}-cb:focus-visible ~ label { outline:3px solid var(--t-ring) }
           #{{ $wid }}-cb:checked   ~ label span { transform:rotate(180deg)!important }
         </style>
       </div>
@@ -105,14 +106,14 @@
               {{ if lt $i 9 }}  Inning {{ add $i 1 }}: {{ $inning.Int "home.runs" }}{{ else }}  Inning {{ add $i 1 }}: {{ $inning.Int "home.runs" }}{{ end }}
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           {{ end }}"
           {{ end }}>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <span style="display:flex;align-items:center;width:80px;white-space:nowrap;">
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span style="display:flex;align-items:center;width:112px;white-space:nowrap;">
             <img src='{{ if eq $awayCode "ana" }}https://a.espncdn.com/combiner/i?img=/i/teamlogos/mlb/500/laa.png&h=24&w=24{{ else }}https://a.espncdn.com/combiner/i?img=/i/teamlogos/mlb/500/{{ $awayCode }}.png&h=24&w=24{{ end }}'
                 alt='{{ $awayAbr }}'
                 style='width:24px;height:24px;margin-right:4px;'/>
             <span style="display:flex;flex-direction:column;margin-right:4px;">
               <span style="font-weight:bold;">{{ $awayAbr }}</span>
-              <span style="font-size:0.7em;color:var(--color-text-subdue)">
+              <span style="font-size:1.4rem;color:var(--color-text-subdue)">
                 ({{ printf "%d-%d" $awayRecW $awayRecL }})
               </span>
             </span>
@@ -128,7 +129,7 @@
               </svg>
             {{ end }}
           </span>
-        <span style="text-align:center;width:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:0.9em;white-space:nowrap;">
+        <span style="text-align:center;flex:0 1 130px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:1.4rem;">
           {{ if eq $abs "Preview" }}
             {{ $gameTime := (.String "gameDate" | parseTime "2006-01-02T15:04:05Z").In now.Location }}
             <span style="color:var(--color-text-subdue)">{{ printf "%02d:%02d" $gameTime.Hour $gameTime.Minute }}</span>
@@ -140,7 +141,7 @@
             <span>{{ $detailed }}</span>
           {{ end }}
           {{ if $isPlayoffSeries }}
-            <span style="font-size:0.9em;color:var(--color-primary);margin-top:0;">
+            <span style="font-size:1.4rem;color:var(--color-primary);margin-top:0;">
               {{ if $seriesLabel }}
                 {{ $seriesLabel }}
               {{ else if gt $seriesGame 0 }}
@@ -151,7 +152,7 @@
             </span>
           {{ end }}
         </span>
-          <span style="display:flex;align-items:center;width:80px;justify-content:flex-end;white-space:nowrap;">
+          <span style="display:flex;align-items:center;width:112px;justify-content:flex-end;white-space:nowrap;">
             {{ if and $live (eq $offTeamId $homeId) }}
               <svg width="20" height="20" viewBox="0 0 24 24" style="margin-right:4px;flex-shrink:0;">
                 <rect x="6" y="6" width="12" height="12" fill="#808080" transform="rotate(45 12 12)"/>
@@ -165,7 +166,7 @@
             {{ end }}
             <span style="display:flex;flex-direction:column;margin-left:4px;text-align:right;">
               <span style="font-weight:bold;">{{ $homeAbr }}</span>
-              <span style="font-size:0.7em;color:var(--color-text-subdue)">
+              <span style="font-size:1.4rem;color:var(--color-text-subdue)">
                 ({{ printf "%d-%d" $homeRecW $homeRecL }})
               </span>
             </span>

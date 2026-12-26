@@ -12,22 +12,24 @@ branding:
     <p><a class="logout-link" href="https://${CF_ACCESS_TEAM}.cloudflareaccess.com/cdn-cgi/access/logout" title="Sign out of all htunteza.com apps in this browser">Log out</a></p>
 
 # Glance has no header-link option. This script copies the footer's Log out link (the only
-# copy of the URL) into the header (desktop) and the mobile menu, beside the theme picker,
+# copy of the URL) into the header (desktop) and the mobile menu, under the page links,
 # then hides the footer. Without JS the footer link stays. Styles: .logout-* in assets/user.css.
 # The same script adds ‹ › tab buttons to group widgets on touch screens and ‹ › page buttons to the
 # phone bottom bar that walk columns, then pages (see the comments inside).
 document:
   head: |
     <script>
-    // Browser chrome colour (meta theme-color): Metro's yellow top bar in both schemes. Glance writes the page
-    // background there (white or charcoal), so the phone's status bar would not join the yellow header.
+    // Browser bar tint (meta theme-color): the yellow of the top bar, per OS scheme. Glance writes one meta from
+    // background-color below; the script limits it to light and adds the dark one.
+    // Glance v0.8.x always writes color-scheme "dark"; this dashboard follows the OS (assets/user.css).
     (() => {
-      let m = document.querySelector('meta[name="theme-color"]');
-      if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.append(m); }
-      m.content = "#FFDC00";
-      // Glance v0.8.x writes color-scheme "dark" even for a light theme; follow data-scheme instead.
+      const light = document.querySelector('meta[name="theme-color"]');
+      if (light) light.media = "(prefers-color-scheme: light)";
+      const dark = document.createElement("meta");
+      dark.name = "theme-color"; dark.media = "(prefers-color-scheme: dark)"; dark.content = "#E9C400";
+      document.head.append(dark);
       const cs = document.querySelector('meta[name="color-scheme"]');
-      if (cs) cs.content = document.documentElement.dataset.scheme === "light" ? "light" : "dark";
+      if (cs) cs.content = "light dark";
     })();
     document.addEventListener("DOMContentLoaded", () => {
       const a = document.querySelector("footer .logout-link");
@@ -163,26 +165,12 @@ document:
     </script>
 
 theme:
-  # Metro system (wiki Personal/Design_Metro.md), since 2026-12-04. Day is the default and ignores the OS:
-  # Metro is a light system. Night is an opt-in preset. Tile colours live in assets/user.css (--t-*, --s-*).
+  # Metro system (~/Sandbox/metro/METRO.md). One theme that follows the OS: assets/user.css sets every colour and
+  # switches it under prefers-color-scheme. The picker is off, so Glance also ignores an old "theme" cookie.
+  disable-picker: true
   light: true
-  # Yellow here only so Glance writes <meta name="theme-color" content="#ffdc00"> into the HTML (Safari tints its bar
-  # from it). user.css sets --bgh/--bgs/--bgl back to the real page colour (white) on :root.
+  # Yellow here only so Glance writes <meta name="theme-color" content="#ffdc00"> into the HTML (the browser bar).
   background-color: 51.8 100 50
-  contrast-multiplier: 1.0
-  primary-color: 219 100 18       # navy #00205B
-  positive-color: 219 100 18      # no green in Metro: "ok" uses the accent
-  negative-color: 348 88 39       # red #BA0C2F, signal only
-
-  disable-picker: false
-  presets:
-    metro-night:
-      # charcoal page #0B0E14; navy and yellow tiles stay, light and white tiles turn charcoal (user.css)
-      background-color: 51.8 100 50   # theme-color meta; user.css sets the real page #0B0E14
-      contrast-multiplier: 1.0
-      primary-color: 52 100 50    # yellow #FFDC00
-      positive-color: 52 100 50
-      negative-color: 352 100 77  # light red #FF8A9B (contrast on navy)
   custom-css-file: /assets/user.css
 
 
