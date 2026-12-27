@@ -11,36 +11,28 @@
       # nodeId -> MagicDNS name, written by ~/Sandbox/feeds/collectors/tailscale_names.sh (shared devices have no name in the API)
       url: http://localhost:3080/assets/tailscale/names.json
   # Own devices first (pass 0), then devices shared into the tailnet (pass 1).
-  # Dots: primary = update available, red = offline. Hover shows the IP. Styles: .*-tailscale in assets/user.css.
+  # The state is in words beside the name (red = offline); the IP is in the line below, so it also shows on phones.
   template: |
     {{ $names := .Subrequest "names" }}
     <ul class="list list-gap-10 collapsible-container" data-collapse-after="3">
       {{ range $pass := 2 }}{{ range $.JSON.Array "devices" }}{{ if eq (.Bool "isExternal") (eq $pass 1) }}
       <li>
-        <div class="flex items-center gap-10">
-          <div class="device-name-container-tailscale grow">
-            <span class="size-h4 block text-truncate color-primary">
-              {{ if .String "name" }}{{ findMatch "^([^.]+)" (.String "name") }}{{ else }}{{ with $names.JSON.String (.String "nodeId") }}{{ . }}{{ else }}{{ .String "hostname" }}{{ end }}{{ end }}
-            </span>
-            <div class="indicators-container-tailscale">
-              {{ if .Bool "updateAvailable" }}
-              <span class="update-indicator-tailscale" data-popover-type="text" data-popover-text="Update Available"></span>
-              {{ end }}
-              {{ if not (.Bool "connectedToControl") }}
-              {{ $lastSeen := (.String "lastSeen" | parseTime "rfc3339").In now.Location }}
-              <span class="offline-indicator-tailscale" data-popover-type="text"
-                data-popover-text="Offline - Last seen {{ $lastSeen.Format " Jan 2 3:04pm" }}"></span>
-              {{ end }}
-            </div>
-          </div>
+        <div class="flex justify-between items-center gap-10">
+          <span class="size-h4 text-truncate color-primary">
+            {{ if .String "name" }}{{ findMatch "^([^.]+)" (.String "name") }}{{ else }}{{ with $names.JSON.String (.String "nodeId") }}{{ . }}{{ else }}{{ .String "hostname" }}{{ end }}{{ end }}
+          </span>
+          {{ if not (.Bool "connectedToControl") }}
+          <span class="shrink-0 size-h6 color-negative">offline for <span {{ .String "lastSeen" | parseTime "rfc3339" | toRelativeTime }}></span></span>
+          {{ else if .Bool "updateAvailable" }}
+          <span class="shrink-0 size-h6">update available</span>
+          {{ end }}
         </div>
-        <div class="device-info-container-tailscale">
-          <ul class="list-horizontal-text device-info-tailscale">
-            <li>{{ .String "os" }}</li>
-            <li>{{ if .Bool "isExternal" }}shared{{ else }}{{ .String "user" }}{{ end }}</li>
-          </ul>
-          <div class="device-ip-tailscale">{{ .String "addresses.0" }}</div>
-        </div>
+        <ul class="list-horizontal-text size-h6">
+          <li>{{ .String "os" }}</li>
+          <li>{{ .String "addresses.0" }}</li>
+        </ul>
+        <div class="size-h6 text-truncate">{{ if .Bool "isExternal" }}shared{{ else }}{{ .String "user" }}{{ end }}</div>
       </li>
       {{ end }}{{ end }}{{ end }}
+      {{ if eq (len (.JSON.Array "devices")) 0 }}<li>No devices in the answer.</li>{{ end }}
     </ul>

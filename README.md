@@ -57,8 +57,10 @@ The look follows the Metro design system. `assets/user.css` holds all of it.
 | Tiles | Every widget is a flat colour tile: navy, yellow, light or white. Tiles touch, with no gaps, rounding or shadows. |
 | Colour | No tile touches two or more tiles of its own colour. Red shows only the current page, errors and failures. |
 | Type | [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) Next for text and Mono for numbers. The fonts are self-hosted variable files. Text is 16 px, small text is 14 px or more, and titles use weight 700 at most (Calm type). |
-| Controls | The search field, Show more and the cron job toggle are raised: 4 px corners and a hard shadow 4 px below and to the left. Buttons have a page colour fill and a navy border. A pressed control moves into its shadow. Controls are 40 px high or more (44 px on touch screens). |
+| Controls | Show more, the cron job toggle and the MLB games toggle are raised: 4 px corners and a hard shadow 4 px below and to the left. Buttons have a page colour fill and a navy border. A pressed control moves into its shadow. Controls are 40 px high or more (44 px on touch screens). |
 | Schemes | The page follows the light or dark setting of the operating system. There is no switch, and the theme picker is off. |
+| States | A thing that is off, old or not available is grey and says so in words. It is never see-through. |
+| Charts | Each chart has its main finding in words. No key value shows only on hover. |
 | Phones | Arrow buttons step through tabs and columns, because a sideways swipe means back in mobile Safari. |
 
 To give a widget a colour, set `css-class: tile-navy`, `tile-yellow`, `tile-light` or `tile-white` in its YAML.

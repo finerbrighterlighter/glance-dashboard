@@ -147,6 +147,62 @@ document:
       bar.append(next);
       sync();
     });
+    // Names, states and keyboard for parts that Glance leaves bare: the search field gets the tile title as its name,
+    // Show more says how many rows it opens and if it is open, Left/Right walk the tabs, the phone bar's marks get
+    // names, and a skip link jumps past the menu. Each part does nothing if Glance renames its class.
+    document.addEventListener("DOMContentLoaded", () => {
+      const main = document.getElementById("page");
+      if (main) {
+        const skip = document.createElement("a");
+        skip.className = "skip-link"; skip.href = "#page"; skip.textContent = "Skip to the tiles";
+        main.tabIndex = -1; main.style.outline = "none";
+        document.body.prepend(skip);
+      }
+      const up = document.querySelector('.mobile-navigation-icons a[href="#top"]');
+      if (up) up.setAttribute("aria-label", "Back to top");
+      const box = document.querySelector(".mobile-navigation-page-links-input");
+      if (box) {
+        const menu = box.closest("label");
+        menu.tabIndex = 0; menu.setAttribute("role", "button"); menu.setAttribute("aria-label", "Pages and log out");
+        const state = () => menu.setAttribute("aria-expanded", String(box.checked));
+        box.addEventListener("change", state);
+        menu.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); box.click(); } });
+        state();
+      }
+      const name = (root) => {
+        root.querySelectorAll(".widget-type-search").forEach((w) => {
+          const input = w.querySelector(".search-input"), title = w.querySelector("h2");
+          if (input && title) input.setAttribute("aria-label", title.textContent.trim());
+        });
+        root.querySelectorAll(".expand-toggle-button:not([aria-expanded])").forEach((b) => {
+          const list = b.previousElementSibling;
+          const more = document.createElement("span");
+          more.textContent = "(" + list.querySelectorAll(":scope > .collapsible-item").length + ")";
+          const state = () => {
+            const open = b.classList.contains("container-expanded");
+            b.setAttribute("aria-expanded", String(open)); more.hidden = open;
+          };
+          b.firstChild.after(" ", more);
+          b.addEventListener("click", state);
+          setTimeout(() => { more.textContent = "(" + list.querySelectorAll(":scope > .collapsible-item").length + ")"; }, 0);
+          state();
+        });
+        root.querySelectorAll('.widget-group-header [role="tab"]').forEach((t) => { t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1; });
+      };
+      document.addEventListener("keydown", (e) => {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        const tab = step && e.target.closest && e.target.closest('.widget-group-header [role="tab"]');
+        if (!tab) return;
+        const tabs = Array.from(tab.parentElement.querySelectorAll('[role="tab"]'));
+        const next = tabs[tabs.indexOf(tab) + step];
+        if (next) { e.preventDefault(); next.click(); next.focus(); }
+      });
+      document.addEventListener("click", (e) => {
+        const head = e.target.closest && e.target.closest(".widget-group-header");
+        if (head) setTimeout(() => name(head), 0);
+      });
+      new MutationObserver(() => name(document)).observe(document.body, { childList: true, subtree: true });
+    });
     // Phones: after this page has loaded, request the other pages' content one by one in the background
     // (/api/pages/<slug>/content/, the URL Glance's page.js uses). That refreshes their widget caches on the server,
     // so switching pages renders from cache (tens of ms instead of up to ~5 s for an expired cache). Skipped when

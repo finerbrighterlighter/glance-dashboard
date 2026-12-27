@@ -43,7 +43,7 @@
           <li>
             <div class="size-h4">
               <span class="{{ if eq (.String "status") "running" }}color-positive{{ else }}color-negative{{ end }}">●</span>
-              <a class="color-highlight text-truncate" href="{{ $link }}" target="_blank" rel="noreferrer">{{ .String "name" }}</a>
+              <a class="color-highlight text-truncate" href="{{ $link }}" target="_blank" rel="noreferrer">{{ .String "name" }}</a>{{ if ne (.String "status") "running" }} <span class="size-h6 color-negative">{{ .String "status" }}</span>{{ end }}
             </div>
             <div class="wud-info">
               <div class="wud-col"><div class="wud-label">Watcher</div><div class="wud-value">{{ .String "watcher" }}</div></div>
@@ -54,7 +54,9 @@
             </div>
           </li>
           {{ end }}{{ end }}
-          {{ if eq $updates 0 }}
+          {{ if eq (len $containers) 0 }}
+          <li>No containers in the answer.</li>
+          {{ else if eq $updates 0 }}
           <li class="flex items-center justify-center"><span class="color-positive size-h4">All containers are up to date!</span></li>
           {{ end }}
         </ul>

@@ -35,7 +35,5 @@
         </div>
       </div>
     {{ else }}
-      <div style="text-align: center; color: var(--color-negative);">
-        Error: {{ .Response.StatusCode }} - {{ .Response.Status }}
-      </div>
+      <p class="color-negative">NextDNS did not give its numbers (HTTP {{ .Response.StatusCode }}). The next try is in 1 hour.</p>
     {{ end }}

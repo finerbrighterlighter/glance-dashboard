@@ -128,7 +128,7 @@ Fonts: Atkinson Hyperlegible Next for text and Atkinson Hyperlegible Mono for nu
 | Tile variables | `--t-*` per tile class in `user.css`, mapped onto Glance's `--color-*` variables |
 
 Widget-specific styles are
-prefixed `.usage-*`, `.aurora-*`, `.yt-*`, `.wud-*`, `.cronwatch-*`, `*-tailscale`. Nav logo: the duck from htunteza.com.
+prefixed `.usage-*`, `.aurora-*`, `.yt-*`, `.wud-*`, `.cronwatch-*`. Nav logo: the duck from htunteza.com.
 Log out (Cloudflare Access logout, all *.htunteza.com apps): `branding.custom-footer` holds the link; a `document.head`
 script in `glance.yml` copies it to the header's right end (desktop) and a row under the page links in the mobile menu, then hides the footer.
 Glance v0.8.7: some functions in the upstream docs (e.g. `FloatOr`, `toUpper`) are not in this release.
@@ -137,6 +137,10 @@ title, and a sideways swipe means back/forward in mobile Safari). The script in 
 next `[role="tab"]`, so Glance's own tab logic runs. It depends on the class `widget-group-header` and the ARIA roles
 `tablist`/`tab` with `aria-selected`. After a Glance update, check once on a phone: if Glance renamed those, the
 buttons do not appear and tapping still works. Styles: `.tab-arrow` in `assets/user.css`.
+
+The same script gives names and states to parts that Glance leaves without them: the search field, the count and the
+open state of Show more (`.expand-toggle-button`), the keys of the tab bars, the marks of the phone bar, and the skip
+link. After a Glance update, check that "Show more" still has its number.
 Phones also get ‹ › at the two ends of Glance's bottom bar. They walk one strip: this page's columns, then the
 next/previous page (order of the page list). Forward lands on the next page's first column, back on the previous
 page's last column (handoff in `sessionStorage`, key `glanceColumn`). Greyed out only at the very start (Home, first

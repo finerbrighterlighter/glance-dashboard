@@ -31,6 +31,8 @@
             </ul>
           </div>
         </div>
+        {{ else }}
+        <p>No new videos.</p>
         {{ end }}
       </div>
     </div>

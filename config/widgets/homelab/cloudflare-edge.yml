@@ -40,6 +40,8 @@
             <span class="text-truncate grow" title="{{ .String "host" }}{{ .String "path" }}">{{ .String "path" }}</span>
             <span class="shrink-0 size-h6">{{ .String "source" }}</span>
           </li>
+          {{ else }}
+          <li>none</li>
           {{ end }}
         </ul>
       </div>

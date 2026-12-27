@@ -3,6 +3,7 @@
   show-mobile-header: false
   head-widgets:
     - type: search
+      title: Search the wiki
       css-class: tile-navy
       search-engine: https://wiki.htunteza.com/search?q={QUERY}
       new-tab: true
