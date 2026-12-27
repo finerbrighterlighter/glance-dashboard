@@ -400,15 +400,14 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 }
 
 /* ---------- Raised controls ----------
-   A control is a thing the user selects or types into: the search field, Show more, the cron "ok jobs" toggle,
+   A control is a thing the user presses: Show more, the cron "ok jobs" toggle,
    the MLB "Show all games" toggle.
    It has 4 px corners and a hard shadow with no blur, 4 px down-left (--raised, set per tile). Buttons have a page
    colour fill and a title colour border. On or pressed, they move into the shadow. 40 px high, 44 px on touch.
    Not controls, so flat: tiles, page links in the top bar, group tabs, bookmarks, and the ‹ › arrows
    (they belong to the tab bar and the phone bottom bar, which are navigation).
    The shadows need !important: the flat rule above sets "box-shadow:none !important" on every element. */
-.search{border:2px solid var(--t-fg);border-radius:var(--r-ctl);background:var(--t-bg);padding-inline:1.2rem;
-  box-shadow:calc(-1 * var(--raised-d)) var(--raised-d) 0 var(--raised) !important}
+.search{border:2px solid var(--t-fg);border-radius:var(--r-ctl);background:var(--t-bg);padding-inline:1.2rem}  /* a field has no shadow: a shadow means "press" (METRO.md 2026-12-27) */
 .search:focus-within{outline:3px solid var(--t-ring);outline-offset:2px}
 .search-input{height:4.8rem}
 .search kbd{border-radius:var(--r-ctl)}
