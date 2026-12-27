@@ -5,6 +5,7 @@
   url: https://api.waqi.info/feed/geo:${WAQI_LAT};${WAQI_LON}/?token=${WAQI_TOKEN}
   template: |
     {{ $aqi := .JSON.Int "data.aqi" }}
+    {{/* The service can stamp a reading with the end of the hour, so the time can be ahead of the clock. */}}
     {{ $updated := .JSON.String "data.time.iso" | parseTime "rfc3339" }}
     {{ $humidity := .JSON.String "data.iaqi.h.v" }}
     {{ $ozone := .JSON.String "data.iaqi.o3.v" }}
@@ -55,6 +56,6 @@
 
       </div>
 
-      <div class="size-h6" style="margin-top: 10px;">Station reading from {{ $updated.Format "15:04" }}, <span {{ $updated | toRelativeTime }}></span> ago</div>
+      <div class="size-h6" style="margin-top: 10px;">Station reading for {{ $updated.Format "15:04" }}{{ if $updated.Before now }}, <span {{ $updated | toRelativeTime }}></span> ago{{ end }}</div>
     </div>
     {{ end }}
