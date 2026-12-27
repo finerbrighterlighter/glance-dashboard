@@ -30,22 +30,24 @@ The "Works when" column names the tile title that the page shows. Data files com
 | F04 | Flat Metro tiles in navy, yellow, light and white, with self-hosted fonts | every widget (`css-class: tile-*`) | No rounding, gaps or shadows on tiles. Text uses Atkinson Hyperlegible. | `assets/user.css`, `assets/fonts/` |
 | F05 | Log out ends the Access session and then the Pocket ID session | header (desktop), mobile menu | A click goes to the Access logout, then to the Pocket ID sign-out page. | `config/glance.yml` (`custom-footer`, `document.head`) |
 | F06 | Phone: ‹ › buttons in the bottom bar step through columns, then pages | phone bottom bar | The next column shows. At the last column, the next page opens on its first column. | `config/glance.yml` (`document.head`) |
-| F07 | Touch screen: ‹ › buttons beside the tabs of each group tile | every group tile with two or more tabs | A tap shows the next or previous tab. | `config/glance.yml` (`document.head`) |
+| F07 | Touch screen: ‹ › buttons beside the tabs of each group tile | every group tile with two or more tabs | A tap shows the next or previous tab. With a mouse there are no buttons: the tabs wrap to a second line, so all names show. | `config/glance.yml` (`document.head`) |
 | F08 | Phone: other pages load in the background, so a page switch is fast | after page load, on touch screens | The next page shows its tiles at once. | `config/glance.yml` (`document.head`) |
+| F52 | Show more says how many rows it opens | every list with "Show more" | "Show more (7)" shows. After a click, "Show less" shows. | `config/glance.yml` (`document.head`) |
+| F53 | Keyboard use: skip link, tabs with the Left and Right keys, page menu with Enter | every page | The first Tab key press shows "Skip to the tiles". | `config/glance.yml` (`document.head`), `assets/user.css` |
 
 ### Home page (`/home`)
 
 | ID | Feature (user words) | Where | Works when | Code |
 |---|---|---|---|---|
-| F09 | Search box that searches the wiki, with shortcuts (`!yt`, `!gh`, `!rd`, `!g`, `!so`, `!chat`, `!chattemp`, `!cl`, `!cc`, `!oc`) | top strip | Enter opens the wiki search, or the site of the shortcut, in a new tab. | `config/home.yml` |
-| F10 | AI usage limits per provider | "AI usage" | Bars show. The title opens the usage dashboard. | `config/widgets/home/ai-usage.yml` (feeds `usage/now.json`) |
+| F09 | Search box that searches the wiki, with shortcuts (`!yt`, `!gh`, `!rd`, `!g`, `!so`, `!chat`, `!chattemp`, `!cl`, `!cc`, `!oc`) | top strip | The title "Search the wiki" shows above the field. Enter opens the wiki search, or the site of the shortcut, in a new tab. | `config/home.yml` |
+| F10 | AI usage limits per provider | "AI usage" | Bars show. The mark on a bar shows how much of the time window is gone. "old" beside a name means that its numbers are old. The title opens the usage dashboard. | `config/widgets/home/ai-usage.yml` (feeds `usage/now.json`) |
 | F11 | Links to my academic profiles | "Academic Presence" | Google Scholar, ORCID, Scopus and PubMed links show. | `config/home.yml` |
 | F12 | Links to my work sites | "Professional/Work" | Portfolio, GitHub, RAMA-CEB and Data Warehouse links show. | `config/home.yml` |
-| F13 | Research impact of my works | "Research impact · OpenAlex" | Counts show. The title opens `htunteza.com/cited-by`. | `config/widgets/home/research-impact.yml` (feeds `openalex/impact.json`) |
+| F13 | Research impact of my works | "Research impact · OpenAlex" | Counts and the year with the most citations show. The title opens `htunteza.com/cited-by`. | `config/widgets/home/research-impact.yml` (feeds `openalex/impact.json`) |
 | F14 | New papers in my field and my own papers, one tab each | "Research" group: medRxiv · Epi, arXiv · stat.ME, arXiv · stat.AP + q-bio.PE, My papers | Each tab shows a paper list. | `config/home.yml` (built-in `rss`) |
 | F15 | Clocks for Pyinmana, Tokyo and Trondheim | "Clock" | Three times show. | `config/home.yml` |
 | F16 | Weather in Bangkok | "Weather" | Today and the next hours show. | `config/home.yml` (built-in `weather`) |
-| F17 | Air quality where I live | "Air Quality" | AQI and band show. | `config/widgets/home/air-quality.yml` (WAQI, direct) |
+| F17 | Air quality where I live | "Air Quality" | AQI, band and the age of the reading show. Without a reading, the tile says so. | `config/widgets/home/air-quality.yml` (WAQI, direct) |
 | F18 | Recent wiki edits | "Wiki · recent" | A list of pages shows. The title opens the wiki recent view. | `config/widgets/home/wiki-recent.yml` (oslo wiki `:3003/static/recent.json`) |
 
 ### Homelab page (`/homelab`)
@@ -56,7 +58,7 @@ The "Works when" column names the tile title that the page shows. Data files com
 | F20 | VPS account: status, bandwidth, billing, snapshots | "HostHatch · oslo" | The server state shows. | `config/widgets/homelab/hosthatch.yml` (feeds `hosthatch/oslo.json`) |
 | F21 | Calendar relay pull state per account | "Calendar relay" | Each account shows its last pull. | `config/widgets/homelab/calendar-relay.yml` (feeds `calendar_relay/status.json`) |
 | F22 | DNS queries and block rate | "NextDNS Analytics" | Queries, blocked and block rate show. | `config/widgets/homelab/nextdns.yml` (NextDNS API, direct) |
-| F23 | My Tailscale devices and if they are online | "Tailscale Devices" | A device list with names shows. | `config/widgets/homelab/tailscale.yml` (Tailscale API + feeds `tailscale/names.json`) |
+| F23 | My Tailscale devices and if they are online | "Tailscale Devices" | A device list with names and IP addresses shows. "offline for …" or "update available" shows beside a name. | `config/widgets/homelab/tailscale.yml` (Tailscale API + feeds `tailscale/names.json`) |
 | F24 | Cloudflare tunnel state and its routes | "Tunnel · oslo-vps" tab | Tunnel status and routes show. | `config/widgets/homelab/cloudflare-tunnel.yml` (Cloudflare API, direct) |
 | F25 | Who signed in through Cloudflare Access | "Access" tab | The last sign-ins show. A Pocket ID alert shows as a red line. | `config/widgets/homelab/cloudflare-access.yml` (Cloudflare API + feeds `pocketid/stats.json`) |
 | F26 | Pocket ID sign-ins and alerts | "Pocket ID" tab | Events show. The title opens the Pocket ID audit log. | `config/widgets/homelab/pocket-id.yml` (feeds `pocketid/stats.json`) |
@@ -68,7 +70,7 @@ The "Works when" column names the tile title that the page shows. Data files com
 | F32 | Are the public htunteza.com hosts up | "Services · edge" tab | Each host shows a green status. | `config/widgets/homelab/services-edge.yml` (built-in `monitor`) |
 | F33 | The site now feed and its age | "Now feed" tab | Feed fields and their age show. The title opens `now.htunteza.com/now.json`. | `config/widgets/homelab/now-feed.yml` (oslo `:8100/now.json`) |
 | F34 | Edge traffic of htunteza.com | "Edge · htunteza.com" tab | Visits, cache, bandwidth, blocked and status codes show. | `config/widgets/homelab/cloudflare-edge.yml` (feeds `cloudflare/edge.json`) |
-| F35 | Site visitors | "Visitors · htunteza.com" tab | Visitor counts, top pages and referrers show. | `config/widgets/homelab/goatcounter.yml` (feeds `goatcounter/stats.json`) |
+| F35 | Site visitors | "Visitors · htunteza.com" tab | Visitor counts, the busiest day, top pages and referrers show. | `config/widgets/homelab/goatcounter.yml` (feeds `goatcounter/stats.json`) |
 | F36 | Container updates on fibrilinux and oslo | "WUD · fibrilinux", "WUD · oslo" tabs | A list of containers with update state shows. | `config/widgets/homelab/wud.yml` (What's Up Docker API) |
 | F37 | New releases of the apps I follow | "Releases" | A release list shows. | `config/homelab.yml` (built-in `releases`) |
 
@@ -76,8 +78,8 @@ The "Works when" column names the tile title that the page shows. Data files com
 
 | ID | Feature (user words) | Where | Works when | Code |
 |---|---|---|---|---|
-| F38 | Today's MLB games and scores | "Baseball" group, "MLB Today" | Games or "no games" show. | `config/widgets/fun/mlb-today.yml` (MLB API, direct) |
-| F39 | The next F1 race | "F1" group, "Next Race" tab | Race name and time show. | `config/widgets/fun/f1-next-race.yml` (feeds `f1/next.json`) |
+| F38 | Today's MLB games and scores | "Baseball" group, "MLB Today" | Games or "no games" show. "Show all … games" opens the rest when there are more than 6. | `config/widgets/fun/mlb-today.yml` (MLB API, direct) |
+| F39 | The next F1 race | "F1" group, "Next Race" tab | Race name and the date and time of each session show. | `config/widgets/fun/f1-next-race.yml` (feeds `f1/next.json`) |
 | F40 | F1 driver standings | "F1" group, "Drivers" tab | The table shows. | `config/fun.yml` (feeds `f1/drivers.json`) |
 | F41 | F1 team standings | "F1" group, "Teams" tab | The table shows. | `config/fun.yml` (feeds `f1/constructors.json`) |
 | F42 | New YouTube uploads from my channels, with a caption badge | "Watch" | Videos show. | `config/widgets/fun/watch.yml` (feeds `youtube/videos.json`) |
@@ -94,7 +96,7 @@ The "Works when" column names the tile title that the page shows. Data files com
 | F48 | NOK exchange rates to THB, MMK, JPY, USD and EUR | "NOK rate" | Five rates and the update time show. | `config/norway.yml` (open.er-api.com, direct) |
 | F49 | NRK news, one tab per feed | "NRK" group: Trøndelag, Toppsaker, Norge, Urix | Each tab shows a news list. | `config/norway.yml` (built-in `rss`) |
 | F50 | Trondheim weather | "Trondheim" | Today and the next hours show. | `config/norway.yml` (built-in `weather`) |
-| F51 | Aurora outlook for my current place, and the site duck verdict | "Aurora" | Verdict, Kp and clouds show. | `config/widgets/norway/aurora.yml` (feeds `aurora/aurora.json`, site `now.json`) |
+| F51 | Aurora outlook for my current place, and the site duck verdict | "Aurora" | Verdict, Kp and clouds show. "What the numbers mean" opens the explanation. | `config/widgets/norway/aurora.yml` (feeds `aurora/aurora.json`, site `now.json`) |
 
 ## Status on 2026-12-19
 
