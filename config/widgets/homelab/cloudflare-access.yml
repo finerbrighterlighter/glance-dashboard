@@ -16,7 +16,7 @@
       <p class="color-negative size-h6 margin-bottom-10">Pocket ID: {{ $pid.JSON.Int "alert_count" }} event(s) to check, 7 days → Pocket ID tab</p>
     {{ end }}
     {{ if not (.JSON.Bool "success") }}
-      <p class="color-negative">Cloudflare API error {{ .Response.StatusCode }}</p>
+      <p class="color-negative">Cloudflare did not give the log (HTTP {{ .Response.StatusCode }}). The next try is in 5 minutes.</p>
     {{ else }}
       <ul class="list list-gap-10 collapsible-container" data-collapse-after="5">
         {{ range .JSON.Array "result" }}

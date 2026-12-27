@@ -4,19 +4,22 @@
   cache: 10m
   url: https://api.waqi.info/feed/geo:${WAQI_LAT};${WAQI_LON}/?token=${WAQI_TOKEN}
   template: |
-    {{ $aqi := printf "%03s" (.JSON.String "data.aqi") }}
-    {{ $aqiraw := .JSON.String "data.aqi" }}
-    {{ $updated := .JSON.String "data.time.iso" }}
+    {{ $aqi := .JSON.Int "data.aqi" }}
+    {{ $updated := .JSON.String "data.time.iso" | parseTime "rfc3339" }}
     {{ $humidity := .JSON.String "data.iaqi.h.v" }}
     {{ $ozone := .JSON.String "data.iaqi.o3.v" }}
     {{ $pm25 := .JSON.String "data.iaqi.pm25.v" }}
     {{ $pressure := .JSON.String "data.iaqi.p.v" }}
 
+    {{/* The station sends "-" while it has no value; that is not good air. */}}
+    {{ if eq $aqi 0 }}
+    <p>The station has no reading now.</p>
+    {{ else }}
     <div class="flex justify-between">
       <div class="size-h5">
-        {{ if le $aqi "050" }}
+        {{ if le $aqi 50 }}
           <div class="color-positive">Good air quality</div>
-        {{ else if le $aqi "100" }}
+        {{ else if le $aqi 100 }}
           <div class="color-primary">Moderate air quality</div>
         {{ else }}
           <div class="color-negative">Bad air quality</div>
@@ -24,33 +27,34 @@
       </div>
     </div>
 
-    <div class="color-highlight size-h2">AQI: {{ $aqiraw }}</div>
+    <div class="color-highlight size-h2">AQI: {{ $aqi }}</div>
     <div style="border-bottom: 1px solid; margin-block: 10px;"></div>
 
     <div class="margin-block-2">
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
 
         <div>
-          <div class="size-h3 color-highlight">{{ $humidity }}%</div>
+          <div class="size-h3 color-highlight">{{ if $humidity }}{{ $humidity }}%{{ else }}no value{{ end }}</div>
           <div class="size-h6">Humidity</div>
         </div>
 
         <div>
-          <div class="size-h3 color-highlight">{{ $ozone }} μg/m³</div>
+          <div class="size-h3 color-highlight">{{ if $ozone }}{{ $ozone }} μg/m³{{ else }}no value{{ end }}</div>
           <div class="size-h6">Ozone</div>
         </div>
 
         <div>
-          <div class="size-h3 color-highlight">{{ $pm25 }} μg/m³</div>
+          <div class="size-h3 color-highlight">{{ if $pm25 }}{{ $pm25 }} μg/m³{{ else }}no value{{ end }}</div>
           <div class="size-h6">PM2.5</div>
         </div>
 
         <div>
-          <div class="size-h3 color-highlight">{{ $pressure }} hPa</div>
+          <div class="size-h3 color-highlight">{{ if $pressure }}{{ $pressure }} hPa{{ else }}no value{{ end }}</div>
           <div class="size-h6">Pressure</div>
         </div>
 
       </div>
 
-      <div class="size-h6" style="margin-top: 10px;">Last Updated at {{ slice $updated 11 16 }}</div>
+      <div class="size-h6" style="margin-top: 10px;">Station reading from {{ $updated.Format "15:04" }}, <span {{ $updated | toRelativeTime }}></span> ago</div>
     </div>
+    {{ end }}

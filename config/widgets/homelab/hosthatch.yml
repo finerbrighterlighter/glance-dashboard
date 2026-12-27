@@ -24,11 +24,11 @@
         <span class="{{ if .JSON.Bool "bw_warn" }}color-negative{{ else }}color-highlight{{ end }}">{{ .JSON.Int "bw_used" }} / {{ .JSON.Int "bw_total" }} GB</span>
       </div>
       {{/* Same bar as the AI usage widget (.meter in assets/user.css); the tick is the month's progress. */}}
-      <div class="meter" style="margin-top: 4px" title="{{ .JSON.Float "bw_pct" }}% of this month's traffic used, {{ .JSON.Float "bw_month_pct" }}% of the month gone">
+      <div class="meter" style="margin-top: 4px" role="img" aria-label="{{ .JSON.Float "bw_pct" }}% of this month's traffic used, {{ .JSON.Float "bw_month_pct" }}% of the month gone">
         <span class="meter-fill {{ if .JSON.Bool "bw_warn" }}hi{{ end }}" style="width: {{ .JSON.Float "bw_width" }}%"></span>
         <span class="meter-tick" style="left: {{ .JSON.Float "bw_month_pct" }}%"></span>
       </div>
-      <div class="size-h6 color-subdue text-right" style="margin-top: 4px">in + out counted · resets {{ .JSON.String "bw_reset" }} ({{ .JSON.Int "bw_reset_in_days" }} d)</div>
+      <div class="size-h6 color-subdue text-right" style="margin-top: 4px">mark on the bar = today<br>in + out counted · resets {{ .JSON.String "bw_reset" }} ({{ .JSON.Int "bw_reset_in_days" }} d)</div>
     </div>
 
     <ul class="list list-gap-4 margin-top-10 size-h6">

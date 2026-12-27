@@ -152,8 +152,8 @@ html, body{background:var(--yellow)}
 .head-widgets{margin-bottom:0}
 .content-bounds{max-width:none}
 
-/* the search head widget needs no title: the input says what it is */
-.head-widgets .widget-type-search .widget-header{display:none}
+/* the search title is the visible label of the field (home.yml, joined to the input in glance.yml) */
+.head-widgets .widget-type-search .widget-header{font-size:1.6rem;margin-bottom:.8rem}
 /* short pages: the board fills the screen below the header, so no empty band shows under the tiles */
 @media (min-width: 1191px) {
   .page-columns{min-height:calc(100dvh - 56px)}
@@ -265,9 +265,11 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .usage-label{white-space:nowrap}
 .usage-label.idle,.usage-pct.idle{color:var(--color-text-subdue)}
 .usage-credit{grid-column:2/-1;text-align:right;font-variant-numeric:tabular-nums}
-.usage-grid .stale{opacity:.7}
+.usage-grid .stale{color:var(--color-text-subdue)}   /* old numbers: grey, and the word "old" beside the name */
+.usage-grid .stale .meter-fill{background:var(--color-text-subdue)}
+.usage-prov small{font:400 1.4rem var(--sans)}
 .usage-pct{text-align:right;font-variant-numeric:tabular-nums}
-.usage-pct.hi{color:var(--color-negative)}
+.usage-pct.hi{color:var(--color-negative);font-weight:700}
 
 /* ---------- Aurora widget (norway.yml) ---------- */
 .aurora{display:flex;flex-direction:column;gap:.45rem}
@@ -287,7 +289,9 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .aurora-t{position:absolute;bottom:-1.4rem;font:400 1.2rem var(--mono);color:var(--color-text-subdue)}
 .aurora-foot{font:400 1.4rem/1.45 var(--sans);color:var(--color-text-subdue);margin-top:.6rem;padding-top:.6rem;
   border-top:1px solid var(--color-separator)}
-.aurora-foot b{font-weight:700;color:var(--color-text-base)}
+.aurora-foot b, .aurora-help b{font-weight:700;color:var(--color-text-base)}
+.aurora-help summary{font-weight:700;color:var(--color-text-highlight);text-decoration:underline;text-underline-offset:3px;padding-block:.8rem;cursor:pointer}
+.aurora-help p{font-size:1.4rem;margin-bottom:.8rem}
 
 /* ---------- Research feeds (home.yml): no thumbnail column, keep the abstract snippet ---------- */
 .research .rss-detailed-thumbnail{display:none}
@@ -298,25 +302,14 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .research .list-horizontal-text,.research .list-horizontal-text a{font-size:var(--font-size-h6);color:var(--color-text-subdue)}
 .research .rss-detailed-description{font-size:var(--font-size-h6);color:var(--color-text-subdue)}
 
-/* ---------- Tailscale devices (widgets/homelab/tailscale.yml): hover swaps OS/user for the IP ---------- */
-.device-name-container-tailscale{display:flex;align-items:center;gap:8px}
-.indicators-container-tailscale{display:flex;align-items:center;gap:4px}
-.update-indicator-tailscale,.offline-indicator-tailscale{width:8px;height:8px;border-radius:50%;display:inline-block;
-  margin-left:4px;vertical-align:middle;background-color:var(--color-primary)}
-.offline-indicator-tailscale{background-color:var(--color-negative)}
-.device-info-container-tailscale{position:relative;overflow:hidden;height:1.5em}
-.device-info-tailscale{display:flex;transition:transform .2s ease,opacity .2s ease}
-.device-ip-tailscale{position:absolute;top:0;left:0;transform:translateY(-100%);opacity:0;transition:transform .2s ease,opacity .2s ease}
-.device-info-container-tailscale:hover .device-info-tailscale{transform:translateY(100%);opacity:0}
-.device-info-container-tailscale:hover .device-ip-tailscale{transform:translateY(0);opacity:1}
-
-/* the "n/a" cells of a server that is off: readable, but still dim (Glance uses .5) */
-.server-stat-unavailable{opacity:.7}
+/* the "n/a" cells of a server that is off: grey, not see-through (Glance uses opacity .5) */
+.server-stat-unavailable{opacity:1}
+.server-stat-unavailable *{color:var(--color-text-subdue)}
 
 /* ---------- What's Up Docker (widgets/homelab/wud.yml) ---------- */
 .wud-info{display:flex;align-items:flex-start;justify-content:space-evenly;margin:1rem 0;width:100%}
 .wud-col{display:flex;flex-direction:column;align-items:center;min-width:4rem}
-.wud-label{font-size:1.4rem;opacity:.9;text-align:center}
+.wud-label{font-size:1.4rem;color:var(--color-text-subdue);text-align:center}
 .wud-value{font-size:1.6rem;margin-top:.25rem;text-align:center}
 .wud-count{font-size:1.6rem!important}
 .wud-sep{width:1px;height:3.5rem;margin:0 1rem;align-self:center;background:var(--color-separator)}
@@ -331,12 +324,14 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .gc-bar{flex:1;min-height:1px;background:var(--color-text-subdue);opacity:.55}
 .gc-bar:last-child{background:var(--color-primary);opacity:1}
 .gc-bar:hover{opacity:1}
+.chart-finding{font-size:1.8rem;line-height:1.3;margin-top:1.6rem}
 
 /* ---------- Research impact (widgets/home/research-impact.yml): KPIs + citations-per-year bars ---------- */
-.oa-kpis{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.5rem 2.5rem}
+.oa-kpis{display:flex;flex-wrap:wrap;align-items:flex-start;gap:1.5rem 2.5rem}
 .oa-kpis .size-h3{font-variant-numeric:tabular-nums lining-nums}
-.oa-new{font:700 1.4rem var(--sans);color:var(--color-positive);margin-left:.4rem;vertical-align:super}
-.oa-years{display:flex;gap:4px;height:44px;margin-left:auto;min-width:14rem;padding-bottom:1.3rem;
+.oa-new{font:700 1.4rem var(--sans);color:var(--color-positive);margin-left:.8rem}
+.oa-chart{margin-left:auto}   /* finding above the bars */
+.oa-years{display:flex;gap:4px;height:44px;margin-top:.4rem;min-width:14rem;padding-bottom:1.3rem;
   border-bottom:1px solid var(--color-separator);position:relative}
 .oa-year{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center}
 .oa-bar{width:70%;min-height:1px;background:var(--color-text-subdue);opacity:.55}
@@ -369,12 +364,14 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .widget-group-header.tab-arrows > [role="tablist"]::-webkit-scrollbar{display:none}
 .tab-arrow{flex:none;min-width:44px;min-height:44px;font-size:1.6rem;line-height:1;background:none;border:0;
   color:var(--color-primary);cursor:pointer}
-.tab-arrow:disabled{color:var(--color-text-subdue);opacity:.35;cursor:default}
+.tab-arrow:disabled{color:var(--color-text-subdue);cursor:default}
+/* a mouse has no ‹ › buttons: the tabs wrap, so no tab name is cut off */
+@media not (pointer: coarse) {.widget-group-header .widget-header{flex-wrap:wrap;row-gap:.6rem}}
 
 /* Phones: ‹ › at the two ends of the bottom bar walk columns, then pages (script in config/glance.yml). */
 .page-arrow{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
   font-size:1.6rem;line-height:1;color:var(--color-primary);background:none;border:0;cursor:pointer}
-.page-arrow:disabled{color:var(--color-text-subdue);opacity:.35;cursor:default}
+.page-arrow:disabled{color:var(--color-text-subdue);cursor:default}
 
 /* Same symbols on every device: iOS draws some of Glance's pseudo-element symbols as colour emoji (blue ↗ boxes).
    U+FE0E (variation selector 15) asks for the plain text glyph; font-variant-emoji backs it up where supported.
@@ -388,7 +385,8 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .mobile-navigation-icons > label:has(> .mobile-navigation-input[name="column"]){display:none}
 
 /* AI usage: "updated … ago" line of the cached copy (red when stale). */
-.usage-updated{margin-bottom:8px;color:var(--color-text-subdue)}
+.usage-updated{margin-bottom:8px}
+.usage-updated:not(.color-negative){color:var(--color-text-subdue)}
 
 /* Wiki · recent (Home): folder kicker above each page title, like the wiki reader's own kicker. */
 .wiki-kicker{font:700 1.4rem var(--sans);color:var(--color-primary)}
@@ -402,7 +400,8 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 }
 
 /* ---------- Raised controls ----------
-   A control is a thing the user selects or types into: the search field, Show more, the cron "ok jobs" toggle.
+   A control is a thing the user selects or types into: the search field, Show more, the cron "ok jobs" toggle,
+   the MLB "Show all games" toggle.
    It has 4 px corners and a hard shadow with no blur, 4 px down-left (--raised, set per tile). Buttons have a page
    colour fill and a title colour border. On or pressed, they move into the shadow. 40 px high, 44 px on touch.
    Not controls, so flat: tiles, page links in the top bar, group tabs, bookmarks, and the ‹ › arrows
@@ -413,21 +412,21 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
 .search:focus-within{outline:3px solid var(--t-ring);outline-offset:2px}
 .search-input{height:4.8rem}
 .search kbd{border-radius:var(--r-ctl)}
-.expand-toggle-button, .cronwatch-ok summary{
+.expand-toggle-button, .cronwatch-ok summary, .mlb-toggle{
   width:auto;min-height:40px;display:inline-flex;align-items:center;gap:.6rem;margin-top:1.2rem;padding:0 1.4rem;
   border:2px solid var(--title);border-radius:var(--r-ctl);background:var(--page);color:var(--title);
   box-shadow:calc(-1 * var(--raised-d)) var(--raised-d) 0 var(--raised) !important;
   margin-left:var(--raised-d)}   /* room for the shadow on the left */
-.expand-toggle-button:hover, .cronwatch-ok summary:hover{background:var(--quiet-2);color:var(--title)}
+.expand-toggle-button:hover, .cronwatch-ok summary:hover, .mlb-toggle:hover{cursor:pointer;background:var(--quiet-2);color:var(--title)}
 .cronwatch-ok summary .cronwatch-dot{background-color:currentColor}   /* the tile accent does not show on the button fill */
 .expand-toggle-button.container-expanded{width:auto}
 /* on, or pressed: the control moves into its shadow */
-.expand-toggle-button:active, .cronwatch-ok summary:active, .cronwatch-ok[open] > summary{
+.expand-toggle-button:active, .cronwatch-ok summary:active, .cronwatch-ok[open] > summary, .mlb-toggle:active, :checked ~ .mlb-toggle{
   transform:translate(calc(-1 * var(--raised-d)), var(--raised-d));box-shadow:none !important}
 
 /* ---------- Touch screens: 44 px touch areas ---------- */
 @media (pointer: coarse) {
-  .expand-toggle-button, .cronwatch-ok summary{min-height:44px}
+  .expand-toggle-button, .cronwatch-ok summary, .mlb-toggle, .aurora-help summary{min-height:44px}
   .widget-group-title{min-width:44px;min-height:44px}
   .mobile-navigation-page-links{padding-block:8px}
   .mobile-navigation-page-links .nav-item{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
@@ -439,4 +438,22 @@ img, .thumbnail, .bookmarks-icon-container, .card{border-radius:0}
   .monitor-site a::after, .widget-content .list > li > a::after{content:"";position:absolute;inset:0}
   .widget-header a, .thumbnail-parent a.size-h3{position:relative}
   .widget-header a::after, .thumbnail-parent a.size-h3::after{content:"";position:absolute;inset:-11px 0}
+}
+
+/* ---------- Keyboard: skip link (added by the script in config/glance.yml), shows on focus ---------- */
+.skip-link{position:absolute;left:var(--tile-pad);top:6px;z-index:30;padding:1rem 1.4rem;background:var(--page);color:var(--title);
+  border:2px solid var(--title);border-radius:var(--r-ctl);font-weight:700}
+.skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;border:0}
+
+/* ---------- Windows high contrast: fills and shadows vanish, so state and bars get system colours ---------- */
+@media (forced-colors: active) {
+  .meter-fill, .aurora-bar, .gc-bar, .oa-bar, .weather-bar, .progress-value, .cronwatch-dot, .mobile-navigation-pill{
+    forced-color-adjust:none;background:CanvasText !important;opacity:1}
+  .meter-fill.hi, .aurora-bar.hot, .cronwatch-fail, .gc-bar:last-child, .oa-year:last-child .oa-bar, .weather-column-current .weather-bar{
+    background:Highlight !important}
+  .nav-item:not(.nav-item-current), .widget-group-title:not(.widget-group-title-current){border-bottom-style:none}
+  .nav-item.nav-item-current, .widget-group-title-current{border-bottom-color:Highlight}
+  .tab-arrow:disabled, .page-arrow:disabled{color:GrayText}
+  :is(.page-column, .head-widgets) > .widget:not(.widget-type-split-column), .masonry-column > .widget{border-bottom:1px solid CanvasText}
+  .monitor-site-status-icon svg{forced-color-adjust:auto;fill:CanvasText}
 }

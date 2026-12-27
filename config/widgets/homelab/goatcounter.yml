@@ -11,9 +11,13 @@
       <div class="flex-1"><div class="size-h6">7 days</div><div class="size-h3 color-highlight">{{ .JSON.String "week" }}</div></div>
       <div class="flex-1"><div class="size-h6">30 days</div><div class="size-h3 color-highlight">{{ .JSON.String "month" }}</div></div>
     </div>
-    <div class="gc-spark" title="Visitors per day, last 30 days">
+    {{ $top := 0 }}{{ $topDay := "" }}{{ range .JSON.Array "spark" }}{{ if gt (.Int "count") $top }}{{ $top = .Int "count" }}{{ $topDay = .String "day" }}{{ end }}{{ end }}
+    {{ $day := $topDay | parseTime "dateonly" }}
+    <p class="chart-finding">{{ if $top }}Busiest day: {{ if gt $day.Unix 0 }}{{ $day | formatTime "2 January" }}{{ else }}{{ $topDay }}{{ end }}, with {{ $top }} visitor{{ if ne $top 1 }}s{{ end }}.{{ else }}No visitors in the last 30 days.{{ end }}</p>
+    <div class="gc-spark" role="img" aria-label="Visitors per day, last 30 days: {{ range $i, $d := .JSON.Array "spark" }}{{ if $i }}, {{ end }}{{ $d.Int "count" }}{{ end }}">
       {{ range .JSON.Array "spark" }}<span class="gc-bar" style="height: {{ .Int "pct" }}%" title="{{ .String "day" }}: {{ .Int "count" }}"></span>{{ end }}
     </div>
+    <div class="flex justify-between size-h6 color-subdue"><span>30 days ago</span><span>today</span></div>
     <div class="flex gap-20 margin-top-15" style="flex-wrap: wrap;">
       <div style="flex: 1 1 16rem; min-width: 0;">
         <div class="size-h6 color-subdue">Top pages · 7 days</div>

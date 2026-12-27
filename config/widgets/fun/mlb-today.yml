@@ -9,8 +9,8 @@
     {{ else }}
       {{ $games := (index $dates 0).Array "games" }}
       {{ $wid := printf "mlb-%d" now.UnixNano }}
-      <div id="{{ $wid }}" style="position:relative;padding-bottom:{{ if gt (len $games) 6 }}44px{{ else }}0px{{ end }};">
-        <input type="checkbox" id="{{ $wid }}-cb" class="visually-hidden" aria-label="Show all games"/>
+      <div id="{{ $wid }}">
+        {{ if gt (len $games) 6 }}<input type="checkbox" id="{{ $wid }}-cb" class="visually-hidden" aria-label="Show all {{ len $games }} games"/>{{ end }}
         <ul class="visible" style="list-style:none;padding:0;margin:0;">
           {{ $count := 0 }}
           {{ range $i, $g := $games }}
@@ -54,16 +54,13 @@
           {{ end }}
         </ul>
         {{ if gt (len $games) 6 }}
-          <label for="{{ $wid }}-cb" style="position:absolute;bottom:0px;right:0;cursor:pointer;color:var(--color-primary);min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;">
-            <span style="display:inline-block;transition:transform .2s;font-size:20px;">&#9662;</span>
-          </label>
+          <label for="{{ $wid }}-cb" class="mlb-toggle"><span class="more">Show all {{ len $games }} games</span><span class="less">Show 6 games</span></label>
         {{ end }}
         <style>
-          #{{ $wid }}-cb:not(:checked) ~ .all  { display:none!important }
           #{{ $wid }}-cb:checked   ~ .visible { display:none!important }
           #{{ $wid }}-cb:checked   ~ .all     { display:block!important }
-          #{{ $wid }}-cb:focus-visible ~ label { outline:3px solid var(--t-ring) }
-          #{{ $wid }}-cb:checked   ~ label span { transform:rotate(180deg)!important }
+          #{{ $wid }}-cb:focus-visible ~ label { outline:3px solid var(--t-ring);outline-offset:2px }
+          #{{ $wid }}-cb:not(:checked) ~ label .less, #{{ $wid }}-cb:checked ~ label .more { display:none }
         </style>
       </div>
     {{ end }}
@@ -121,7 +118,7 @@
               <span style="margin-left:auto;font-size:1em;font-weight:700;font-variant-numeric:tabular-nums;color:var(--color-text-highlight);">{{ $awaySc }}</span>
             {{ end }}
             {{ if and $live (eq $offTeamId $awayId) }}
-              <svg width="20" height="20" viewBox="0 0 24 24" style="margin-left:4px;flex-shrink:0;">
+              <svg role="img" aria-label="Runners: {{ if not (or $r1 $r2 $r3) }}none{{ end }}{{ if $r1 }} first{{ end }}{{ if $r2 }} second{{ end }}{{ if $r3 }} third{{ end }}" width="20" height="20" viewBox="0 0 24 24" style="margin-left:4px;flex-shrink:0;">
                 <rect x="6" y="6" width="12" height="12" fill="#808080" transform="rotate(45 12 12)"/>
                 {{ if $r1 }}<circle cx="17" cy="12" r="2.5" fill="white"/>{{ end }}
                 {{ if $r2 }}<circle cx="12" cy="7" r="2.5" fill="white"/>{{ end }}
@@ -154,7 +151,7 @@
         </span>
           <span style="display:flex;align-items:center;width:112px;justify-content:flex-end;white-space:nowrap;">
             {{ if and $live (eq $offTeamId $homeId) }}
-              <svg width="20" height="20" viewBox="0 0 24 24" style="margin-right:4px;flex-shrink:0;">
+              <svg role="img" aria-label="Runners: {{ if not (or $r1 $r2 $r3) }}none{{ end }}{{ if $r1 }} first{{ end }}{{ if $r2 }} second{{ end }}{{ if $r3 }} third{{ end }}" width="20" height="20" viewBox="0 0 24 24" style="margin-right:4px;flex-shrink:0;">
                 <rect x="6" y="6" width="12" height="12" fill="#808080" transform="rotate(45 12 12)"/>
                 {{ if $r1 }}<circle cx="17" cy="12" r="2.5" fill="white"/>{{ end }}
                 {{ if $r2 }}<circle cx="12" cy="7" r="2.5" fill="white"/>{{ end }}

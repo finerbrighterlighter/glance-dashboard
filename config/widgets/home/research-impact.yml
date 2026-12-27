@@ -10,14 +10,18 @@
   cache: 30m
   url: http://localhost:3080/assets/openalex/impact.json
   template: |
+    {{ $top := 0 }}{{ $topYear := 0 }}{{ range .JSON.Array "years" }}{{ if gt (.Int "count") $top }}{{ $top = .Int "count" }}{{ $topYear = .Int "year" }}{{ end }}{{ end }}
     <div class="oa">
       <div class="oa-kpis">
-        <div><div class="size-h6">Citations</div><div class="size-h3 color-highlight">{{ .JSON.Int "citations" }}{{ if gt (.JSON.Int "new_30d") 0 }}<span class="oa-new" title="Citing works first seen in the last 30 days">+{{ .JSON.Int "new_30d" }}</span>{{ end }}</div></div>
+        <div><div class="size-h6">Citations</div><div class="size-h3 color-highlight">{{ .JSON.Int "citations" }}{{ if gt (.JSON.Int "new_30d") 0 }}<span class="oa-new">+{{ .JSON.Int "new_30d" }} in 30 days</span>{{ end }}</div></div>
         <div><div class="size-h6">h-index</div><div class="size-h3 color-highlight">{{ .JSON.Int "h_index" }}</div></div>
         <div><div class="size-h6">i10-index</div><div class="size-h3 color-highlight">{{ .JSON.Int "i10_index" }}</div></div>
         <div><div class="size-h6">Works</div><div class="size-h3 color-highlight">{{ .JSON.Int "works" }}</div></div>
-        <div class="oa-years" title="Citations per year, by when the citing work was published">
+        <div class="oa-chart">
+        {{ if $top }}<div class="size-h6">Most citations: {{ $topYear }}, with {{ $top }}</div>{{ end }}
+        <div class="oa-years" role="img" aria-label="Citations per year, by when the citing work was published: {{ range $i, $y := .JSON.Array "years" }}{{ if $i }}, {{ end }}{{ $y.Int "year" }}: {{ $y.Int "count" }}{{ end }}">
           {{ range .JSON.Array "years" }}<div class="oa-year"><span class="oa-bar" style="height: {{ .Int "pct" }}%" title="{{ .Int "year" }}: {{ .Int "count" }}"></span><span class="oa-y">{{ slice (printf "%d" (.Int "year")) 2 4 }}</span></div>{{ end }}
+        </div>
         </div>
       </div>
       <div class="size-h6 color-subdue margin-top-15">Recently cited by</div>

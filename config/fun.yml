@@ -30,6 +30,8 @@
                         </div>
                         <span class="shrink-0 text-right">{{ .String "points" }}</span>
                       </li>
+                      {{ else }}
+                      <li>No standings in the data.</li>
                       {{ end }}
                     </ul>
                 - type: custom-api
@@ -43,6 +45,8 @@
                         <span class="grow min-width-0">{{ .String "position" }}. {{ .String "team.teamName" }}</span>
                         <span class="shrink-0 text-right">{{ .String "points" }}</span>
                       </li>
+                      {{ else }}
+                      <li>No standings in the data.</li>
                       {{ end }}
                     </ul>
 
@@ -68,8 +72,10 @@
                 query: "{ Page(perPage: 50) { mediaList(userName: \"finer\", type: ANIME, status_in: [CURRENT, PLANNING]) { media { title { english romaji } siteUrl nextAiringEpisode { airingAt episode } } } } }"
               template: |
                 <ul class="list list-gap-10 collapsible-container" data-collapse-after="8">
+                  {{ $n := 0 }}
                   {{ range sortByInt "media.nextAiringEpisode.airingAt" "asc" (.JSON.Array "data.Page.mediaList") }}
                     {{ if ne (.Int "media.nextAiringEpisode.airingAt") 0 }}
+                    {{ $n = add $n 1 }}
                     <li class="flex items-center gap-10">
                       <a class="grow min-width-0 text-truncate color-highlight" href="{{ .String "media.siteUrl" }}" target="_blank" rel="noreferrer">
                         {{ if .String "media.title.english" }}{{ .String "media.title.english" }}{{ else }}{{ .String "media.title.romaji" }}{{ end }}
@@ -79,6 +85,7 @@
                     </li>
                     {{ end }}
                   {{ end }}
+                  {{ if eq $n 0 }}<li>Nothing on this list has a next episode date.</li>{{ end }}
                 </ul>
             - type: custom-api
               title: Popular
@@ -92,8 +99,10 @@
                 query: "{ Page(perPage: 30) { media(status: RELEASING, type: ANIME, sort: POPULARITY_DESC, isAdult: false) { title { english romaji } siteUrl nextAiringEpisode { airingAt episode } } } }"
               template: |
                 <ul class="list list-gap-10 collapsible-container" data-collapse-after="8">
+                  {{ $n := 0 }}
                   {{ range sortByInt "nextAiringEpisode.airingAt" "asc" (.JSON.Array "data.Page.media") }}
                     {{ if ne (.Int "nextAiringEpisode.airingAt") 0 }}
+                    {{ $n = add $n 1 }}
                     <li class="flex items-center gap-10">
                       <a class="grow min-width-0 text-truncate color-highlight" href="{{ .String "siteUrl" }}" target="_blank" rel="noreferrer">
                         {{ if .String "title.english" }}{{ .String "title.english" }}{{ else }}{{ .String "title.romaji" }}{{ end }}
@@ -103,6 +112,7 @@
                     </li>
                     {{ end }}
                   {{ end }}
+                  {{ if eq $n 0 }}<li>Nothing on this list has a next episode date.</li>{{ end }}
                 </ul>
 
         - type: custom-api
@@ -110,6 +120,6 @@
           title: xkcd
           cache: 12h
           url: https://xkcd.com/info.0.json
-          template: | 
-            <body> {{ .JSON.String "title" }}</body>
-            <img src="{{ .JSON.String "img" }}"></img>
+          template: |
+            <p class="margin-bottom-10">{{ .JSON.String "title" }}</p>
+            <img src="{{ .JSON.String "img" }}" alt="xkcd {{ .JSON.Int "num" }}: {{ .JSON.String "title" }}. {{ .JSON.String "alt" }}" loading="lazy">

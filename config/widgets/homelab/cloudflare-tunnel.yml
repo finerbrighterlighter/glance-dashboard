@@ -14,7 +14,7 @@
         Authorization: Bearer ${CF_API_TOKEN}
   template: |
     {{ if not (.JSON.Bool "success") }}
-      <p class="color-negative">Cloudflare API error {{ .Response.StatusCode }}</p>
+      <p class="color-negative">Cloudflare did not give the tunnel state (HTTP {{ .Response.StatusCode }}). The next try is in 1 minute.</p>
     {{ else }}
       {{ $status := .JSON.String "result.status" }}
       <div class="flex justify-between items-center">
